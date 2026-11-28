@@ -902,6 +902,7 @@ body.run .g-sev.near b { color: var(--crimson); }
 <script type="application/octet-stream" id="songDrive" data-src="assets/songDrive.mp3"></script>
 <script type="application/octet-stream" id="songKesh" data-src="assets/songKesh.mp3"></script>
 <script type="application/octet-stream" id="songAridaxx" data-src="assets/songAridaxx.mp3"></script>
+<script type="application/octet-stream" id="songPrimeGood" data-src="assets/songPrimeGood.mp3"></script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -973,7 +974,7 @@ body.run .g-sev.near b { color: var(--crimson); }
     }
   }
   // 'Demons of Laniakea' plays on the rover while you drive; it loops and ducks under Jakal's voice
-  // songs by tag: 'songDrive' (Demons of Laniakea, the rover), 'songAridaxx' (Siege of Aridaxx, Chapter II), 'songKesh' (Siege of Kesh, the battle)
+  // songs by tag: 'songDrive' (Demons of Laniakea, the rover), 'songAridaxx' (Siege of Aridaxx, Chapter II), 'songKesh' (Siege of Kesh, the battle), 'songPrimeGood' (The Prime Good, the Siege of Archiostal)
   const songBufs = {}, songLoading = {};
   let songSrc = null, songGain = null, songNow = null;
   window.__menu.song = {
@@ -7304,7 +7305,7 @@ const AR_UNITS = [
   { id: 'tamak', name: 'Tamak Chompjak', side: 'E', stars: 4, tpl: 'chompy', badge: 0xb0c8ff, x: 88, z: -436, troops: 90, follows: 'amgrek' },
 ];
 STAGES.sevArch = { id: 'sevArch', ch: 16, rev: true, field: 'arch', title: 'Sevirrus Campaign · Chapter VI', name: 'Siege of Archiostal', place: 'Archiostal', bases: AR_BASES, units: AR_UNITS, squads: fieldSquads,
-  sides: ['A', 'E'], newOfficers: true, caps: { A: 28, E: 32 }, squadMul: { A: 2.0, E: 1.0 }, meDmg: 1.25, holdChief: true, bossHit: { amgrek: 10, archamus: 12 }, song: 'songKesh',
+  sides: ['A', 'E'], newOfficers: true, caps: { A: 28, E: 32 }, squadMul: { A: 2.0, E: 1.0 }, meDmg: 1.25, holdChief: true, bossHit: { amgrek: 10, archamus: 12 }, song: 'songPrimeGood',
   eLook: { lead: 'Archamus', army: 'the Prime Good’s host' }, troopTpl: { E: 'grek' },
   pools: { E: [['Grek Ossk', 0x7ac8ff], ['Grek Varn', 0x9ab0ff], ['Grek Hullo', 0x5affe0], ['Grek Mardok', 0xa0d8ff], ['Grek Tesh', 0x60a0ff], ['Grek Brann', 0xb0f0ff]] },
   objective: 'Kill Am-Grek, then Archamus', win: 'Archamus, the Prime Good, is defeated', lose: 'Sevirrus is defeated', lost: 'Sevirrus has fallen. The light of Archiostal holds, and Malana stays green.',
