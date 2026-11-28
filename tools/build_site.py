@@ -21,13 +21,21 @@ LOADER = r'''<script>
   const el = document.getElementById('loading');
   let done = 0;
   const b64 = buf => new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.readAsDataURL(new Blob([buf])); });
-  Promise.all(tags.map(t => fetch(t.dataset.src).then(r => { if (!r.ok) throw new Error(t.dataset.src); return r.arrayBuffer(); })
-    .then(b64).then(s => { t.textContent = s; done++; if (el) el.textContent = `Reconstituting subject… ${Math.round(done / tags.length * 100)}%`; })))
+  // a phone on a patchy connection drops the odd request: retry each file, and only fetch a few at a time
+  const get = async (t, tries = 4) => {
+    for (let k = 1; ; k++) {
+      try { const r = await fetch(t.dataset.src); if (!r.ok) throw new Error(r.status); return await r.arrayBuffer(); }
+      catch (e) { if (k >= tries) throw new Error(t.dataset.src + ' (' + e.message + ')'); await new Promise(z => setTimeout(z, 600 * k)); }
+    }
+  };
+  const queue = tags.slice();
+  const worker = async () => { for (let t; (t = queue.shift());) { t.textContent = await b64(await get(t)); done++; if (el) el.textContent = `Reconstituting subject… ${Math.round(done / tags.length * 100)}%`; } };
+  Promise.all(Array.from({ length: 6 }, worker))
     .then(() => {
       const src = document.getElementById('gameModule').textContent;
       const m = document.createElement('script'); m.type = 'module'; m.textContent = src; document.body.appendChild(m);
     })
-    .catch(e => { if (el) el.textContent = 'Could not load ' + e.message; });
+    .catch(e => { if (el) el.textContent = 'Could not load ' + e.message + '. Check your connection and reload.'; });
 })();
 </script>
 '''
