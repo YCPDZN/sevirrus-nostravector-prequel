@@ -905,6 +905,16 @@ body.run .g-sev.near b { color: var(--crimson); }
 <script type="application/octet-stream" id="vo157" data-src="assets/vo157.mp3"></script>
 <script type="application/octet-stream" id="vo158" data-src="assets/vo158.mp3"></script>
 <script type="application/octet-stream" id="vo159" data-src="assets/vo159.mp3"></script>
+<script type="application/octet-stream" id="vo160" data-src="assets/vo160.mp3"></script>
+<script type="application/octet-stream" id="vo161" data-src="assets/vo161.mp3"></script>
+<script type="application/octet-stream" id="vo162" data-src="assets/vo162.mp3"></script>
+<script type="application/octet-stream" id="vo163" data-src="assets/vo163.mp3"></script>
+<script type="application/octet-stream" id="vo164" data-src="assets/vo164.mp3"></script>
+<script type="application/octet-stream" id="vo165" data-src="assets/vo165.mp3"></script>
+<script type="application/octet-stream" id="vo166" data-src="assets/vo166.mp3"></script>
+<script type="application/octet-stream" id="vo167" data-src="assets/vo167.mp3"></script>
+<script type="application/octet-stream" id="vo168" data-src="assets/vo168.mp3"></script>
+<script type="application/octet-stream" id="vo169" data-src="assets/vo169.mp3"></script>
 <script type="application/octet-stream" id="songDrive" data-src="assets/songDrive.mp3"></script>
 <script type="application/octet-stream" id="songKesh" data-src="assets/songKesh.mp3"></script>
 <script type="application/octet-stream" id="songAridaxx" data-src="assets/songAridaxx.mp3"></script>
@@ -7021,17 +7031,17 @@ function sevEnding(stats) {
 // and Sevirrus, who has won everything else, loses his mind over the one thing he did not get. Then the narration: Hak won.
 const SV6 = {
   // before the blow: Archamus, on his knees, mocks him (times from the moment Sevirrus stops over him)
-  talk: [[0.6, 4.2, 'A', 'So. The Prince of Carax. The boy who murdered his own blood in their beds.'],
-         [5.2, 3.0, 'S', 'On your knees, Prime Good. Right where I wanted you.'],
-         [8.6, 4.0, 'A', 'You have taken my station, my Hierarch, my host. And still your hands shake.'],
-         [13.0, 3.2, 'S', 'They shake because I have waited my whole life for this.'],
-         [16.6, 4.0, 'A', 'Look at you. A crown on your head, and a frightened child behind your eyes.'],
-         [21.0, 3.4, 'S', 'Frightened? I burned Kesh. I took Alphinos. I AM the fear.'],
-         [24.8, 4.2, 'A', 'Kesh. Alphinos. Little stones. You will spend your whole life collecting little stones.'],
-         [29.4, 3.4, 'S', 'Then I will start with yours. Any last prayer to your light?'],
-         [33.2, 4.0, 'A', 'I do not pray to the light, little Emperor. I am carried by it.'],
-         [37.6, 2.6, 'S', 'Then let it carry you through THIS.']],
-  talkLen: 40.4,
+  talk: [[0.6, 7.8, 'A', 'So. The Prince of Carax. The boy who murdered his own blood in their beds.', 159],
+         [8.7, 4.6, 'S', 'On your knees, Prime Good. Right where I wanted you.', 160],
+         [13.6, 7.8, 'A', 'You have taken my station, my Hierarch, my host. And still your hands shake.', 161],
+         [21.7, 4.2, 'S', 'They shake because I have waited my whole life for this.', 162],
+         [26.2, 6.3, 'A', 'Look at you. A crown on your head, and a frightened child behind your eyes.', 163],
+         [32.8, 6.9, 'S', 'Frightened? I burned Kesh. I took Alphinos. I AM the fear.', 164],
+         [40.0, 8.2, 'A', 'Kesh. Alphinos. Little stones. You will spend your whole life collecting little stones.', 165],
+         [48.5, 4.8, 'S', 'Then I will start with yours. Any last prayer to your light?', 166],
+         [53.6, 5.5, 'A', 'I do not pray to the light, little Emperor. I am carried by it.', 167],
+         [59.4, 2.9, 'S', 'Then let it carry you through THIS.', 168]],
+  talkLen: 62.4,
   // after: his six lines, recorded (voice clip index last)
   lines: [[21.6, 2.0, 'ARCHAMUS!', 153], [24.4, 2.4, 'COME BACK AND DIE!', 154], [27.0, 3.9, 'You do not LEAVE me! Nobody LEAVES me!', 155],
           [31.2, 2.8, 'COWARD! YOU COWARD!', 156], [34.2, 3.9, 'Mine. It was all… mine.', 157], [38.2, 2.6, '…Then I will find more.', 158]],
@@ -7133,8 +7143,8 @@ function sev6Update(dt, time) {
   // his words: the mocking exchange (subtitles), then his six recorded lines
   const li = SV6.lines.findIndex(([t0, d]) => T >= t0 && T < t0 + d);
   if (li !== I.line) { I.line = li; if (li >= 0) { say('Sevirrus', SV6.lines[li][2], SV6.lines[li][1]); M.voice && M.voice.play(SV6.lines[li][3]); } }
-  if (ti !== I.talkLine) { I.talkLine = ti; if (ti >= 0) say(archTalk ? 'Archamus' : 'Sevirrus', SV6.talk[ti][3], SV6.talk[ti][1]); }
-  speak(li >= 0 || (ti >= 0 && !archTalk) ? 'sev' : null, ti >= 0);
+  if (ti !== I.talkLine) { I.talkLine = ti; if (ti >= 0) { say(archTalk ? 'Archamus' : 'Sevirrus', SV6.talk[ti][3], SV6.talk[ti][1]); M.voice && M.voice.play(SV6.talk[ti][4]); } }
+  speak(li >= 0 || (ti >= 0 && !archTalk) ? 'sev' : null);
   // cards: the place, then the narration
   let card = '', cls = 'cine-card title';
   if (T < 3.6) card = 'ARCHIOSTAL<small>The sanctum of the Prime Good · 1805 AD</small>';
