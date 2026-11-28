@@ -992,7 +992,7 @@ body.run .g-sev.near b { color: var(--crimson); }
     }
   }
   // 'Demons of Laniakea' plays on the rover while you drive; it loops and ducks under Jakal's voice
-  // songs by tag: 'songDrive' (Demons of Laniakea, the rover), 'songAridaxx' (Siege of Aridaxx, Chapter II), 'songKesh' (Siege of Kesh, the battle), 'songPrimeGood' (The Prime Good, the Siege of Archiostal), 'songLightEgg' (The Light Egg: the fight with Archamus, and the ending), 'songLightEgg' (The Light Egg, the fight with Archamus)
+  // songs by tag: 'songDrive' (Demons of Laniakea, the rover), 'songAridaxx' (Siege of Aridaxx, Chapter II), 'songKesh' (Siege of Kesh, the battle), 'songPrimeGood' (The Prime Good, the Siege of Archiostal), 'songLightEgg' (The Light Egg: the fight with Archamus, and the ending)
   const songBufs = {}, songLoading = {};
   let songSrc = null, songGain = null, songNow = null;
   window.__menu.song = {
@@ -1233,7 +1233,7 @@ body.run .g-sev.near b { color: var(--crimson); }
         $('#rankVal').textContent = 'Pre-Emperor';
       } else {
         $('#subLine').innerHTML = 'Emperor Hak · <em>' + (p.s6 ? 'conqueror of Malana' : p.s5 ? 'beyond Aridaxx' : 'the unbroken crown') + '</em> · ' + (p.s5 ? 'Malana Prime' : 'Aridaxx');
-        $('#tagLine').textContent = p.s6 ? 'The Prime Good is dead. There is no good left to be prime.' : p.s4 ? 'No cell. No dark. No one left to kneel to.' : 'The Emperor is dead. Long live the Emperor.';
+        $('#tagLine').textContent = p.s6 ? 'The Prime Good fled. Every star is a place he could be hiding.' : p.s4 ? 'No cell. No dark. No one left to kneel to.' : 'The Emperor is dead. Long live the Emperor.';
       }
       // the Archive keeps what the story has already shown
       const r5 = real.chapter >= 6 || (real.chapter === 5 && !!real.complete), r6 = real.chapter === 6 && !!real.complete;
