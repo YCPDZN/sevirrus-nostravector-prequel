@@ -2495,7 +2495,7 @@ function startSpeech() {
 function speechUpdate(dt, time) {
   if (!cine.speech) startSpeech();
   const S = cine.speech, t = (S.t += dt);
-  if (t >= SPEECH_END) { endCine(); startChapter(); return; }
+  if (t >= SPEECH_END) { const sevCh1 = M.sevRun === 1; endCine(); if (!sevCh1) startChapter(); return; }   // in his campaign the prologue ends his chapter: no investigation
   [hemi, key, under, rimL, rimR, cineSpot, bhLight].forEach(l => { l.intensity = 0; });
   // overlays: fade in, a card, fade out
   let black = t < 1.2 ? 1 - t / 1.2 : 0; if (t > SPEECH_END - 1.5) black = (t - SPEECH_END + 1.5) / 1.5;
