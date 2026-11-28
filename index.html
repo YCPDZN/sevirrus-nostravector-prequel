@@ -1129,15 +1129,7 @@ body.run .g-sev.near b { color: var(--crimson); }
   $('#xImport').addEventListener('click', () => { if (!$('#xImpPane').hidden) { showPane(null); return; } showPane('imp'); $('#xImpCode').value = ''; $('#xImpCode').focus(); });
   $('#xCopy').addEventListener('click', async () => { const t = $('#xExpCode'); try { await navigator.clipboard.writeText(t.value); xmsg('Copied. Paste it somewhere safe.'); } catch (e) { t.focus(); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (er) {} xmsg(ok ? 'Copied. Paste it somewhere safe.' : 'Copy blocked here: the code is selected, press Ctrl+C (or long-press → Copy).', !ok); } });
   $('#xFile').addEventListener('click', () => { const d = new Date(), stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const t = $('#xExpCode'); if (!t.value) t.value = exportCode(); const code = t.value, name = `sevirrus-save-${stamp}.txt`;
-    let framed = true; try { framed = window.self !== window.top; } catch (e) {}
-    if (!framed) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([code], { type: 'text/plain' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); xmsg('Save file downloaded.'); return; }
-    // Embedded pages (itch.io and similar) usually block downloads from the frame, so hand the file over in a new tab.
-    const w = window.open('', '_blank');
-    if (w) { try { const esc = code.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-        w.document.write(`<!doctype html><meta charset="utf-8"><title>${name}</title><body style="font:15px system-ui;margin:24px;background:#111;color:#eee"><p><a id="dl" style="color:#fc6" download="${name}">Download ${name}</a> &middot; or press Ctrl+S / copy the code below.</p><textarea readonly style="width:100%;height:70vh;background:#000;color:#cfc;font:12px monospace">${esc}</textarea><script>var a=document.getElementById('dl');a.href=URL.createObjectURL(new Blob([document.querySelector('textarea').value],{type:'text/plain'}));a.click();<\/script>`);
-        w.document.close(); xmsg('Save file opened in a new tab. If it didn’t download there, use the link on that tab.'); return; } catch (e) { try { w.close(); } catch (er) {} } }
-    t.focus(); t.select(); xmsg('This page blocks downloads. The code is selected: press Ctrl+C (or Copy code) and paste it into a text file.', true); });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('#xExpCode').value], { type: 'text/plain' })); a.download = `sevirrus-save-${stamp}.txt`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); xmsg('Save file downloaded.'); });
   $('#xOpen').addEventListener('click', () => $('#xFileIn').click());
   $('#xFileIn').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (!f) return; f.text().then(t => { $('#xImpCode').value = t.trim(); xmsg(`Loaded ${f.name}. Press Import to use it.`); }); e.target.value = ''; });
   $('#xDoImport').addEventListener('click', () => {
@@ -2857,8 +2849,13 @@ function startChapter() {
 M.playChapter = startChapter;
 // snapshot of the chapter for a save (only ever taken when the player picks a slot)
 M.getState = () => {
-  if (game && game.phase === 'stalk') return { v: 1, t: Date.now(), chapter: 11, phase: 'stalk', complete: false };
-  if (game && game.phase === 'escape' && game.rev) return { v: 1, t: Date.now(), chapter: 12, phase: 'chase', complete: !!game.done, check: game.check || 0 };
+  if (game && game.phase === 'stalk') { const r2 = v => Math.round(v * 100) / 100, p = game.mover.position;
+    return { v: 1, t: Date.now(), chapter: 11, phase: 'stalk', complete: false, pos: [r2(p.x), r2(p.z)], yaw: r2(rig.rotation.y), kills: game.kills, time: r2(game.t), heard: [...game.heard],
+      look: game.lookouts.map(l => ({ alive: l.alive, x: r2(l.h.mover.position.x), z: r2(l.h.mover.position.z), ry: r2(l.h.mover.rotation.y), to: l.to, wait: r2(l.wait) })) }; }
+  if (game && game.phase === 'escape' && game.rev) { const r2 = v => Math.round(v * 100) / 100, p = rig.position, D = game.damix && game.damix.mover.position;
+    if (game.done || game.sealedT !== undefined) return { v: 1, t: Date.now(), chapter: 12, phase: 'chase', complete: !!game.done, check: game.check || 0 };
+    return { v: 1, t: Date.now(), chapter: 12, phase: 'chase', complete: false, check: game.check || 0, pos: [r2(p.x), r2(p.z)], yaw: r2(rig.rotation.y), dpos: [r2(D.x), r2(D.z)], hp: Math.round(B.hp), heard: [...game.heard],
+      foes: game.foes.filter(f => f.state !== 'dead').map(f => [r2(f.mover.position.x), r2(f.mover.position.z), f.idle ? 1 : 0, f.hp]) }; }
   if (!game && M.sevSave) return { ...M.sevSave, t: Date.now() };
   if (game && game.bt) return game.done ? { v: 1, t: Date.now(), chapter: STAGE.ch, stage: STAGE.id, phase: 'prebattle', complete: true } : battleState();
   if (game && game.phase === 'zark') return { v: 1, t: Date.now(), chapter: 6, phase: 'zark', complete: !!game.done };
@@ -4703,6 +4700,11 @@ function startEscapeRev(st) {
   game.dWait = 2.0;
   spawnRevGuards(z0);
   B.maxHp = 100; B.hp = 100;
+  if (st && st.pos && st.dpos) {
+    rig.position.set(st.pos[0], 0, st.pos[1]); rig.rotation.y = st.yaw || Math.PI; d.mover.position.set(st.dpos[0], 0, st.dpos[1]);
+    game.foes.forEach(f => scene.remove(f.mover)); game.foes = (st.foes || []).map(([x, z, idle, hp]) => { const f = makeGuard(); f.mover.position.set(x, 0, z); f.idle = !!idle; f.hp = hp || f.hp; return f; });
+    B.hp = Math.max(1, st.hp || 100); game.dWait = 1.2;
+  }
   setPlanet(false); floor.visible = ring1.visible = ring2.visible = ticks.visible = false; dust.visible = false; blackHole.visible = false; stars.visible = true;
   scene.fog.color.set(0x1c0d16); scene.fog.density = 0.024; camera.far = 120; camera.fov = 50; camera.updateProjectionMatrix();
   key.angle = Math.PI / 4; key.distance = 30; key.decay = 1.2; clearGore();
@@ -4716,7 +4718,7 @@ function startEscapeRev(st) {
   hud.exBtn.disabled = false; hud.exBtn.textContent = 'Strike';
   updateRunHud();
   M.song && M.song.stop();
-  narrate(st ? 'CHAPTER II<small>Game loaded</small>' : 'THE FOOLISH COUSIN<small>Walk him down. Do not lose him.</small>', 'title');
+  narrate(st && st.pos ? 'THE FOOLISH COUSIN<small>Game loaded</small>' : st ? 'THE FOOLISH COUSIN<small>From the last checkpoint</small>' : 'THE FOOLISH COUSIN<small>Walk him down. Do not lose him.</small>', 'title');
   return true;
 }
 function chaseRestart(why) {
@@ -7017,6 +7019,7 @@ M.loadSev = st => {
   if (n >= 4 && st.phase === 'battle') { const id = { 4: 'sevKesh', 5: 'sevAlph', 6: 'sevArch' }[n]; M.sevRun = n; STAGE = STAGES[st.stage] || STAGES[id]; c4Loading(() => { document.body.classList.remove('c4screen'); startBattle(st); }); return true; }
   if (n >= 4 && st.phase === 'prebattle') { M.sevRun = n; sevBattle({ 4: 'sevKesh', 5: 'sevAlph', 6: 'sevArch' }[n]); return true; }
   if (n === 2) { M.sevRun = 2; return startEscapeRev(st); }
+  if (n === 1 && st.look) { M.sevRun = 1; return startStalk(st); }
   return M.playSev(n);
 };
 
@@ -7053,7 +7056,7 @@ function makeLookout(i) {
   return { h, a: V(a[0], 0, a[1]), b: V(b[0], 0, b[1]), to: 1, wait: Math.random() * 2, sus: 0, alive: true, fall: 0, lamp, light, cone, gait: makeGait(h.mover), look: 0, seen: 0 };
 }
 const STALK_R = 11, STALK_FOV = 0.72;   // how far and how wide a lookout sees (radians each side)
-function startStalk() {
+function startStalk(st) {
   if (cine || game || !sev || !alienTpl) return false;
   if (!stalkSet) stalkSet = buildStalk();
   stalkSet.g.visible = true;
@@ -7066,7 +7069,14 @@ function startStalk() {
   document.body.classList.add('game', 'stalk');
   G('gHud').querySelector('.g-ch').textContent = 'Sevirrus Campaign · Chapter I · Massacre on Carax';
   hud.journal.hidden = true; G('gJournalBtn').hidden = true; hud.exBtn.textContent = 'Kill'; hud.exBtn.disabled = true;
+  if (st && st.look) {
+    st.look.forEach((s2, i) => { const l = game.lookouts[i]; if (!l) return; l.h.mover.position.set(s2.x, terrainH(s2.x, s2.z), s2.z); l.h.mover.rotation.y = s2.ry; l.to = s2.to; l.wait = s2.wait;
+      if (!s2.alive) { l.alive = false; l.fall = 1; l.light.intensity = 0; l.lamp.visible = false; l.cone.visible = false; } });
+    game.kills = st.kills || 0; game.t = st.time || 0; (st.heard || []).forEach(h => game.heard.add(h)); game.heard.add('intro');
+    if (st.pos) { rig.position.set(st.pos[0], terrainH(st.pos[0], st.pos[1]), st.pos[1]); rig.rotation.y = st.yaw || 0; camYaw = rig.rotation.y + Math.PI; }
+  }
   stalkHud();
+  if (st && st.look) { narrate('CARAX<small>Game loaded</small>', 'title'); return true; }
   narrate('CARAX<small>1790 AD · Kill the lookouts unseen</small>', 'title');
   setTimeout(() => { if (game && game.phase === 'stalk') { say('Sevirrus', 'Six little lights. Let us put them out.', 3.9); M.voice && M.voice.play(130); } }, 2400);
   return true;
