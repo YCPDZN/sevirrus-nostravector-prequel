@@ -903,6 +903,8 @@ body.run .g-sev.near b { color: var(--crimson); }
 <script type="application/octet-stream" id="songKesh" data-src="assets/songKesh.mp3"></script>
 <script type="application/octet-stream" id="songAridaxx" data-src="assets/songAridaxx.mp3"></script>
 <script type="application/octet-stream" id="songPrimeGood" data-src="assets/songPrimeGood.mp3"></script>
+<script type="application/octet-stream" id="songLightEgg" data-src="assets/songLightEgg.mp3"></script>
+<script type="application/octet-stream" id="songLightEgg" data-src="assets/songLightEgg.mp3"></script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -974,7 +976,7 @@ body.run .g-sev.near b { color: var(--crimson); }
     }
   }
   // 'Demons of Laniakea' plays on the rover while you drive; it loops and ducks under Jakal's voice
-  // songs by tag: 'songDrive' (Demons of Laniakea, the rover), 'songAridaxx' (Siege of Aridaxx, Chapter II), 'songKesh' (Siege of Kesh, the battle), 'songPrimeGood' (The Prime Good, the Siege of Archiostal)
+  // songs by tag: 'songDrive' (Demons of Laniakea, the rover), 'songAridaxx' (Siege of Aridaxx, Chapter II), 'songKesh' (Siege of Kesh, the battle), 'songPrimeGood' (The Prime Good, the Siege of Archiostal), 'songLightEgg' (The Light Egg: the fight with Archamus, and the ending), 'songLightEgg' (The Light Egg, the fight with Archamus)
   const songBufs = {}, songLoading = {};
   let songSrc = null, songGain = null, songNow = null;
   window.__menu.song = {
@@ -2535,6 +2537,7 @@ function speechUpdate(dt, time) {
 function endCine() {
   if (!cine) return;
   if (cine.sv5) { endSev5(true); return; }
+  if (cine.sv6) { endSev6(); return; }
   if (cine.siege) { endSiege(false); return; }
   if (cine.assa) { endAssassination(false); return; }
   if (cine.end) { finishEnding(); return; }
@@ -2582,6 +2585,7 @@ function execPose(T) {
 
 function cineUpdate(dt, time) {
   if (cine.sv5) { sev5Update(dt, time); return; }
+  if (cine.sv6) { sev6Update(dt, time); return; }
   if (cine.end) { endingUpdate(dt, time); return; }
   if (cine.jaz) { jazUpdate(dt, time); return; }
   if (cine.ch5) { ch5Update(dt, time); return; }
@@ -2763,7 +2767,7 @@ let quietEnd = false;
 G('gJClose').addEventListener('click', () => toggleJournal());
 G('gDoneMenu').addEventListener('click', () => {
   G('gDone').hidden = true;
-  if (!game && M.sevSave) { M.sevSave = null; M.sevRun = 0; G('hDone').textContent = 'Chapter complete'; G('gDoneNext').hidden = false; G('gDoneNext').textContent = 'Continue to Chapter II'; G('gDone').querySelector('.eyebrow').textContent = 'Chapter I · Investigation'; M.onChapterEnd && M.onChapterEnd(true); return; }
+  if (!game && M.sevSave) { M.sevSave = null; M.sevRun = 0; G('hDone').textContent = 'Chapter complete'; { const ep = G('gDone').querySelector('.sv-epi'); if (ep) ep.outerHTML = '<p>Save your progress? Nothing is saved unless you choose a slot.</p>'; } G('gDoneNext').hidden = false; G('gDoneNext').textContent = 'Continue to Chapter II'; G('gDone').querySelector('.eyebrow').textContent = 'Chapter I · Investigation'; M.onChapterEnd && M.onChapterEnd(true); return; }
   if (!game && M.endSave) { M.endSave = false; G('gDone').querySelector('.eyebrow').textContent = 'Chapter I · Investigation'; G('gDoneNext').textContent = 'Continue to Chapter II'; G('gDoneNext').hidden = false; M.onCh5End && M.onCh5End(true); return; }
   if (!game && M.ch3Save) { M.ch3Save = false; G('gDone').querySelector('.eyebrow').textContent = 'Chapter I · Investigation'; G('gDoneNext').hidden = false; M.onAssaEnd && M.onAssaEnd(true); return; }
   endChapter();
@@ -6969,7 +6973,7 @@ STAGES.sevAlph = { id: 'sevAlph', ch: 15, rev: true, flip: true, mapFlip: true, 
   gateNote: 'No new officers come here, but a fallen officer returns from his main camp while its gate captain lives. Defeat a camp’s commander to take the camp. Stars show each officer’s rank: defeat officers to earn more, up to eight.',
   tips: ['Go straight for Arixal and Jazmak will march on your keep. Break Jazmak first and Alphinos stays yours.', 'Jazmak Chompjak answers to no one. His yellow army will fight you and Arixal alike.', 'Defeat a commander and his army fights on under a new faction leader. Victory needs both Arixal and Jazmak.', 'Let Arixal and Jazmak bleed each other. Strike whichever is weaker.', 'Fallen officers return from their main camp. Kill its gate captain and they stay down.', ...SEV_TIPS.slice(3)],
   env: STAGES.alphinos.env };
-const SEV_EPILOGUE = ['<p>Archiostal burned for nine days above Malana. Am-Grek was found where he fell, still facing the sanctum doors; of Archamus, the Prime Good, nothing was left but the light that had shone through him, and then not even that.</p>',
+const SEV_EPILOGUE = ['<p>Archiostal burned for nine days above Malana. Am-Grek was found where he fell, still facing the sanctum doors. Archamus, the Prime Good, was never found at all: only the scorch where his light had lifted him away.</p>',
   '<p>Sevirrus came down to Malana on the tenth day. Its people had never known a sky that was not blue, or a field that was not green. They learned to kneel within the year.</p>',
   '<p>There was no cell beneath Alphinos, no twenty-six years in the dark, and no road back to Carax. Emperor Hak Chompjak V ruled Aridaxx and Malana Prime from a throne no one would ever take from him, and the Cult of Zark, which had made him, never had to be broken. Its Prince had come home to them of his own accord.</p>'].join('');
 const SEV_NAMES = ['', 'Massacre on Carax', 'The Foolish Cousin', 'Assassination of Damix and Jakal', 'Siege of Kesh', 'Defense of Alphinos', 'Siege of Archiostal'];
@@ -6990,6 +6994,12 @@ function sevCampaignWon() {
   game.done = true; game.paused = true;
   const n = STAGE.ch - 10;
   if (n !== 6) { sevChapterDone(n, stats); return; }
+  // the last chapter: the battle gives way to the ending cutscene
+  setTimeout(() => { M.quitChapter(true); M.sevRun = 6; if (!startSev6(stats)) sevEnding(stats); }, 0);
+}
+// after the ending cutscene: the save offer, and the epilogue
+function sevEnding(stats) {
+  M.sevSave = { v: 1, t: Date.now(), chapter: 16, complete: true };
   M.markSevCleared && M.markSevCleared(6);
   M.renderDoneSlots && M.renderDoneSlots();
   G('gDone').querySelector('.eyebrow').textContent = stats;
@@ -6999,6 +7009,133 @@ function sevCampaignWon() {
     G('gDoneNext').hidden = true; G('gDone').hidden = false; G('gDoneMenu').focus();
   }
 }
+
+// ============================== his campaign: the ending. Archamus escapes; Sevirrus comes apart ==========
+// The sanctum, after the battle. Archamus on his knees; the killing blow lands on light. The egg carries him off into the dark,
+// and Sevirrus, who has won everything else, loses his mind over the one thing he did not get. Then the narration: Hak won.
+const SV6 = {
+  lines: [[21.6, 2.4, 'ARCHAMUS!'], [24.4, 2.0, 'COME BACK AND DIE!'], [31.2, 2.6, 'COWARD! YOU COWARD!'], [34.0, 2.2, 'Mine. It was all… mine.']],
+  narr: [[41.0, 'Archamus fled into the dark between the stars, and Archiostal burned behind him.'],
+         [45.8, 'But the Prime Good’s host was broken, and his High Hierarch lay dead before the sanctum doors.'],
+         [50.6, 'Within the year, Malana Prime knelt to Emperor Hak Chompjak V.'],
+         [55.4, 'Hak had won. He would never believe it.']],
+  end: 61.5,
+};
+function startSev6(stats) {
+  if (cine || game || !sev || !archamusTpl) return false;
+  STAGE = STAGES.sevArch; ensureField();
+  const F = fieldSets.sevArch; F.g.visible = true;
+  const a = rigClone(archamusTpl), hsl = {};
+  a.mover.traverse(o => { if (!o.isMesh) return; o.material = o.material.clone(); const col = o.material.color; col.getHSL(hsl); if (hsl.h > 0.07 && hsl.h < 0.18 && hsl.s > 0.25) col.setHSL(0.58, Math.min(1, hsl.s * 1.05), hsl.l * 0.95); });
+  a.mover.position.set(0, 0, -768); scene.add(a.mover);
+  const egg = new THREE.Mesh(new THREE.SphereGeometry(1.5, 32, 20), new THREE.MeshBasicMaterial({ color: 0xcfeeff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  const eggCore = new THREE.Mesh(new THREE.SphereGeometry(1.2, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  const eggLight = new THREE.PointLight(0x9ad8ff, 0, 40, 1.4);
+  egg.position.set(0, 1.1, -768); eggCore.position.copy(egg.position); eggLight.position.copy(egg.position); scene.add(egg, eggCore, eggLight);
+  const trail = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 1.1, 1, 12, 1, true), new THREE.MeshBasicMaterial({ color: 0xbfe8ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+  scene.add(trail);
+  const crown = makeCrown(); sev.j.head.add(crown); crown.position.set(0, 0.37, -0.02);
+  rig.visible = true; rig.rotation.order = 'YXZ'; rig.position.set(0, 0, -748); rig.rotation.set(0, Math.PI, 0); setBlade(true, 1); sev.gait = makeGait(rig); eyeMats.forEach(m => { m.emissiveIntensity = 1.6; });
+  cine = { sv6: { t: 0, line: -1, narr: -1, a, egg, eggCore, eggLight, trail, crown, crownV: null, stats, hits: 0, shake: 0 }, t: 0, fired: new Set() };
+  floor.visible = ring1.visible = ring2.visible = ticks.visible = false; dust.visible = false; blackHole.visible = stars.visible = false; setPlanet(false);
+  STAGES.sevArch.env(); camera.fov = 40; camera.updateProjectionMatrix();
+  [rimL, rimR, under, cineSpot, bhLight].forEach(l => { l.userData.was6 = l.intensity; l.intensity = 0; });
+  clearGore(); clearBlood(); document.body.classList.add('cine'); cineEls.skip.hidden = false; cineEls.skip.focus();
+  M.song && M.song.play('songLightEgg');
+  return true;
+}
+function endSev6() {
+  const I = cine && cine.sv6; if (!I) return;
+  cine = null;
+  scene.remove(I.a.mover, I.egg, I.eggCore, I.eggLight, I.trail); I.crown.removeFromParent();
+  fieldSets.sevArch.g.visible = false;
+  [rimL, rimR, under, cineSpot, bhLight].forEach(l => { if (l.userData.was6 !== undefined) l.intensity = l.userData.was6; });
+  hemi.color.set(0x5a3a7a); hemi.groundColor.set(0x1a0806);
+  key.position.set(0.9, 4.2, 2.6); keyTarget.position.set(0, 1.2, 0);
+  scene.fog.color.set(0x0f0819); scene.fog.density = baseFog; camera.far = 60; camera.fov = 32; camera.updateProjectionMatrix();
+  floor.visible = ring1.visible = ring2.visible = ticks.visible = true; dust.visible = true;
+  rig.position.set(0, 0, 0); rig.rotation.set(0, 0, 0); rig.rotation.order = 'XYZ'; applyPose(sev.j, POSES.stand); setBlade(false); eyeMats.forEach(m => { m.emissiveIntensity = 0; });
+  clearSparks(); clearShards(); clearBlood(); clearGore(); canvasEl.classList.remove('impact'); impactUntil = 0;
+  subsEl.style.opacity = 0; cineEls.black.style.opacity = 0; cineEls.red.style.opacity = 0; cineEls.card.style.opacity = 0; cineEls.skip.hidden = true;
+  document.body.classList.remove('cine'); speak(null); M.song && M.song.stop();
+  sevEnding(I.stats);
+}
+const SCREAM = { spine: [-0.35, 0, 0], neck: [-0.35, 0, 0], head: [-0.55, 0, 0], shoulderL: [-0.4, 0, 1.25], elbowL: [-0.3, 0, 0], shoulderR: [-0.4, 0, -1.25], elbowR: [-0.3, 0, 0] };
+function sev6Update(dt, time) {
+  const I = cine.sv6, T = (I.t += dt), A = I.a;
+  // light: the station's blue, the egg's white when it comes
+  hemi.intensity = 0.9; key.intensity = 26; key.position.set(6, 9, -754); keyTarget.position.set(0, 1, -766);
+  updateSparks(dt); updateShards(dt); updateWaves(dt); updateDust(dt); updateBlood(dt); updateGore(dt);
+  // Archamus: on his knees, hammer down; he looks up at the blade, then the light takes him
+  let ap = mixPose('stand', 'guardKneel', 1);
+  ap = addPose(ap, { spine: [0.25 + Math.sin(time * 2.2) * 0.03, 0, 0], head: [T < 11 ? 0.35 : -0.25, 0, 0] });
+  applyPose(A.j, ap);
+  // the egg: forms at the blow, holds, then lifts him away into the dark
+  const form = ss(13.9, 14.5, T), rise = Math.max(0, T - 16.2);
+  const ey = 1.1 + rise * rise * 2.2;
+  I.egg.material.opacity = form * 0.55 * (1 - ss(19, 21, T)); I.eggCore.material.opacity = form * (0.35 + Math.sin(time * 9) * 0.08) * (1 - ss(19, 21, T));
+  I.egg.scale.setScalar(0.4 + form * 0.6 + Math.sin(time * 6) * 0.02); I.eggCore.scale.copy(I.egg.scale);
+  [I.egg, I.eggCore, I.eggLight].forEach(o => { o.position.y = ey; });
+  I.eggLight.intensity = form * 40 * (1 - ss(19, 21, T));
+  A.mover.position.y = Math.max(0, ey - 1.1); A.mover.visible = T < 20.5;
+  I.trail.material.opacity = rise > 0.3 ? 0.35 * (1 - ss(19, 21, T)) : 0; I.trail.scale.set(1, Math.max(0.01, ey - 1.5), 1); I.trail.position.set(0, 1.2 + (ey - 1.5) / 2, -768);
+  if (T > 14.4 && !cine.fired.has('egg')) { cine.fired.add('egg'); impactFrame(150); shockwave(V(0, 0.05, -768)); sparks(V(0, 2.2, -767), 140, 6); I.shake = 0.5; warp(); }
+  // Sevirrus
+  let pose, step = false;
+  const p = rig.position;
+  if (T < 9.5) { step = true; p.z = lerp(-748, -765.6, ss(1.2, 9.5, T)); pose = mixPose('menace', 'idleBlade', 0.4); }
+  else if (T < 13.6) pose = mixPose('idleBlade', 'overhead', ss(10.2, 13.4, T));
+  else if (T < 14.6) pose = mixPose('overhead', 'strikeDown', ss(13.6, 14.3, T));
+  else if (T < 16.8) { p.z = lerp(-765.6, -762.2, ss(14.4, 15.2, T)); pose = mixPose('strikeDown', 'collapse', ss(14.5, 15.0, T) * (1 - ss(15.6, 16.8, T)) * 0.75); }
+  else if (T < 20.8) { pose = addPose('menace', { head: [-0.5 * ss(16.8, 18, T), 0, 0], neck: [-0.3 * ss(16.8, 18, T), 0, 0] }); }   // watching it go
+  else if (T < 24.2) pose = addPose('stand', SCREAM);
+  else if (T < 30.0) {   // the frenzy: blow after blow into the deck where Archamus knelt
+    const u = ((T - 24.2) % 0.82) / 0.82, k = Math.floor((T - 24.2) / 0.82);
+    pose = u < 0.55 ? mixPose('strikeDown', 'overhead', ss(0, 0.5, u)) : mixPose('overhead', 'strikeDown', ss(0.55, 0.72, u));
+    if (u > 0.7 && I.hits <= k) { I.hits = k + 1; bladeTip(tmpA); tmpA.y = 0.05; sparks(tmpA.clone().add(V(0, 0.2, 0)), 60, 4); shockwave(tmpA.clone()); I.shake = 0.3; if (k % 2) impactFrame(60); }
+  }
+  else if (T < 31.2) {   // he tears the crown off and hurls it after the light
+    pose = addPose('stand', { shoulderL: [-2.4 + ss(30.4, 30.9, T) * 1.6, 0, 0.3], elbowL: [-0.6, 0, 0], head: [-0.3, 0, 0] });
+    if (T > 30.6 && !I.crownV) { scene.attach(I.crown); I.crownV = V(-1.5, 7, -4); }
+  }
+  else if (T < 33.8) pose = addPose('stand', SCREAM);
+  else { pose = mixPose('stand', 'guardKneel', ss(33.8, 35.0, T)); pose = addPose(pose, { spine: [0.35 + Math.sin(time * 3.4) * 0.06, 0, 0], head: [0.4, 0, 0] }); setBlade(true, 1 - ss(35, 36, T)); }
+  if (T > 20.8 && T < 33.8) pose = addPose(pose, { spine: [Math.sin(time * 31) * 0.03, 0, 0], head: [Math.sin(time * 27) * 0.05, Math.sin(time * 23) * 0.06, 0] });   // shaking with it
+  if (step) pose = addPose(pose, stepGait(sev.gait, dt));
+  applyPose(sev.j, pose);
+  if (I.crownV) { I.crownV.y -= 9.8 * dt; I.crown.position.addScaledVector(I.crownV, dt); I.crown.rotation.x += dt * 9; I.crown.rotation.z += dt * 6; if (I.crown.position.y < 0.05) { I.crown.position.y = 0.05; I.crownV.multiplyScalar(0.35); I.crownV.y = Math.abs(I.crownV.y) * 0.4; } }
+  cineEls.red.style.opacity = T > 20.8 && T < 34 ? 0.12 + Math.max(0, Math.sin(time * 7)) * 0.12 : 0;
+  // his words: no recordings, only the subtitles
+  const li = SV6.lines.findIndex(([t0, d]) => T >= t0 && T < t0 + d);
+  if (li !== I.line) { I.line = li; if (li >= 0) say('Sevirrus', SV6.lines[li][2], SV6.lines[li][1]); }
+  speak(li >= 0 ? 'sev' : null);
+  // cards: the place, then the narration
+  let card = '', cls = 'cine-card title';
+  if (T < 3.6) card = 'ARCHIOSTAL<small>The sanctum of the Prime Good · 1805 AD</small>';
+  const ni = SV6.narr.findIndex(([t0], k) => T >= t0 && T < (SV6.narr[k + 1] ? SV6.narr[k + 1][0] : SV6.end - 1.5));
+  if (ni >= 0) { card = SV6.narr[ni][1]; cls = 'cine-card'; }
+  if (card !== (cineEls.card.dataset.html || '')) { cineEls.card.dataset.html = card; cineEls.card.innerHTML = card; cineEls.card.className = cls; }
+  cineEls.card.style.opacity = card ? 1 : 0;
+  cineEls.black.style.opacity = T < 1 ? 1 - T : T > 39 && T < 40.5 ? (T - 39) / 1.5 * 0.7 : T >= 40.5 ? Math.min(1, 0.7 + (T > SV6.end - 1.5 ? (T - SV6.end + 1.5) / 1.5 * 0.3 : 0)) : 0;
+  // camera
+  sev.j.head.getWorldPosition(tmpA);
+  let cp, cl, fov = 40;
+  if (T < 9.5) { const k = ss(0, 9.5, T); cp = V(lerp(14, 6, k), lerp(5, 2.6, k), lerp(-742, -758, k)); cl = V(0, 1.4, lerp(-760, -766, k)); }
+  else if (T < 14.4) { cp = V(-2.4, 0.9, -771.5); cl = V(tmpA.x, tmpA.y + 0.3, tmpA.z); fov = 34; }               // from behind Archamus, up at the blade
+  else if (T < 20.8) { cp = V(4.5, 1.2, -758); cl = V(0, Math.min(ey, 30), -768); fov = 48; }                  // the light lifting away
+  else if (T < 24.2) { cp = V(p.x + 1.3, 0.7, p.z - 3.4); cl = V(p.x, 1.9, p.z); fov = 40; }   // low, in front of him, as he screams at the sky
+  else if (T < 33.8) { const a2 = Math.PI + (T - 24.2) * 0.32; cp = V(p.x + Math.sin(a2) * 4.6, 2.0, p.z + Math.cos(a2) * 4.6); cl = V(p.x, 1.0, p.z); fov = 42; }   // circling him
+  else if (T < 36.6) { cp = V(p.x + 1.5, 1.1, p.z - 2.6); cl = V(p.x, 0.9, p.z); fov = 38; }   // on his knees, close
+  else if (T < 39) { const k = ss(36.6, 39, T); cp = V(lerp(2.4, 26, k), lerp(1.6, 22, k), lerp(-760, -720, k)); cl = V(0, lerp(1.0, 6, k), -766); fov = 46; }
+  else { cp = V(26, 22, -720); cl = V(0, 6, -766); fov = 46; }
+  if (I.shake > 0) { I.shake = Math.max(0, I.shake - dt); cp.x += (Math.random() - 0.5) * I.shake; cp.y += (Math.random() - 0.5) * I.shake; }
+  camera.position.copy(cp); camera.lookAt(cl);
+  if (camera.fov !== fov) { camera.fov = lerp(camera.fov, fov, 0.12); camera.updateProjectionMatrix(); }
+  // the sky follows the camera, as in battle
+  const F = fieldSets.sevArch; F.sky.position.set(cp.x, 0, cp.z); F.sun.position.set(cp.x + 30, 60, cp.z + 20); F.sun.target.position.set(cp.x, 0, cp.z);
+  if (T > SV6.end) endSev6();
+}
+
 // start a chapter of his campaign
 function sevBattle(id) { STAGE = STAGES[id]; syncSides(); document.body.classList.add('c4screen'); setTimeout(() => c4Loading(showPreBattle), 0); }
 M.playSev = n => {
@@ -7309,7 +7446,7 @@ STAGES.sevArch = { id: 'sevArch', ch: 16, rev: true, field: 'arch', title: 'Sevi
   eLook: { lead: 'Archamus', army: 'the Prime Good’s host' }, troopTpl: { E: 'grek' },
   pools: { E: [['Grek Ossk', 0x7ac8ff], ['Grek Varn', 0x9ab0ff], ['Grek Hullo', 0x5affe0], ['Grek Mardok', 0xa0d8ff], ['Grek Tesh', 0x60a0ff], ['Grek Brann', 0xb0f0ff]] },
   objective: 'Kill Am-Grek, then Archamus', win: 'Archamus, the Prime Good, is defeated', lose: 'Sevirrus is defeated', lost: 'Sevirrus has fallen. The light of Archiostal holds, and Malana stays green.',
-  winMsg: '<b class="e">Archamus</b>, the Prime Good, falls in his own sanctum!',
+  winMsg: '<b class="e">Archamus</b>, the Prime Good, is beaten to his knees!',
   startMsg: '<b class="a">Sevirrus</b> has boarded <b class="e">Archiostal</b>!',
   hint: 'While <b class="e">Am-Grek</b> stands, <b class="e">Archamus</b> cannot be touched. The High Hierarch holds the Hierarch’s Bulwark.',
   brief: '1805 AD. Malana Prime. Above the green world of Malana hangs Archiostal, station of the Prime Good. Archamus will not leave his sanctum, and while his High Hierarch Am-Grek lives, no blade can touch him. Cut through their host, kill Am-Grek at his bulwark, then end the Prime Good.',
@@ -8140,6 +8277,8 @@ function battleUpdate4(dt, time) {
   if (STAGE.id === 'sevArch') {
     const bs = game.units.filter(u => u.boss && u.alive && u.model && u.model.mover.position.distanceTo(p) < 45).sort((a, b) => a.model.mover.position.distanceTo(p) - b.model.mover.position.distanceTo(p))[0];
     const el = G('c4Boss'); el.hidden = !bs;
+    if (bs && bs.id === 'archamus' && !game.lightEgg && !game.over) { game.lightEgg = true; M.song && M.song.play('songLightEgg'); }
+    if (bs && bs.id === 'archamus' && !game.eggSong) { game.eggSong = true; M.song && M.song.play('songLightEgg'); }
     if (bs) { G('c4BossN').textContent = bs.name; G('c4BossHp').style.width = Math.max(0, bs.hp) + '%'; G('c4BossS').textContent = bs.id === 'archamus' && archShielded() ? 'Shielded while Am-Grek stands' : bs.id === 'archamus' ? 'The Prime Good' : 'High Hierarch'; }
   }
   // warnings
