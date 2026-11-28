@@ -25,6 +25,17 @@ A browser game built with [three.js](https://threejs.org). The whole game is one
 - **Chapter III: Assassination** (cutscene): the throne hall of Alphinos Keep. Sevirrus kills Damix, then his father, Emperor Jakal Chompjak XVI, and takes the crown. After it, the main menu belongs to the Emperor.
 - **Chapter IV: Enough is Enough**: Hak alone with what he has done; then a pre-battle screen and a field battle on the Plain of Kesh, a mile long, against hundreds of Chompy soldiers. You are Arixal Chompjak, with Hanaxa Chompjak, Aniz Chompjak and Marshal Haplok. Defeat Sevirrus and his officers Zarkam, Almak and Tamix. Order your officers (follow, advance, hold, fall back), and take forts by defeating their Base Captains; the enemy can take them back. Minimap, officer name tags and a target panel showing each soldier's leader and officer.
 
+### Sevirrus Campaign
+
+Unlocks once the story has been beaten. Another history, played as Sevirrus, with its own main menu: Hak before the throne in the early chapters, then the crowned Emperor at his most violent. A menu item switches between the story and his campaign.
+
+1. **Massacre on Carax** (1790): stealth. Kill six lantern-carrying lookouts across the dark ridges without being seen (they hear running, hills block their view, and a found body raises the alarm), then the prologue.
+2. **The Foolish Cousin** (1790): the siege of Aridaxx, then the run to the keep from behind: chase Damix through his guards, same words as the story, until the gates close.
+3. **Assassination of Damix and Jakal** (1790): the throne hall, as in the story.
+4. **Siege of Kesh** (1790): the Plain of Kesh as Sevirrus, against Arixal, Hanaxa, Aniz and Haplok.
+5. **Defense of Alphinos** (1800): a new, composed opening; then hold the keep. Break Jazmak first, or march straight on Arixal and let Jazmak take Alphinos.
+6. **Siege of Archiostal** (1805): a battle across the Prime Good's space station above the green world of Malana, against his Grek host; then the bosses: Am-Grek, the High Hierarch, at his bulwark, and Archamus, the Prime Good, who is shielded while Am-Grek lives.
+
 The game saves only when the player chooses to (pause menu, or at the end of a chapter). Saves are stored in the browser.
 
 ### Controls
@@ -49,10 +60,11 @@ The game saves only when the player chooses to (pause menu, or at the end of a c
 | `index.html` | the game (website build) |
 | `assets/` | the game's models (`.glb`) and voice lines and music (`.mp3`), loaded by `index.html` |
 | `tools/build_site.py` | builds `index.html` and `assets/` from the single-file game (every asset embedded) |
-| `models/` | original concept models (Sevirrus, Jakal, Damix Chompjak, Chompy soldier), rigged versions (18-bone armature: Hips, Spine, Neck, Head, Eye_L/R, UpperArm, LowerArm, Hand, UpperLeg, LowerLeg, Foot), and the alien settler |
+| `models/` | original concept models (Sevirrus, Jakal, Damix Chompjak, Chompy soldier), rigged versions (18-bone armature: Hips, Spine, Neck, Head, Eye_L/R, UpperArm, LowerArm, Hand, UpperLeg, LowerLeg, Foot), and the alien settler; Archamus, Am-Grek and the Grek trooper (originals and rigged) |
 | `music/fields_of_carax.mp3` | the duel score, synthesized from scratch |
 | `tools/rig_glb.py` | adds the armature and skin weights to the character models |
 | `tools/rig_hier.py` | rigs the nested exports (Damix Chompjak, Chompy soldier) and merges each into a few draw calls |
+| `tools/rig_parts.py` | rigs part-grouped exports (Archamus, Am-Grek, the Grek trooper), merging each into a few draw calls (`--vcolor` folds it into one, for crowds) |
 | `tools/build_alien.py` | builds and rigs the alien settler model |
 | `tools/compose_duel.py` | renders *Fields of Carax* on the duel's beat grid |
 

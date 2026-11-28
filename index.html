@@ -231,6 +231,28 @@ body.c4screen #menu, body.c4screen .left, body.c4screen .right, body.c4screen he
 .c4-forts .a { color: #5ad0ff; } .c4-forts .e { color: #ff6070; } .c4-forts .sealed { color: #9a9aa6; } .c4-forts .open { color: #f0c060; }
 @media (max-width: 640px) { .c4-mapbtn { top: calc(env(safe-area-inset-top, 0px) + 400px); width: 80px; } .c4-mapbtn kbd { display: none; } .c4-mv .c4-map { width: 180px; height: 346px; } .c4-olist { grid-template-columns: 1fr; } }
 .c4-orders button.on { border-color: #5ad0ff; background: rgba(42,122,192,.3); }
+/* the Sevirrus campaign: his army is the one on your side, so the colours swap: red is yours, blue is Arixal's */
+body.rev .c4-cond .win, body.rev .c4-side.ally .c4-h, body.rev .c4-me .nm, body.rev .c4-mrow.ally em, body.rev .c4-forts .a { color: #ff5060; }
+body.rev .c4-cond .lose, body.rev .c4-side.foe .c4-h, body.rev .c4-mrow.foe em, body.rev .c4-forts .e { color: #5ad0ff; }
+body.rev .c4-bar.ally i, body.rev #c4MA, body.rev .c4-target.ally .c4-bar i { background: #ff3048; }
+body.rev .c4-bar.foe i, body.rev #c4ME, body.rev .c4-target:not(.ally):not(.third) .c4-bar i { background: #5ad0ff; }
+body.rev .c4-target .lead, body.rev .c4-tag.foe { color: #8ad8ff; } body.rev .c4-target.ally .lead, body.rev .c4-tag.ally { color: #ff7a8a; } body.rev .c4-target.third .lead { color: #ffe07a; }
+body.rev .c4-msg b.a { color: #ff5060; } body.rev .c4-msg b.e { color: #5ad0ff; }
+body.rev .c4-msg.good { border-left-color: #ff3048; } body.rev .c4-msg.bad { border-left-color: #5ad0ff; }
+body.rev .c4-big.win { color: #ff3048; text-shadow: 0 0 40px rgba(255,48,72,.6); }
+body.rev .c4-mrow.ally .mbar i { background: linear-gradient(90deg, #8a0c1c, #ff3048); } body.rev .c4-mrow.foe .mbar i { background: linear-gradient(90deg, #2a7ac0, #5ad0ff); }
+body.rev .c4-orders button.on { border-color: #ff3048; background: rgba(192,42,60,.3); }
+/* Archiostal: the Prime Good's host in ivory and gold */
+body.rev.archgold .c4-cond .lose, body.rev.archgold .c4-side.foe .c4-h, body.rev.archgold .c4-mrow.foe em, body.rev.archgold .c4-forts .e, body.rev.archgold .c4-msg b.e, body.rev.archgold .c4-tag.foe, body.rev.archgold .c4-target .lead { color: #ffd678; }
+body.rev.archgold .c4-bar.foe i, body.rev.archgold #c4ME, body.rev.archgold .c4-target:not(.ally):not(.third) .c4-bar i { background: #ffd678; }
+body.rev.archgold .c4-msg.bad { border-left-color: #ffd678; } body.rev.archgold .c4-mrow.foe .mbar i { background: linear-gradient(90deg, #8a6a20, #ffd678); }
+#c4Boss { color: #8ad8ff; } #c4Boss .c4-bar i { background: linear-gradient(90deg, #2a7ac0, #a8e4ff) !important; }
+.c4-boss { position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 46px); left: 50%; transform: translateX(-50%); width: min(440px, 56vw); text-align: center; font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: #ffd678; pointer-events: none; z-index: 3; }
+.c4-boss .c4-bar { height: 8px; margin-top: 6px; } .c4-boss .c4-bar i { background: linear-gradient(90deg, #a07a20, #ffe7a0) !important; } .c4-boss small { display: block; font-size: 9px; letter-spacing: .25em; opacity: .7; margin-top: 4px; } body.rev .c4-orders button kbd, body.rev .c4-mapbtn kbd { color: #ff5060; }
+.mi.locked .lbl { opacity: .45; } .mi.locked .note { color: var(--crimson); }
+.sv-panel .ch-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.sv-panel .sv-intro { margin: 0 0 14px; }
+#gDone .sv-epi { font-size: 13px; line-height: 1.6; } #gDone .sv-epi p { margin: 0 0 10px; }
 .c4-torders { top: calc(env(safe-area-inset-top, 0px) + 556px); } .c4-torders span { color: #ffd23a; } .c4-torders button kbd { color: #ffd23a; } .c4-torders button.on { border-color: #ffd23a; background: rgba(176,138,24,.3); }
 @media (max-width: 640px) { .c4-torders { top: calc(env(safe-area-inset-top, 0px) + 470px) !important; } }
 @media (max-width: 640px) { .c4-orders { top: calc(env(safe-area-inset-top, 0px) + 268px); width: 80px; } .c4-orders button kbd { display: none; } }
@@ -330,6 +352,8 @@ body.blackout .whisper { opacity: .92; }
 .cine-layer { position: fixed; inset: 0; pointer-events: none; opacity: 0; z-index: 6; }
 #cineBlack { background: #000; }
 #gore { width: 100%; height: 100%; z-index: 6; opacity: 0; }
+/* on the Sevirrus campaign menu the blood runs down the lens behind the menu text, so the menu stays readable */
+body.sevmenu:not(.cine):not(.game) #gore { z-index: 0; }
 #cineBlack { z-index: 7; }
 #cineRed { background: var(--crimson); z-index: 7; }
 .cine-card { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; z-index: 8; pointer-events: none; opacity: 0; transition: opacity .6s;
@@ -386,7 +410,7 @@ body.combat .g-hp { display: block; position: fixed; left: max(16px, env(safe-ar
 .g-boss .g-bar i { background: linear-gradient(90deg, #7a0a16, var(--crimson)); }
 @media (pointer: coarse) { .g-stick, .g-ex { display: block; } .g-help, .g-prompt kbd { display: none; } .g-dodge { display: none; } body.combat .g-dodge { display: block; bottom: calc(env(safe-area-inset-bottom, 0px) + 128px); } }
 @media (max-width: 820px) { .g-help { display: none; } }
-.h-run, .g-sev, .g-blast { display: none; } body.run .h-combat { display: none; } body.run .h-run { display: inline; }
+.h-run, .g-sev, .g-blast, .h-stalk, .h-chase { display: none; } body.stalk .h-site { display: none; } body.stalk .h-stalk { display: inline; } body.chase .h-run { display: none !important; } body.chase .h-chase { display: inline; } body.run .h-combat { display: none; } body.run .h-run { display: inline; }
 body.run .g-sev { display: block; position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); top: calc(env(safe-area-inset-top, 0px) + 112px); z-index: 8; text-align: right; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--dim); }
 body.run .g-sev b { display: block; margin-top: 4px; font-size: 13px; letter-spacing: .14em; color: var(--bone); font-weight: 500; }
 body.run .g-sev.near b { color: var(--crimson); }
@@ -560,6 +584,7 @@ body.run .g-sev.near b { color: var(--crimson); }
         <button class="mi" data-act="begin"><span class="k">I</span><span class="lbl" id="beginLbl">Begin</span></button>
         <button class="mi" data-act="continue" id="miContinue" hidden><span class="k">»</span><span class="lbl">Continue</span><span class="note" id="contSave"></span></button>
         <button class="mi" data-act="chapters"><span class="k">II</span><span class="lbl">Chapters</span><span class="note" id="contNote">Investigation</span></button>
+        <button class="mi locked" data-act="sevcamp" id="miSev"><span class="k">✠</span><span class="lbl">Sevirrus Campaign</span><span class="note" id="sevNote">Beat the game to unlock</span></button>
         <button class="mi" data-act="saves"><span class="k">III</span><span class="lbl">Save / Load</span></button>
         <button class="mi" data-act="archive"><span class="k">IV</span><span class="lbl">Archive</span></button>
         <button class="mi" data-act="settings"><span class="k">V</span><span class="lbl">Settings</span></button>
@@ -648,6 +673,22 @@ body.run .g-sev.near b { color: var(--crimson); }
     <button class="close" data-close>Return</button>
   </div>
 </div>
+<div class="panel-wrap" id="pSevCamp" hidden>
+  <div class="panel ch-panel sv-panel" role="dialog" aria-modal="true" aria-labelledby="hSevCamp">
+    <div class="eyebrow" id="svEyebrow">Sevirrus Campaign · another history</div>
+    <h3 id="hSevCamp">What he became</h3>
+    <p class="sv-intro">Another history, told by the one who made it. Play as Sevirrus, from the massacre on Carax to the stars beyond Aridaxx.</p>
+    <div class="ch-grid">
+      <button class="ch-card sv-card" data-sv="1"><span class="ch-img"><img alt="" data-from="0"></span><span class="ch-txt"><span class="ch-n">Chapter I</span><b>Massacre on Carax</b><span class="ch-d">1790 AD. Sevirrus walks the dark edge of the mine workings, killing the settlers’ lookouts one by one, until nothing stands between him and their camp.</span><span class="ch-lock"></span></span></button>
+      <button class="ch-card sv-card" data-sv="2"><span class="ch-img"><img alt="" data-from="2"></span><span class="ch-txt"><span class="ch-n">Chapter II</span><b>The Foolish Cousin</b><span class="ch-d">1790 AD. Alphinos burns. Damix runs for the keep, and you are the thing behind him.</span><span class="ch-lock">Clear Chapter I to unlock</span></span></button>
+      <button class="ch-card sv-card" data-sv="3"><span class="ch-img"><img alt="" data-from="3"></span><span class="ch-txt"><span class="ch-n">Chapter III</span><b>Assassination of Damix and Jakal</b><span class="ch-d">1790 AD. The throne hall. A cousin, a father, and a crown.</span><span class="ch-lock">Clear Chapter II to unlock</span></span></button>
+      <button class="ch-card sv-card" data-sv="4"><span class="ch-img"><img alt="" data-from="4"></span><span class="ch-txt"><span class="ch-n">Chapter IV</span><b>Siege of Kesh</b><span class="ch-d">1790 AD. Arixal Chompjak marches on Kesh, and your mother and sister ride with him.</span><span class="ch-lock">Clear Chapter III to unlock</span></span></button>
+      <button class="ch-card sv-card" data-sv="5"><span class="ch-img"><img alt="" data-from="5"></span><span class="ch-txt"><span class="ch-n">Chapter V</span><b>Defense of Alphinos</b><span class="ch-d">1800 AD. Arixal at the gates, Jazmak beneath the walls. Choose who dies first.</span><span class="ch-lock">Clear Chapter IV to unlock</span></span></button>
+      <button class="ch-card sv-card" data-sv="6"><span class="ch-img"><img alt="" loading="lazy" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCAEOAeADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDySikopnfcWikopiuLRRxj3op2FcKKWiiwXEopaKLCuFFFFFguFFFFFguFFFLTsFxXGG4GPxptKpAPIyPSiiwXEpaKKLBceKswR4G89+lRwxF9pIO31q9t4AotqJyIkDbht4PrU6R4Xj86lt4CecVM6qowKTlZaGTdyiY+cmopB2q868e9RLDuPIrGwrlaGAswrTgtwq5NJEix9am37hgDirjdILoMZ4FKI88GlUhRlqZ9oG7ArSF3JIHJWCRAoqnM3apppciqpyTzXfCD6mMpjSMgjpTUiCnJ5qXFJim6UW02iecTFNNPpDVcoKQw0mKdRijlK5hhFJinkUmKXKPmGEUsce9sU7FLGdrUnEakW4kMY4qQTYqMScVEzZaseS5fMTTTAjNUJH3GrLIWqIRAdapRsJyuQilGasLDxkVNHAG6ii4ioA2M4ozWgIO2KqXEJRs44oTuJ6EBppGafSU3G6BSsR4qvOmDuHTvVwpkZ9KYyZGDjmuSUbOx0RldXKFFPZCrEEdKaFY9Aag0uJRS0lIdwooopDuJRSUVRDYuTjHaikpaBXFHJ60UlLTFcKWkpadhXClIAPByPWiinYLiUtFFFhXCilxRRYLiUUtFOwXEopaKLBcKAKKmtY/Mk56Dk0guW7dNkQB69atQRmRgKjUZq6rCCPH8R60mZykPchBsWo8Z+tIDnk04egrJ6kcwxlzTkQmpEjyeatxQcZNNRC5WWHPWmzypCuB1q1cMI04rEuyzN1obsDkTNNuGRzUe41V3NjGaXLHBzXXHE0orSJi03uy11pGIXqar+Y+MZpvJ6mqljIpe6hKJaBU9DQRUCKN4qya6MPUdWN2iZaMZikIqSmmtuUSkR4pcU4iko5SriYoxS0ClyhcTFNIqUCkK0couYmhQFRStBzmiDPfpUksoAwKycXc0U1YXYNlQyLipEJxzUcrZNLkD2g+Fc1o29tkZxVWyj3EVtWylV5FYVNDWDuQ/YwRkdar3FmCpyOa11BqO4QbaxTdzR2OPuYTFIeOKiIyK2b5FKsMciswoMH1FdcHdHPLRjIQGbaeh4qJ0KMVPapUG2QH3qxqEXCSjuMGs60epdKXQyblOjD8ar5PrWgyhlIPeqDDBIPauVo6Ewzx3zmkyaKCQTwMUrFXDNHYnjiikpFJjaKKKZDYUUUUybi1M9rPHEJXjYIe9QHpxUp1C6eIxPKShGMYFPREtvoMpaapyKdTC4tLSClphcKXFJThTsFxMUoxkZzjvijFGKdguIcZ46UU7FKi7mwaWwrjcUhpxGDSbdzAUPYLja0LKPbFuPVuapiPMwjB6mtZFxhRUJA2OjwoLt0FQ+YZZM9qZdSYPlr0FPt0wKmTvoc7ldllMnAFW4o8cmo7ePNXAAo56U1ELgiBfmNK1wAMCqt1chRhaqCbPWpcrbBzFmaQyH2qpKq9TSvPgVUllLHrUMVxj/e4pM0samRsCpfs54GfrWtPD1KivFaEuSW5DSirJt1I44pRbqAM9a2+o1b2J9oiKAEyDHapyKcqhegxS4r0cPQ9lDlZnKV2MpCKfijFbcorkWKMU8igClylcwzFGKk20m2jlFzCAUoFKBTsUcomwU4FCxl2oxT1bb0pOIuYWTKcVCo3NUjEseabgg5pcocxpWSAMK2kAC1hWcvPNai3A21x1abudNOorFl5AtMkcNVCa4y3BpiXWDzWfsWX7Ujv1GSRWSy8kg1o3cobPNZaNhyG6GtoRaREppkWfmq67iW1ANU5Fw5FKrEKRVygpIhSsxjKVJBGDVG6XbJn1rQPPNVbtcx59DXBONnY7ISvqU6KBSqVz82enaoNLiUnelzSVLKTG0UUUyWwoopaZFwqAcGp6hbhzRILksfSn1FGeSKlFVHYTYtFFLVWFcUUtIKWmFxRSikFTOB5asBQ3bQLjdgpQu1gaep+UjAOe/pTW7fWouwuBjBJppjAO7NTBijhlOCO9EoA6elK/QCexgD3XmHnaM4I4q5OohQvn6UmnJiHf3aotUf5ljFD0VzOcimgMkma0IE5AqG3iwPer8EfepgjG5YhAA9hUF1OckLUsjbFx0qjO4ANVMLlaV+eTzUTSY6VHI/JqS2AbcSKmjS9rNRE3ZXCNGkBLcelSC3HGTz3qTgUor2IYOlFWauZObCOMJnb3pxozSZrpUFFWRN7ig0uc1GTSg0xj6UUgPFGaLCHUuKaDSg0WEG2lC0oNLRYVxNtIVp9GKLC5hm2jFSYoxRyi5iPFFPxQRSsFxuKXFGKWlYVxUYrUn2hgMCoqMVLgmCm0I0rFs0/eCBULuinBPNGM9Kz91uyZXM0NuHLHiq7GrDLULLRylKVxhOTzSUpFIeKVi7jiMiopV3Iw9qmUZB+lNIrgxEbTOmjK8TIxRinSrtkYehptcx1JhijrRRSKQ0ZJwASaTNJnHIpKVxMdmjdTaKdyGO3VHJ9+nUyTqDQ2IchwwNS76gFSUJ2EyTf7Ub/amZozVczES7/ajf7VHS0czAk8z2pyPuzyBgE8nrUNKKfMwLUckZKh32jucZxQ0iYwDVfFFIC00qHvThOoRlBB3DuKp0uaAOitJYo7WMMwBxk1Sl/fXbMOVB4rL3E96kSWRPusRRJXIlFs3bdNxA7VogBEya5iPULmPo/5ipW1a6cYZl/75qo2SI9mzTuZMk81l3E/YVG93LIMHH4CoMnOTzUNNsFBjgcnmrsOFTCnNUXk3Y4Ax6U6KYx5wM5rpw040ajvqu4pU5NF/NOFUhd/7NOF3/s/rXo/WqXcy9lPsW80ZqCOfcGO37oz1pou17ofzp/WaXcPZTXQsU+C8s7aRheQSTBk+XYcYPrVc3ClC204Bx1qtdqr+XIjE5HINY1sTHl9x6lwotv3loXlcMoYZwelLmqkM4VApByBUpmAzxnABODWkcTTsrsl0p9EWFNPBqkLpPQ04Xaehq/b0u5LpT7FwGnZqs8yxxq55z2Hb60n2yLapGcnr7UvrNO61D2E9dC3mlBqtDcCZwqg/UnApv26MHBVs1X1il3M3Rqdi5mlqob6MYyr/lTf7QT+41H1il/ML2NTsXqQ1T+3xsOAR2yRTpLyOM4IY++MUvrFK9rh7Cpa9izSVU/tCL+61B1CP+61Ht6X8wvY1OxcqOcNsypxiq41GP8AuNTZNQRkICGs6talKDXMCo1L7EphJTcT81RLI0Z9qT+0V4/dt+dQzXgkIIjIx71w1o04pTpS978zWNOo9JI0eoB9ajYVTS/CrjYT+NB1DPSP9a61iabSu9SPYVE9idlqNhUJvmPRBUbXbn+FRUvE0+5rGjPsXouTSfKVBRt3r7VQ+1SDoQPwqIOy/dYj6Vy16sZtWN6VNxvcW6BE71FzTmYucsSTSfhXM2dCE5pY0eRwkalmJwAB1oxVvRtUi065aaS3Mp24XBxikNtpaGdj2pOKTI9KMj0qRsXijIpuR6GjcKCWO3e9IQD1pA1LkUyRAAKcMetG5fQUbl9BQAvH96lyP736UgbPajj1/SmIXPoaX8RSfL60o2mgBQMntUmMDmlChFzg5pjMT/eqtib3An2NH50nP+1S4PofzpFB36Uv4U0gg85FL+J/KgB3PpSg+1M/E0uPdqYD+v8ACaMHsv60z5h0zTgHNMBcMOoNKG+tN2v60vlt6igB24HtSqQGB6juKbhx6GhU3nL4AFPca3JZ4wrkxkGMn5SKi/EUgdh0Ipd5P3tpoEPGVXhvfimgk9T+dAKHqSKdsB6MT9KYOQhOFADZpMjAG7p7UhCjqG/KjI7Z/Ki47i7myAMsM8VKzuCWGF7ZA61EshXoD+VG7I5LfjTuO6sLn6UAg/8A1qZ8tKGUUriJM5TazHAPrRxjHH50zen92jenoaLhccGZJFKkcHPrSktncTz6mmZTsKPl9KLhcUMwTBzjPFG72NJuI4B4pRIfUflRcGIcnHXj3pzHJ55J96BJj+ID8KQlSOWouF9CRQu7yztyejZ4qMsASMflTUCsyjBGRwSe9OIwcbj+NDVgYZB7GjA9D+VKFY8Lk/SmkMPX8qQhSPY/lTTn/IpMv6mjc396kAc+1Lg+opMn1oxSAUg+tNOfak6dxSbj6ikAufpRn6Um9qN59qBi/jSf8Cpcn2o59KRSI5DhevJqGpZEZjwpwKj8t/7p/KkWhaMH1pM0m6pEx+0dzSbVpm6jdTJZJhaPkFR5Jpw49KZIp9lpNv8As0u4+tG73oEG3/Zpdp9KTf70bvegQ4Kf7oqdIxGu9wM9hSwx7U8yTPsPWopGeRskcelXsRfmdkDu7HsBSZf+8Kbsb0/WnBGqSxQX/vUvzf36Ty29qXyz7UwGMWHO7NODtSSJhc56UK5wOlAC7n96Mv6Ubj7Uu40DE+f0pRvHSl+c9j+VGH9D+VMQeb65o8z60hjZucc0qp2ZcGjULoPMo3n3/OpBEPb86Xy8f3fzphchD47CniQegFPCD1H5Uuweo/KgLjN/0o8z3FBiU9yPoKa0YXux/CgLkgnbuQR7ijzEPUY+lRDZ70vyeh/OncCTAP3JB9DxQUkHY/Wo8r/d/WnLJt+6MfiaNA1F2setJsPtTxcH+JFNHmI3Rtp9xmjQLsaFPtS4I/hFBWXqhDD/AGaYZJAcEkfhQF7jskfw0mSf4f0pu5z3NHz/AO1+dIYu0noDS+W390035/elG/uKAF2eqn86cEA54/E0wlh/DTd/tQBMRk5yM0FQckt9ah357VNa48zczbcc4x94elNajV2XLWG38o75CW6gg0mpJFNcNJbfLEAMjOecc1dtZtOjk3YUh1I2nntWVOWh3bV/dv0OeaQLW5Fhh/E1LvI65/Ko/M9c0bx6mi5NiTzR/do8xe6/rUfy+1GR2pXCw8up7Y/Cmk5/u/lSb8dxR5lK47BhuwH4Un7wfw/pS+aPSjzR6GkAmX9P0oy1L5vp+tHmE9hQUhMt7/nRub3pd3sKMj3FIpFfaPSjaPSgux6Eim/jUjYFW7IfypNh9KWkpkMNje350bT3IH40Y9jS4PoaCQ2f7S/nRt9WFLtb0pQjelMQm1f7/wClWoLdVXzpj8g6D1otrbjzJuEH60y5kaZ+OEHQVaVldmbbk7IdLcrI2cMB2FR+avoaZ5Z9RSiP3qb3LSSHiZf7n60ed6KPxNN8setOEY96LjDzz/dWjzm7AUvlr70vlr6U7iGtM5H8P/fIpY3JXoPwFO2LjpVdepFFx2RZ3kd6Que7VEKKLhYl3/7VJvH96o6KAJNwpGKsOQabR9BQMekpXhuR2NSB89qh2k/wn8qAHTnB20ATbj6Ubj6CoxID0Bo3+1MQ/cfajcaZuPpRuPtQApXd1pAMdtwpNxoyfWgZIuw+x9DT9i+gqucnqaPmHQn6UAWNoHYUce1QB/72RThjtii4iXIHcCnCY9CwYeh5qGincLJk2+E9VKn1WjYrfckB9jxUNFFxW7D3Dp95GHvim7/alWR0+6xFO81W/wBYin3HBo0DUj3+1G49wKd+4bpIUPo3NBhfGUw4/wBk5pWYcyIz1yMA+1PMrlUTauFPYdaYQw4KkfUUjkqvIwT0pptMtM1DcWf9nRwR2Jju/MJe63feUg/Ljt9apySqYxCwwUOPY0z96swRjnC9qRlLMSMDNN6LQqT0ABT0ANLtHoKb5fqfyFKEx/EagzAgegpNi+lIUfs2aaVbuD+BoAUoOxppXHcUnHf9aOKQxDSZp1FIYgB9KXafSkpcn1NIpAFanYb1FJuNG72oKQ3A9KMD0pMn2pMn1FAMdiim5PrRz60EMfRUf4mjFMkkqzbwbh5knCD9aZaWvmHe4wg/Wi8ud/7uPiMfrVpWV2ZSk2+WIlzciQ7VOEHQVCHX1qPFKKlu5SSSsiTevv8AlRvHoaZS0FD9/saN59KaKKAHBz6Cl3N7U0UtAC7m9f0qJBmXBqSoidsoPvQBZ8pff86Xy09KN6/3hR5i+tMBQi/3RS7R6Cm+Yvv+VHmDspoAfj2opnmH+7+tJvb0FMCSio97+35Ubm/vfpQAkkX8SdfSow2eD1qXLf3jTWTPOeaQCUUsbKDtkUZ9atxWskgzHESPpQBTzR+B/KrkkLw/6yNl98UymBX2t/dNGxv7tWKKAuQeW3oKBEwPBx9KnxRigLkDCRewI9RTNxPerVMaNW6j8aAIMn1NH4mntCw+6cj0NMJwcMCDSGJijHtS0YJ7UANpQSDkEj6U8QyN92Nz9BTxaTkZER/HiizJckIt1KBhiHHowzTjNG5BKlCP7vI/I0fZJP4ii/VxSfZ1H3p4x9Mmq94m8eg8Pm5URvuUjuMU5o3X7ykVEI4R1nY/7q0+OWOL7rzH8QBQ9dxuT6CUU9ruNiN0APvnBp3nQsP3e1D6Ouf1pWXcXM+qIqACegJ/CnMboZKbGX1jANV2nnBwzuD6dKHoNNvYsCJ2/gP5U02+eoC/jiqxdz1Zj+NNzU3Q9SwYVH/LZB+OabtjH3pgfopqGildDs+5NmAHlnP4YoDQ9lY/VqhpKLlJFjeg6Rr+Jo80joqj8KgB9DS7jSuWkgpKTJ9qTJ9aBsdRTefWk69zQQPqzaWxlO5uEH60y0tTM25shB+tW7iYIvlRcY4OK0jHqzGcm3yxIby6XHkxEBRwSKpZqcAegp1S22yoxUVZFfn0P5UoVv7pqelFAEIR/wC7+tKI3/2ampaLARCJv7w/KlEP+3+lS0tAEYhHcmnCFPc/jTqWmA0RJ/dqtdKFcYGMirlVrwfdNDARcFQadUcRylPpALRRRTAWigU9YpG6RufwoC4ylqdbO5YcQvj3FOFjP32L9XFPlfYnnj3K1FWvsYH3rmEfjmjyLYfeuc/7qGnysOdCadaSXt7HBCAZGOFzwM1qKLmGeSCV4iY2KlkOQcelZ0c62ZkltnbIXAZhjBPFSWsnA5o2NIs27ayk1CT7MLuOFnB2M68bscD8elc/MpDfMu1skMvow4NasUxBBBwRyKoCaSNpeVLGQkkgHOeaAle2hXCseik/hT1t5m5ETn8Km+1T9pCPpTDLI3V2P409DP3gFnOR9zH1IFH2Rv4pIl+rUwknqaKNAtLuP+zxD71wufYE0eXbDrJIfotMoouuwWfcfi2H8EjfVsUhaHGPs6kf7RJptGKLhyoRnKj91HCv1TNQtd3KdflHqqjFTYoIpXY+WPYr/aJX/wCWrH8aYSSeST+NSvbo3I+U+oqJo5E7bh7VLuNJDcUlKGB46H0NLSGNxSYp+KTFADaSnYpMUAIGZTlSQfY1KLqTGHCyD/aGaiNJRdoTSe5Nm2f7yNGfVTkUn2YN/qZUf2PBqGkJA7ii/cVn0Y6SKSP76EfhTKkS5kThXYj060/z1k/1luD7rwaWg7tEFFWPIicZSQofRxTDaTDngj1XmlZlKSIqXNL5RH3iaXy1pGiI6KKKY2FT2lsZmy3CD9aLa3MzZPCDrV6WQQpsQc9h6VcY9WYTl0W4k8oiTy4+D/KqdLtZjnBJNPEMh/gNDbkJJRRHS1L9nk77R9TR5Sj700Y/GjlYc0e5HS0/FuPvXA/BTR5loP4pG+gp2FzIbS0v2m2HSFz9Wo+2oPu2yfiSaLLuHM+wlOCk9AT+FN+3y/wpEv8AwGkN/cn/AJa4+gFHuheXYnWCU9I3/Kni0n7pge5FUTczt1mf/vqoyzE8sT9TReIWkaf2Yj70sS/VxUNxBbsoDXcYx6AmqVI4+Wi67Byy7luGKyGR9okb6JUv+hD+CZv+BAVnQHD/AFqzQpeQuXzLHm2w+7ag/wC85pftQH3beEf8BzVeijmYciLH22fsVUeyimm7uD1mf8DUNFHM+4+SPYcZHPV2P40mc0lLSGFISFGWOBS9iegHU1FJH9qi3wZbYfmA7e9JuxcY3eo92D2kxQg42n9afay5UVUhJSCVDn5yAabE5hba3TsfWhPqN6OxuJJxVG7YbnO4g788fSiObOBmnTQPOC0a5BPr0xSk9NC6dnKzGQ3AY7X4PY+tWKotB8o5G72NLDcNGdkmcfypp6amc0lJpF2ihSGGQcilqiQooooAKKMgdaaZYx1cD8aAHUYqI3MQ/iz9BTftQP3Y2NFwJsUYqDzpT92MD6mkLTnuo+gouBI8KP8AeA+tQPA6co2R6GlKyH70rfhSeSp6lj9TSAj8wZwwwaN69ufpUvlIP4RTTCVOY22mkAzLHojGl2Sn+AD6mnid04kXI9RUySI/3W/CgCt5Mh6sBR9n9XNWiKQiiwFb7OnufqaURIOiipiKQilYZHtA6CkxTyKTFIY2gMV+6SKXFIRQMk85sYcBx7ik/ct1BQ+3NR0UXY1FdBP3A7Oalt445DxFx6k1FBCZW/2e5q47pbx8fgKuK6smb6LcJpVt48KBnsKpm7lJzlR+FRSOZHLMeabQ5t7CUEtyU3Mx/wCWjfhTDJIert+dMoqbsdkKTnqaKKKBBS0lKKAFooopgFLRRQIKWkpaAChuVNFHagCNDhwauVS71cTlQaEAtFLRTAKKKKACiikLqOrCgBk8rxRnYMq3DAiqSzPBLuiYqexFXjMg75qPdFnIiyfpSY7kEt5LPxIQeewxUwwygMM1WkhYZccDrg1JEs7DCwu30XNJMTLCYXoMUk0AlYNvKjHI9aFt7pj/AKrb7sQKGiIYhzkj0PFUwJF2RoFDDA96ZK0TDk8+1IEX0pcAdBSAZFK0R45HoasC5d/uIPxNREAjBqPDIcigCyWnPdRSbZD96U/hRFKH4PBqWmBF5K9yx+ppREg/hFSUUWAQKB0ApaKKACilopgJijFLRQA2jFOoxSAbionhU8jg+1TUmKAIQ00X+2KelwjcH5T706mPGrdRSAl69KQiq+x4+Y2/A04XGOJFx70ASEUhFODKw+U5oIpFDMUhFPxTcUDQ2kp2KMUi0WCywx+gFZ8sjSMS34CnTSmRsnp2FRVUpXJjG2rCiiipGxKWiimSFFFFAgoopaBBS0lGR60wFpaZvFAbPQGgB9LTQHPRKURyn0FAhaKUQMer04W692JoArHqasRTKqAHrUUqBHwOlLHjnNAEvnjspNJ5znon50UUAJvlPoKPnPVzS0tADNnqSaXYvpTqKADAHaloxRQBDcyFRsGMN1psFzJGuzcw+lMvAd4PbFOtQWfPYUr6jJ4pGmfG48dSasTqFK7TkEdapqfKuj6MKtMwZB7Gq6C6jKKWjFIYlHWlooERMmORUkU+OH/OlqN488igC2DkZoqpHIYzg9PSrSMHGQadwHUUUUwCiilxQAlLmiigAoopKACkpaSkAlJS0lACGmlQRyKdRQMgMWDlCQaUSyJw4yPWpTTCyjqRUjQ5ZUfocH0NOqs/lnp19qasjL0OfY0XKRaxSHiq5lc98UbGbktSKQyko5PQUbWNBTCil8s9zQIx3NBDG5HrSbhUgjWnBVHYUySHdnoKX5j0WphS0CIQkh9BThE3dqlopgRiEdyTTxEnpmnUtAhAijoopwxRRQAtLSUtAhRS02lpgVrkfODTIz81S3Q4BqBetSMnooopgLRSUtAgpaKKBhS0UjkhSV6jpQAls7JdSE84HANTzP5hDHGfaoo4muGM8JX5h8yk4waleJowoYqTjselHQEtStcbQY2ZcgNzXSXwtLjSo/s9vHE6DOVHJrnp13xMPyq7p80jWwTYTjg04voEkVaKkmiaN8Nio6QwooooEFFFFMQ1kDfWowWjbip6RlDDmkBJFKH9j6VJVIqVNTRT54f86dwJ6KM0UwCikooAKKaXUdSKY06jpk0gJKKrm4PYU0vI3ei4WLJIHU1GZUHeoNrHqaUR+ppXGPM47CmGVz04pQqjtS0DIzvbqTRs9TUlJSGN2ClwKWigaGkA0m0jkGnUUi0NpaSigbClpKKCWLRRRTJFopKWgQUtJS0CFopKWmAtLSUUALS0lLQAtFJS0CI7gZSqwq3KMoaqUmOxMvSlpqdKdTAKWiigLC0UUUALQeRRRQARKqEkFhnsBxUhIOMfmaZRQASLvjZfUU7TZTCjK7gDPApKKBk9xKspGAcjuahpKKBC0UlFMBaSik3Ad6QhaKaXFNLnsKAsSEZ61E645FKN7dAacLeRuox9aAEjmK8HkU83A7ChrZguQcn0qHoeRQOw8zOenFNO9upNPUg9KWgRGIz3NOEYp1FACYA6ClopKBi0lFFABSUtJSGFFFFAxKKKKBoKKKKRaGUUUUhsKKKKZIUtJS0ybBS0lFAWFpaSloFYKWkpaAsLRSUtMLC0tJS0BYKWiigLCPypqp3q4ehqqw5NDCw6On1GnWpKAsFLRRQFgpaKKAsFLSUtMLBRSbgO9JvFAWH0VHvNHzH1NILEmQKaXAoELnt+dPFv6tQFiMv6Ck3MelWVgQe9SBVHQCnYCmEkbsaetux6kCrVFFhEK26jqSakWJB0UU6inYA6UUUUBYKiliD8jg1LSUgsUWUocHg05WzwatOgcYNVJIyh56Uh2H0UxWx1p9ArBSUtFAWEooooHYSilpKQWCiiigdhKKKKRSQUUUUFJDKKKKRTQUUUUE2CiilpisFFFLQKwUUUUxWFpaSloCwtFJSigLCiiiimFhaWkpaAsFV3HzGrFQSj5qB2GjrUlR07caQWH0ZFR5NKBmmFh24Um+nrDnqaeIVHXmgLEO4mgKzdAashFHQCnU7BYriBj14qRbcdzUtFFhWGrEg7U8YHQUUUBYWikpaAsFFFFMLBRRRSCwUUUUBYKKKKAsFJRRQFgpGAIwRS0UBYqyRFeRyKYCRVzrUEsYHIqWFhoINLUVSKc0BYKKKKAsJRS0lA7BRRRSCwlFFFBSQUUUUikj//2Q=="></span><span class="ch-txt"><span class="ch-n">Chapter VI · Final chapter</span><b>Siege of Archiostal</b><span class="ch-d">1805 AD. Malana Prime. The Prime Good, Archamus, and his High Hierarch, Am-Grek, wait in their station above a green world.</span><span class="ch-lock">Clear Chapter V to unlock</span></span></button>
+    </div>
+    <button class="close" data-close>Return</button>
+  </div>
+</div>
 <div class="panel-wrap" id="pArchive" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="hArchive">
     <div class="eyebrow">Archive · Lore article 01</div>
@@ -665,6 +706,7 @@ body.run .g-sev.near b { color: var(--crimson); }
           <li id="archAssa" hidden><span class="when">1790 AD</span><div><b>The Assassination</b><p>In the throne hall of Alphinos Keep, Sevirrus murders Damix Chompjak and Emperor Jakal Chompjak XVI, and takes the crown.</p></div></li>
           <li id="archSiege" hidden><span class="when">1800 AD</span><div><b>The Siege of Alphinos</b><p>Driven from the plain of Kesh, the Emperor shuts himself inside Alphinos. Arixal’s army marches on it, and Jazmak Chompjak, brother of Jakal XVI and father of Arixal and Damix, camps his own host outside its walls, sworn to neither side, not even his son’s.</p></div></li>
           <li id="archZark" hidden><span class="when">1826 AD</span><div><b>The Cult of Zark</b><p>Released after twenty-six years beneath Alphinos, Hak Chompjak V returns to Carax in black and blue armour to end the cult that made him.</p></div></li>
+          <li id="archSevWin" hidden><span class="when">1800 AD · another history</span><div><b>The Unbroken Crown</b><p>In a history that never was, Alphinos holds. Arixal Chompjak dies beneath its walls, Jazmak’s host scatters, and Emperor Hak rules Aridaxx with no one left to stand against him.</p></div></li>
           <li id="archNv" hidden><span class="when">2125 AD</span><div><b>NOSTRAVECTOR</b><p>Blinded by Zark on Carax, Hak Chompjak V returns, and becomes the Emperor who saves the Milky Way from the Cult of Zark.</p></div></li>
     </ol>
     <div class="eyebrow">Archive · Lore article 02</div>
@@ -696,6 +738,9 @@ body.run .g-sev.near b { color: var(--crimson); }
 <script type="application/octet-stream" id="glbArixal" data-src="assets/glbArixal.glb"></script>
 <script type="application/octet-stream" id="glbAniz" data-src="assets/glbAniz.glb"></script>
 <script type="application/octet-stream" id="glbHanaxa" data-src="assets/glbHanaxa.glb"></script>
+<script type="application/octet-stream" id="glbArchamus" data-src="assets/glbArchamus.glb"></script>
+<script type="application/octet-stream" id="glbAmgrek" data-src="assets/glbAmgrek.glb"></script>
+<script type="application/octet-stream" id="glbGrek" data-src="assets/glbGrek.glb"></script>
 
 <script type="application/octet-stream" id="score" data-src="assets/score.mp3"></script>
 
@@ -830,6 +875,29 @@ body.run .g-sev.near b { color: var(--crimson); }
 <script type="application/octet-stream" id="vo128" data-src="assets/vo128.mp3"></script>
 <script type="application/octet-stream" id="vo129" data-src="assets/vo129.mp3"></script>
 <script type="application/octet-stream" id="vo130" data-src="assets/vo130.mp3"></script>
+<script type="application/octet-stream" id="vo131" data-src="assets/vo131.mp3"></script>
+<script type="application/octet-stream" id="vo132" data-src="assets/vo132.mp3"></script>
+<script type="application/octet-stream" id="vo133" data-src="assets/vo133.mp3"></script>
+<script type="application/octet-stream" id="vo134" data-src="assets/vo134.mp3"></script>
+<script type="application/octet-stream" id="vo135" data-src="assets/vo135.mp3"></script>
+<script type="application/octet-stream" id="vo136" data-src="assets/vo136.mp3"></script>
+<script type="application/octet-stream" id="vo137" data-src="assets/vo137.mp3"></script>
+<script type="application/octet-stream" id="vo138" data-src="assets/vo138.mp3"></script>
+<script type="application/octet-stream" id="vo139" data-src="assets/vo139.mp3"></script>
+<script type="application/octet-stream" id="vo140" data-src="assets/vo140.mp3"></script>
+<script type="application/octet-stream" id="vo141" data-src="assets/vo141.mp3"></script>
+<script type="application/octet-stream" id="vo142" data-src="assets/vo142.mp3"></script>
+<script type="application/octet-stream" id="vo143" data-src="assets/vo143.mp3"></script>
+<script type="application/octet-stream" id="vo144" data-src="assets/vo144.mp3"></script>
+<script type="application/octet-stream" id="vo145" data-src="assets/vo145.mp3"></script>
+<script type="application/octet-stream" id="vo146" data-src="assets/vo146.mp3"></script>
+<script type="application/octet-stream" id="vo147" data-src="assets/vo147.mp3"></script>
+<script type="application/octet-stream" id="vo148" data-src="assets/vo148.mp3"></script>
+<script type="application/octet-stream" id="vo149" data-src="assets/vo149.mp3"></script>
+<script type="application/octet-stream" id="vo150" data-src="assets/vo150.mp3"></script>
+<script type="application/octet-stream" id="vo151" data-src="assets/vo151.mp3"></script>
+<script type="application/octet-stream" id="vo152" data-src="assets/vo152.mp3"></script>
+<script type="application/octet-stream" id="vo153" data-src="assets/vo153.mp3"></script>
 <script type="application/octet-stream" id="songDrive" data-src="assets/songDrive.mp3"></script>
 <script type="application/octet-stream" id="songKesh" data-src="assets/songKesh.mp3"></script>
 <script type="application/octet-stream" id="songAridaxx" data-src="assets/songAridaxx.mp3"></script>
@@ -980,6 +1048,10 @@ body.run .g-sev.near b { color: var(--crimson); }
   const dropSave = i => { try { localStorage.removeItem(skey(i)); } catch (e) {} };
   function latestSave() { let best = null; for (let i = 1; i <= SLOTS; i++) { const sv = readSave(i); if (sv && (!best || sv.t > best.s.t)) best = { s: sv, i }; } return best; }
   function describe(sv) {
+    { const c = sevCh(sv); if (c >= 11 && c <= 16) { const n = c - 10, t = sv.phase === 'battle' ? ` · ${sv.ko || 0} KO · ${Math.floor((sv.time || 0) / 60)}:${String(Math.floor((sv.time || 0) % 60)).padStart(2, '0')}` : '';
+      return sv.complete ? (n === 6 ? 'Sevirrus Campaign complete · Malana Prime' : `Sevirrus · Chapter ${ROMAN[n]} complete`) : `Sevirrus · ${SEV_TITLES[n]}` + (n === 2 && sv.check ? ` · checkpoint ${sv.check}` : '') + t; } }
+    if (sv.chapter === 8) return sv.complete ? 'Sevirrus Campaign complete · the crown unbroken' : sv.phase === 'battle' ? `Alphinos Unbroken · ${sv.ko || 0} KO · ${Math.floor((sv.time || 0) / 60)}:${String(Math.floor((sv.time || 0) % 60)).padStart(2, '0')}` : 'Sevirrus Campaign · before Alphinos';
+    if (sv.chapter === 7) return sv.complete ? 'Sevirrus Campaign · Mission I complete' : sv.phase === 'battle' ? `The Emperor at Kesh · ${sv.ko || 0} KO · ${Math.floor((sv.time || 0) / 60)}:${String(Math.floor((sv.time || 0) % 60)).padStart(2, '0')}` : 'Sevirrus Campaign · before Kesh';
     if (sv.chapter === 6) return sv.complete ? 'The end · the Cult of Zark is broken' : 'Chapter VI · the shrine on Carax';
     if (sv.chapter === 5) return sv.complete ? 'Chapter V complete · Alphinos' : sv.phase === 'battle' ? `Battle of Alphinos · ${sv.ko || 0} KO · ${Math.floor((sv.time || 0) / 60)}:${String(Math.floor((sv.time || 0) % 60)).padStart(2, '0')}` : 'Chapter V · before the battle of Alphinos';
     if (sv.chapter === 4) return sv.complete ? 'Chapter IV complete · Kesh' : sv.phase === 'battle' ? `Battle of Kesh · ${sv.ko || 0} KO · ${Math.floor((sv.time || 0) / 60)}:${String(Math.floor((sv.time || 0) % 60)).padStart(2, '0')}` : 'Chapter IV · before the battle of Kesh';
@@ -999,9 +1071,42 @@ body.run .g-sev.near b { color: var(--crimson); }
     return p;
   }
   const chOpen = (n, p) => n <= 1 || !!p['c' + (n - 1)];
+  // the Sevirrus campaign: opens once the story has been finished; its missions are tracked on their own
+  const SKEY = 'sevirrus.sevcamp';
+  const sevCh = sv => sv.chapter === 7 ? 14 : sv.chapter === 8 ? 15 : sv.chapter;   // the first two missions became Chapters IV and V
+  function sevProgress() {
+    let p = {}; try { p = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) {}
+    if (p.m1) for (let k = 1; k <= 4; k++) p['s' + k] = true; if (p.m2) for (let k = 1; k <= 5; k++) p['s' + k] = true;
+    for (let i = 1; i <= SLOTS; i++) { const sv = readSave(i); if (!sv) continue; const c = sevCh(sv); if (c < 11 || c > 16) continue; const n = c - 10 - (sv.complete ? 0 : 1); for (let k = 1; k <= n; k++) p['s' + k] = true; }
+    return p;
+  }
+  const sevNext = p => { for (let k = 1; k <= 6; k++) if (!p['s' + k]) return k; return 7; };
+  const SEV_TITLES = ['', 'Massacre on Carax', 'The Foolish Cousin', 'Assassination of Damix and Jakal', 'Siege of Kesh', 'Defense of Alphinos', 'Siege of Archiostal'];
+  const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
+  const sevUnlocked = () => !!progress().c6;
+  const MKEY = 'sevirrus.menuCampaign';
+  const sevMode = () => { if (!sevUnlocked()) return false; let m = null; try { m = localStorage.getItem(MKEY); } catch (e) {} return m !== 'story'; };
+  const setSevMode = on => { try { localStorage.setItem(MKEY, on ? 'sev' : 'story'); } catch (e) {} };
+  window.__menu.markSevCleared = n => { const p = sevProgress(); p['s' + n] = true; try { localStorage.setItem(SKEY, JSON.stringify(p)); } catch (e) {} refreshMenu(); };
+  function renderSevCamp() {
+    const p = sevProgress();
+    document.querySelectorAll('.sv-card').forEach(c => { const n = +c.dataset.sv, open = n === 1 || !!p['s' + (n - 1)];
+      const img = c.querySelector('img'); if (!img.src) { const from = img.dataset.src ? null : document.querySelector(`#pChapters .ch-card[data-ch="${img.dataset.from}"] img`); if (img.dataset.src) img.src = img.dataset.src; else if (from) img.src = from.src; }
+      c.classList.toggle('locked', !open); c.classList.toggle('cleared', !!p['s' + n]); c.setAttribute('aria-disabled', String(!open)); });
+    $('#svEyebrow').textContent = `Sevirrus Campaign · ${[1, 2, 3, 4, 5, 6].filter(n => n === 1 || p['s' + (n - 1)]).length} of 6 open` + (p.s6 ? ' · complete' : '');
+  }
+  function updateSevItem() {
+    const on = sevUnlocked(), p = sevProgress(), b = $('#miSev');
+    b.classList.toggle('locked', !on); b.setAttribute('aria-disabled', String(!on));
+    const sm = sevMode();
+    const lbl = b.querySelector('.lbl'); if (lbl.dataset.busy) setTimeout(updateSevItem, 400); else lbl.textContent = on && sm ? 'Story Campaign' : 'Sevirrus Campaign';
+    const nx = sevNext(p);
+    $('#sevNote').textContent = !on ? 'Beat the game to unlock' : sm ? 'Switch back to the story' : nx > 6 ? 'Switch · complete' : nx > 1 ? 'Switch · Chapter ' + ROMAN[nx] : 'Switch · play as Sevirrus';
+    $('#archSevWin').hidden = !p.s6;
+  }
   window.__menu.markCleared = n => { const p = progress(); p['c' + n] = true; active = { chapter: n, complete: true }; try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch (e) {} refreshMenu(); };
   // ---------- export / import: one code carries the cleared chapters, all three slots and settings ----------
-  const XPRE = 'SEVIRRUS-SAVE-1:', XKEYS = () => [PKEY, 'sevirrus.quality', ...Array.from({ length: SLOTS }, (_, i) => skey(i + 1))];
+  const XPRE = 'SEVIRRUS-SAVE-1:', XKEYS = () => [PKEY, 'sevirrus.quality', 'sevirrus.sevcamp', 'sevirrus.menuCampaign', ...Array.from({ length: SLOTS }, (_, i) => skey(i + 1))];
   const xmsg = (t, bad) => { const m = $('#xMsg'); m.textContent = t; m.classList.toggle('bad', !!bad); };
   const b64e = str => { const by = new TextEncoder().encode(str); let bin = ''; for (let i = 0; i < by.length; i += 0x8000) bin += String.fromCharCode.apply(null, by.subarray(i, i + 0x8000)); return btoa(bin); };
   const b64d = b => new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0)));
@@ -1015,8 +1120,8 @@ body.run .g-sev.near b { color: var(--crimson); }
     let obj; try { obj = JSON.parse(b64d(code.slice(XPRE.length))); } catch (e) { throw new Error('That code is damaged or incomplete. Copy the whole thing and try again.'); }
     if (!obj || obj.game !== 'sevirrus' || !obj.data || typeof obj.data !== 'object') throw new Error('That code is damaged or incomplete.');
     const keys = XKEYS(); Object.keys(obj.data).forEach(k => { if (!keys.includes(k)) delete obj.data[k]; });
-    for (const k of keys) { if (obj.data[k] !== undefined && k !== 'sevirrus.quality') { try { JSON.parse(obj.data[k]); } catch (e) { throw new Error('That code is damaged or incomplete.'); } } }
-    keys.forEach(k => { try { if (obj.data[k] !== undefined) localStorage.setItem(k, String(obj.data[k])); else if (k !== 'sevirrus.quality') localStorage.removeItem(k); } catch (e) {} });
+    for (const k of keys) { if (obj.data[k] !== undefined && k !== 'sevirrus.quality' && k !== 'sevirrus.menuCampaign') { try { JSON.parse(obj.data[k]); } catch (e) { throw new Error('That code is damaged or incomplete.'); } } }
+    keys.forEach(k => { try { if (obj.data[k] !== undefined) localStorage.setItem(k, String(obj.data[k])); else if (k !== 'sevirrus.quality' && k !== 'sevirrus.menuCampaign') localStorage.removeItem(k); } catch (e) {} });
     const p = progress(); return Object.keys(p).filter(k => p[k]).length;
   }
   const showPane = which => { $('#xExpPane').hidden = which !== 'exp'; $('#xImpPane').hidden = which !== 'imp'; $('#xExport').classList.toggle('on', which === 'exp'); $('#xImport').classList.toggle('on', which === 'imp'); xmsg(''); };
@@ -1035,7 +1140,7 @@ body.run .g-sev.near b { color: var(--crimson); }
   if (window.__noStore) { $('#noStoreNote').hidden = false; $('#noStoreTag').hidden = false; }
   function renderChapters() {
     const p = progress();
-    document.querySelectorAll('.ch-card').forEach(c => { const n = +c.dataset.ch, open = chOpen(n, p); c.classList.toggle('locked', !open); c.classList.toggle('cleared', n >= 1 && !!p['c' + n]); c.setAttribute('aria-disabled', String(!open)); });
+    document.querySelectorAll('#pChapters .ch-card').forEach(c => { const n = +c.dataset.ch, open = chOpen(n, p); c.classList.toggle('locked', !open); c.classList.toggle('cleared', n >= 1 && !!p['c' + n]); c.setAttribute('aria-disabled', String(!open)); });
     $('#chEyebrow').textContent = `Chapters · ${[0, 1, 2, 3, 4, 5, 6].filter(n => chOpen(n, p)).length} of 7 open`;
   }
 
@@ -1047,10 +1152,10 @@ body.run .g-sev.near b { color: var(--crimson); }
     window.__menu.hold = hold;
     new MutationObserver(() => { const has = MODE.test(B.className); if (has && B.classList.contains('hold')) { clearTimeout(tm); B.classList.remove('hold'); } else if (had && !has) hold(450); had = has; }).observe(B, { attributes: true, attributeFilter: ['class'] });
   })();
-  document.querySelectorAll('.ch-card').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('#pChapters .ch-card').forEach(c => c.addEventListener('click', () => {
     const n = +c.dataset.ch, p = progress();
     if (!chOpen(n, p)) { doFlash(); say(c.querySelector('.ch-lock').textContent); return; }
-    $('#pChapters').hidden = true; primeAudio(); active = { chapter: Math.max(1, n), complete: false }; window.__menu.hold(6000);
+    $('#pChapters').hidden = true; primeAudio(); window.__menu.sevRun = 0; active = { chapter: Math.max(1, n), complete: false }; window.__menu.hold(6000);
     const M = window.__menu, run = [M.playIntro, M.playChapter, M.playChapter2, M.playChapter3, M.playChapter4, M.playChapter5, M.playChapter6][n];
     if (run && run()) say(c.querySelector('.ch-n').textContent + ': ' + c.querySelector('b').textContent); else { document.body.classList.remove('hold'); say('Still loading. Try again in a moment.'); }
   }));
@@ -1066,7 +1171,15 @@ body.run .g-sev.near b { color: var(--crimson); }
     const p = progress(); return p.c6 ? { chapter: 6, complete: true } : p.c5 ? { chapter: 5, complete: true } : p.c4 ? { chapter: 4, complete: true } : p.c3 ? { chapter: 3, complete: true } : p.c2 ? { chapter: 2, complete: true } : p.c1 ? { chapter: 1, complete: true } : null;
   }
   function applyProgress() {
-    const st = menuState() || { chapter: 1 }, ch = st.chapter || 1;
+    let st = menuState() || { chapter: 1 };
+    if (st.chapter >= 7) st = { chapter: 6, complete: true };   // the Sevirrus campaign is played after the story: the story menu stays where the story ended
+    const real = st, sevOn = sevMode();
+    // the Sevirrus campaign's menu: Emperor Hak in red, crown, blade and blood, in 1800, instead of the blind Hak of 2125
+    const sp = sevOn ? sevProgress() : null;
+    // before the assassination he is Hak before the throne, as in the story's first chapters; after it, the crowned Emperor
+    if (sevOn) st = sp.s3 ? { chapter: 4, complete: false } : { chapter: 1, complete: true };
+    document.body.classList.toggle('sevmenu', sevOn); window.__menu.sevMenu = sevOn;
+    const ch = st.chapter || 1;
     const cur = ch === 6 || (ch === 5 && st.complete) ? 'VI · The Cult of Zark' : ch === 5 ? 'V · The Siege of Alphinos' : ch === 4 ? (st.complete ? 'V · The Siege of Alphinos' : 'IV · Enough is Enough') : ch === 3 ? (st.complete ? 'IV · Enough is Enough' : 'III · Assassination') : ch === 2 ? (st.complete ? 'III · Assassination' : 'II · The Siege of Aridaxx') : st.complete ? 'II · The Siege of Aridaxx' : 'I · Investigation';
     const sv = st;
     $('#curName').textContent = cur; contNote.dataset.base = cur.split(' · ')[1]; contNote.textContent = contNote.dataset.base;
@@ -1088,11 +1201,29 @@ body.run .g-sev.near b { color: var(--crimson); }
     const done = ch > 1 || !!st.complete;
     $('#threatTxt').textContent = 'Threat assessment · ' + (post6 ? '0' : done ? '12' : '11') + ' / 12';
     $('#threatLast').classList.toggle('f', done && !post6); document.querySelectorAll('.threat .bar i:not(#threatLast)').forEach(i => i.classList.toggle('f', !post6));
+    if (sevOn) {
+      const p = sp, nx = sevNext(p);
+      const cur = nx > 6 ? 'Complete · Malana Prime' : ROMAN[nx] + ' · ' + SEV_TITLES[nx];
+      $('#curName').textContent = cur; contNote.dataset.base = 'Sevirrus Campaign'; contNote.textContent = contNote.dataset.base;
+      const yr = p.s5 ? 1805 : p.s4 ? 1800 : 1790; window.__menu.year = yr;
+      $('#yrIdx').innerHTML = `&nbsp;${yr} AD`; $('#yrRoman').textContent = 'Anno Domini ' + ({ 1805: 'MDCCCV', 1800: 'MDCCC', 1790: 'MDCCXC' }[yr]) + ' · his campaign';
+      if (!p.s3) {
+        $('#subLine').innerHTML = 'Hak Chompjak · <em>before the throne</em> · ' + (p.s1 ? 'Aridaxx' : 'Carax');
+        $('#tagLine').textContent = 'He does not hate you. He simply needs what you have.';
+        $('#rankVal').textContent = 'Pre-Emperor';
+      } else {
+        $('#subLine').innerHTML = 'Emperor Hak · <em>' + (p.s6 ? 'conqueror of Malana' : p.s5 ? 'beyond Aridaxx' : 'the unbroken crown') + '</em> · ' + (p.s5 ? 'Malana Prime' : 'Aridaxx');
+        $('#tagLine').textContent = p.s6 ? 'The Prime Good is dead. There is no good left to be prime.' : p.s4 ? 'No cell. No dark. No one left to kneel to.' : 'The Emperor is dead. Long live the Emperor.';
+      }
+      // the Archive keeps what the story has already shown
+      const r5 = real.chapter >= 6 || (real.chapter === 5 && !!real.complete), r6 = real.chapter === 6 && !!real.complete;
+      $('#archAssa').hidden = !(real.chapter >= 3); $('#archSiege').hidden = !(real.chapter >= 5 || (real.chapter === 4 && real.complete)); $('#archZark').hidden = !r5; $('#archNv').hidden = !r6;
+    }
   }
   function refreshMenu() {
     const L = latestSave(), c = $('#miContinue');
     c.hidden = !L; if (L) $('#contSave').textContent = describe(L.s);
-    applyProgress(L && L.s);
+    applyProgress(L && L.s); updateSevItem();
   }
   refreshMenu();
   // a slot list; mode 'load' (menu) or 'save' (pause / chapter end)
@@ -1100,7 +1231,7 @@ body.run .g-sev.near b { color: var(--crimson); }
     el.innerHTML = '';
     for (let i = 1; i <= SLOTS; i++) {
       const sv = readSave(i), li = document.createElement('li');
-      li.innerHTML = `<span class="sn">Slot ${i}</span><span class="sd${sv ? '' : ' empty'}">${sv ? describe(sv) + `<small>Chapter ${['I', 'I', 'II', 'III', 'IV'][sv.chapter] || 'I'} · saved ${when(sv.t)}</small>` : 'Empty'}</span><span class="sb"></span>`;
+      li.innerHTML = `<span class="sn">Slot ${i}</span><span class="sd${sv ? '' : ' empty'}">${sv ? describe(sv) + `<small>${sv.chapter >= 7 ? 'Sevirrus Campaign' : 'Chapter ' + (['I', 'I', 'II', 'III', 'IV', 'V', 'VI'][sv.chapter] || 'I')} · saved ${when(sv.t)}</small>` : 'Empty'}</span><span class="sb"></span>`;
       const box = li.querySelector('.sb'), btn = (label, fn, cls) => { const b = document.createElement('button'); b.textContent = label; if (cls) b.className = cls; b.addEventListener('click', fn); box.appendChild(b); return b; };
       if (mode === 'load') {
         const l = btn('Load', () => loadSlot(i)); l.disabled = !sv;
@@ -1123,6 +1254,13 @@ body.run .g-sev.near b { color: var(--crimson); }
     $('#pSaves').hidden = true;
     if (window.__menu.quitChapter) window.__menu.quitChapter(true);
     primeAudio();
+    window.__menu.sevRun = 0;
+    { const c = sevCh(sv); if (c >= 11 && c <= 16) {
+      const n = c - 10; refreshMenu();
+      if (sv.complete && n === 6) { say('The Sevirrus campaign is complete.'); items[0].focus(); return; }
+      if (sv.complete) { if (window.__menu.playSev && window.__menu.playSev(n + 1)) say(`Sevirrus Campaign · Chapter ${ROMAN[n + 1]}: ${SEV_TITLES[n + 1]}`); else { say('Still loading. Try again in a moment.'); items[0].focus(); } return; }
+      if (window.__menu.loadSev && window.__menu.loadSev({ ...sv, chapter: c })) say('Game loaded'); else { say('Still loading. Try again in a moment.'); items[0].focus(); }
+      return; } }
     if (sv.chapter === 6 && sv.complete) { applyProgress(sv); say('The Cult of Zark is broken. The story is complete.'); items[0].focus(); return; }
     if (sv.chapter === 6) { applyProgress(sv); if (window.__menu.playChapter6 && window.__menu.playChapter6()) say('Chapter VI: The Cult of Zark'); else { say('Still loading. Try again in a moment.'); items[0].focus(); } return; }
     if (sv.chapter === 5 && sv.complete) { applyProgress(sv); if (window.__menu.playChapter6 && window.__menu.playChapter6()) say('Chapter VI: The Cult of Zark'); else { say('Still loading. Try again in a moment.'); items[0].focus(); } return; }
@@ -1132,11 +1270,18 @@ body.run .g-sev.near b { color: var(--crimson); }
     if (sv.complete) { applyProgress(sv); if (window.__menu.playChapter2 && window.__menu.playChapter2()) say('Chapter II: The Siege of Aridaxx'); else { say('Chapter I is complete in this save. Chapter II is still loading.'); items[0].focus(); } return; }
     if (window.__menu.loadState && window.__menu.loadState(sv)) say('Game loaded'); else say('Still loading. Try again in a moment.');
   }
+  document.querySelectorAll('.sv-card').forEach(c => c.addEventListener('click', () => {
+    const n = +c.dataset.sv, p = sevProgress();
+    if (n > 1 && !p['s' + (n - 1)]) { doFlash(); say(c.querySelector('.ch-lock').textContent); return; }
+    $('#pSevCamp').hidden = true; primeAudio(); window.__menu.hold(6000);
+    if (window.__menu.playSev && window.__menu.playSev(n)) say(`Sevirrus Campaign · Chapter ${ROMAN[n]}: ${SEV_TITLES[n]}`);
+    else { document.body.classList.remove('hold'); say('Still loading. Try again in a moment.'); }
+  }));
   window.__menu.renderPauseSlots = () => { renderSlots($('#pauseSlots'), 'save'); $('#gLoadWrap').hidden = true; };
   window.__menu.renderPauseLoad = () => renderSlots($('#pauseLoadSlots'), 'load');
   window.__menu.renderDoneSlots = () => renderSlots($('#doneSlots'), 'save');
   window.__menu.onChapterComplete = () => {};
-  window.__menu.onChapterEnd = done => { refreshMenu(); items[0].focus(); };
+  window.__menu.onChapterEnd = done => { window.__menu.sevRun = 0; refreshMenu(); items[0].focus(); };
   window.__menu.onCh5End = done => { refreshMenu(); say(done ? 'Chapter VI: The Cult of Zark awaits.' : 'Awaiting your choice'); items[0].focus(); };
   window.__menu.onCh4End = () => { refreshMenu(); say('Awaiting your choice'); items[0].focus(); };
   window.__menu.onAssaEnd = done => { refreshMenu(); say(done ? 'The Emperor is dead.' : 'Awaiting your choice'); items[0].focus(); };
@@ -1147,7 +1292,13 @@ body.run .g-sev.near b { color: var(--crimson); }
     b.addEventListener('pointerenter', () => scramble(b.querySelector('.lbl')));
     b.addEventListener('click', () => {
       const a = b.dataset.act;
+      if (a === 'begin' && sevMode()) {
+        primeAudio(); window.__menu.hold(6000);
+        if (window.__menu.playSev && window.__menu.playSev(1)) say('Sevirrus Campaign · Chapter I: Massacre on Carax'); else { document.body.classList.remove('hold'); doFlash(); say('Still loading. Try again in a moment.'); }
+        return;
+      }
       if (a === 'begin') {
+        window.__menu.sevRun = 0;
         if (musicOn) primeAudio();
         // a new game: the menu goes back to Chapter I, but only once it has faded out, so the old menu never flashes up
         window.__menu.hold(6000); if (window.__menu.playIntro && window.__menu.playIntro()) { active = { chapter: 1, complete: false }; setTimeout(refreshMenu, 800); say('Intro playing'); }
@@ -1156,8 +1307,13 @@ body.run .g-sev.near b { color: var(--crimson); }
       if (a === 'chapter1') { primeAudio(); if (window.__menu.playChapter && window.__menu.playChapter()) say('Chapter I: Investigation'); else say('Still loading. Try again in a moment.'); }
       if (a === 'chapter2') { primeAudio(); if (window.__menu.playChapter2 && window.__menu.playChapter2()) say('Chapter II: The Siege of Aridaxx'); else say('Still loading. Try again in a moment.'); }
       if (a === 'continue') { const L = latestSave(); if (L) { window.__menu.hold(6000); loadSlot(L.i); setTimeout(() => { if (!/\b(cine|game|c4screen|zcine)\b/.test(document.body.className)) document.body.classList.remove('hold'); }, 1500); } }
-      if (a === 'chapters') { renderChapters(); open('#pChapters'); say('Chapters'); }
+      if (a === 'chapters') { if (sevMode()) { renderSevCamp(); open('#pSevCamp'); say('Sevirrus Campaign · Missions'); return; } renderChapters(); open('#pChapters'); say('Chapters'); }
       if (a === 'saves') { renderSlots($('#slotList'), 'load'); open('#pSaves'); say('Save / Load'); }
+      if (a === 'sevcamp') {
+        if (!sevUnlocked()) { doFlash(); say('Finish the story to unlock the Sevirrus campaign.'); return; }
+        // switch the whole menu between the two campaigns
+        const on = !sevMode(); setSevMode(on); doFlash(); refreshMenu(); say(on ? 'Sevirrus Campaign' : 'Story Campaign'); b.focus();
+      }
       if (a === 'archive') { open('#pArchive'); say('Archive opened'); }
       if (a === 'settings') { open('#pSettings'); say('Settings opened'); }
     });
@@ -2376,6 +2532,7 @@ function speechUpdate(dt, time) {
 
 function endCine() {
   if (!cine) return;
+  if (cine.sv5) { endSev5(true); return; }
   if (cine.siege) { endSiege(false); return; }
   if (cine.assa) { endAssassination(false); return; }
   if (cine.end) { finishEnding(); return; }
@@ -2399,6 +2556,7 @@ function endCine() {
   cineEls.black.style.opacity = 0; cineEls.red.style.opacity = 0; cineEls.card.style.opacity = 0; cineEls.skip.hidden = true; skipCastle.hidden = true;
   document.body.classList.remove('cine');
   M.music && M.music.stop(); M.voice && M.voice.stop();
+  if (M.sevRun === 1) { sevCutsceneDone(1); return; }
   M.onIntroEnd && M.onIntroEnd();
 }
 M.playIntro = startCine;
@@ -2421,6 +2579,7 @@ function execPose(T) {
 }
 
 function cineUpdate(dt, time) {
+  if (cine.sv5) { sev5Update(dt, time); return; }
   if (cine.end) { endingUpdate(dt, time); return; }
   if (cine.jaz) { jazUpdate(dt, time); return; }
   if (cine.ch5) { ch5Update(dt, time); return; }
@@ -2602,11 +2761,15 @@ let quietEnd = false;
 G('gJClose').addEventListener('click', () => toggleJournal());
 G('gDoneMenu').addEventListener('click', () => {
   G('gDone').hidden = true;
+  if (!game && M.sevSave) { M.sevSave = null; M.sevRun = 0; G('hDone').textContent = 'Chapter complete'; G('gDoneNext').hidden = false; G('gDoneNext').textContent = 'Continue to Chapter II'; G('gDone').querySelector('.eyebrow').textContent = 'Chapter I · Investigation'; M.onChapterEnd && M.onChapterEnd(true); return; }
   if (!game && M.endSave) { M.endSave = false; G('gDone').querySelector('.eyebrow').textContent = 'Chapter I · Investigation'; G('gDoneNext').textContent = 'Continue to Chapter II'; G('gDoneNext').hidden = false; M.onCh5End && M.onCh5End(true); return; }
   if (!game && M.ch3Save) { M.ch3Save = false; G('gDone').querySelector('.eyebrow').textContent = 'Chapter I · Investigation'; G('gDoneNext').hidden = false; M.onAssaEnd && M.onAssaEnd(true); return; }
   endChapter();
 });
-G('gDoneNext').addEventListener('click', () => { if (!game && M.endSave) { M.endSave = false; G('gDone').hidden = true; G('gDoneNext').textContent = 'Continue to Chapter II'; G('gDone').querySelector('.eyebrow').textContent = 'Chapter I · Investigation'; M.refreshMenu && M.refreshMenu(); startCh6(); return; }
+G('gDoneNext').addEventListener('click', () => {
+  if (!game && M.sevSave) { const n = M.sevSave.chapter - 10; M.sevSave = null; G('gDone').hidden = true; G('hDone').textContent = 'Chapter complete'; M.refreshMenu && M.refreshMenu(); M.playSev(n + 1); return; }
+  if (game && game.ch >= 11 && game.ch < 16) { const n = game.ch - 10; G('gDone').hidden = true; M.quitChapter(true); M.refreshMenu && M.refreshMenu(); M.playSev(n + 1); return; }
+  if (!game && M.endSave) { M.endSave = false; G('gDone').hidden = true; G('gDoneNext').textContent = 'Continue to Chapter II'; G('gDone').querySelector('.eyebrow').textContent = 'Chapter I · Investigation'; M.refreshMenu && M.refreshMenu(); startCh6(); return; }
   const ch = game && game.ch; G('gDone').hidden = true; M.quitChapter(true); M.refreshMenu && M.refreshMenu(); if (ch === 2) startAssassination(); else startSiege(); });
 
 function buildCrimeScene() {
@@ -2686,6 +2849,9 @@ function startChapter() {
 M.playChapter = startChapter;
 // snapshot of the chapter for a save (only ever taken when the player picks a slot)
 M.getState = () => {
+  if (game && game.phase === 'stalk') return { v: 1, t: Date.now(), chapter: 11, phase: 'stalk', complete: false };
+  if (game && game.phase === 'escape' && game.rev) return { v: 1, t: Date.now(), chapter: 12, phase: 'chase', complete: !!game.done, check: game.check || 0 };
+  if (!game && M.sevSave) return { ...M.sevSave, t: Date.now() };
   if (game && game.bt) return game.done ? { v: 1, t: Date.now(), chapter: STAGE.ch, stage: STAGE.id, phase: 'prebattle', complete: true } : battleState();
   if (game && game.phase === 'zark') return { v: 1, t: Date.now(), chapter: 6, phase: 'zark', complete: !!game.done };
   if (!game && M.endSave) return { v: 1, t: Date.now(), chapter: 5, stage: 'alphinos', complete: true };
@@ -2703,7 +2869,8 @@ M.getState = () => {
 // rebuild the chapter from a save
 M.loadState = st => {
   if (st.chapter === 6) { if (game || cine || st.complete) return false; return startCh6(); }
-  if (st.chapter === 4 || st.chapter === 5) { STAGE = st.stage && STAGES[st.stage] ? STAGES[st.stage] : st.chapter === 5 ? STAGES.alphinos : STAGES.kesh; if (game || st.complete) return false; if (st.phase === 'battle') c4Loading(() => { document.body.classList.remove('c4screen'); startBattle(st); }); else c4Loading(showPreBattle); return true; }
+  if (st.chapter >= 11 && st.chapter <= 16) return M.loadSev(st);
+  if (st.chapter === 4 || st.chapter === 5 || st.chapter === 7 || st.chapter === 8) { STAGE = st.stage && STAGES[st.stage] ? STAGES[st.stage] : ({ 5: STAGES.alphinos, 7: STAGES.sevKesh, 8: STAGES.sevAlph }[st.chapter] || STAGES.kesh); if (game || st.complete) return false; if (st.phase === 'battle') c4Loading(() => { document.body.classList.remove('c4screen'); startBattle(st); }); else c4Loading(showPreBattle); return true; }
   if (st.chapter === 2) { if (game) return false; return startEscape(st); }
   if (!startChapter()) return false;
   game.restored = true;
@@ -2751,6 +2918,9 @@ function endChapter() {
   try {
   if (game.bt) endBattleCleanup();
   if (game.phase === 'zark') zarkCleanup();
+  if (game.phase === 'stalk') stalkCleanup();
+  if (game.rev && game.damix && game.damix.mover !== game.mover) scene.remove(game.damix.mover);
+  if (game.rev) { blastBtn.hidden = false; sevHud.querySelector('span').textContent = 'Sevirrus'; rig.rotation.x = 0; document.body.classList.remove('chase'); }
   if (game.mover !== rig) scene.remove(game.mover); if (game.ghost) scene.remove(game.ghost);
   if (game.phase === 'escape') {
     if (runSet) runSet.g.visible = false; if (game.jakal) scene.remove(game.jakal.mover); if (game.ghostBlade) scene.remove(game.ghostBlade); (game.rings || []).forEach(x => scene.remove(x.w));
@@ -2760,6 +2930,7 @@ function endChapter() {
   }
   document.body.classList.remove('run'); G('gHp').querySelector('span').textContent = 'Jakal Chompjak XVI'; G('gHud').querySelector('.g-ch').textContent = 'Chapter I · Investigation'; G('gJournalBtn').hidden = false;
   G('gDone').querySelector('.eyebrow').textContent = 'Chapter I · Investigation'; G('gDoneNext').hidden = false; G('gDoneNext').textContent = 'Continue to Chapter II';
+  G('hDone').textContent = 'Chapter complete'; { const ep = G('gDone').querySelector('.sv-epi'); if (ep) ep.outerHTML = '<p>Save your progress? Nothing is saved unless you choose a slot.</p>'; }
   (game.foes || []).forEach(f => scene.remove(f.mover)); if (game.trail) game.trail.clear();
   if (bast) bast.g.visible = false; if (bastionOutside) bastionOutside.visible = false;
   if (rover) { leaveRoad(); } cineEls.black.style.opacity = 0;
@@ -2873,7 +3044,8 @@ function gameUpdate(dt, time) {
   if (game.phase === 'toCar') { toCarUpdate(dt, time); return; }
   if (game.phase === 'drive') { driveUpdate(dt, time); return; }
   if (game.phase === 'bastion') { bastionUpdate(dt, time); return; }
-  if (game.phase === 'escape') { escapeUpdate(dt, time); return; }
+  if (game.phase === 'escape') { if (game.rev) chaseUpdate(dt, time); else escapeUpdate(dt, time); return; }
+  if (game.phase === 'stalk') { stalkUpdate(dt, time); return; }
   if (game.phase === 'battle') { battleUpdate4(dt, time); return; }
   if (game.phase === 'zark') { zarkUpdate(dt, time); return; }
   game.t += dt;
@@ -3487,7 +3659,7 @@ function foeUpdate(f, dt, time) {
         const dmg = f.herald ? 18 : 12; B.hp -= dmg; game.hurt = 0.3; game.shake = 0.25;
         game.j.spine.getWorldPosition(tmpA); tmpA.y += 0.3; spray(tmpA, tmpB.set(-dx / d, 0.4, -dz / d).normalize(), 50, 2.0, 0.8);
         cineEls.red.style.opacity = 0.45; setTimeout(() => { cineEls.red.style.opacity = 0; }, 140);
-        if (B.hp <= 0 && game.phase === 'escape') { B.hp = 0; runDie(); }
+        if (B.hp <= 0 && game.phase === 'escape') { B.hp = 0; if (game.rev) game.deadT = 0.001; else runDie(); }
         else if (B.hp <= 0 && game.phase === 'zark') { B.hp = 0; zarkDie(); }
         else if (B.hp <= 0) { B.hp = 0; game.deadT = 0.001; say('Jakal Chompjak XVI', 'Not… yet…', 2.6); M.voice && M.voice.play(47); setTimeout(() => game && narrate('YOU FELL<small>The Cult of Zark endures. Try the floor again.</small>'), 600); }
         if (game.phase === 'bastion') updateBastionHud(); else if (game.phase === 'zark') updateZarkHud(); else updateRunHud();
@@ -3780,7 +3952,7 @@ function endSiege(finished) {
   document.body.classList.remove('cine');
   M.voice && M.voice.stop();   // the Siege of Aridaxx keeps playing into the run
   // straight on into the run (deferred, so the key that skipped the scene does not also pause the game)
-  setTimeout(() => { if (!startEscape()) { M.song && M.song.stop(); M.onSiegeEnd && M.onSiegeEnd(!!finished); } }, 0);
+  setTimeout(() => { if (!(M.sevRun === 2 ? startEscapeRev() : startEscape())) { M.song && M.song.stop(); M.onSiegeEnd && M.onSiegeEnd(!!finished); } }, 0);
 }
 M.playChapter2 = startSiege;
 // test hook: run the scene forward to a given time without waiting in real time
@@ -4206,6 +4378,7 @@ function giveDamixSword(j) {
 }
 const blastBtn = (() => { const b = document.createElement('button'); b.className = 'g-ex g-blast'; b.id = 'gBlast'; b.textContent = 'Blast'; G('gHud').appendChild(b); return b; })();
 const sevHud = (() => { const d = document.createElement('div'); d.className = 'g-sev'; d.id = 'gSev'; d.innerHTML = '<span>Sevirrus</span><b id="gSevDist"></b>'; G('gHud').appendChild(d); return d; })();
+G('gHud').querySelector('.g-help').insertAdjacentHTML('beforeend', '<span class="h-stalk">WASD to stalk · Shift to run (they hear it) · F to kill from close · drag to look · Esc to pause</span><span class="h-chase">WASD to walk · Shift to run · click or F to strike · Space to dodge · keep Damix in sight · Esc to pause</span>');
 const runHelp = '<span class="h-run">WASD to move · Shift to run · click or F to strike · Q to blast · Space to dodge · hold E to seal the gates · Esc to pause</span>';
 G('gHud').querySelector('.g-help').insertAdjacentHTML('beforeend', runHelp);
 
@@ -4247,7 +4420,7 @@ function startEscape(st) {
   hemi.color.set(0x5a3a7a); hemi.groundColor.set(0x1a0806); bhLight.color.set(0xb8a0ff); bhLight.position.set(-20, 40, 30);
   camYaw = 0; camPitch = 0.32;
   document.body.classList.add('game', 'combat', 'run');
-  G('gHp').querySelector('span').textContent = 'Damix Chompjak';
+  G('gHp').querySelector('span').textContent = 'Damix Chompjak'; sevHud.querySelector('span').textContent = 'Sevirrus'; blastBtn.hidden = false;
   G('gHud').querySelector('.g-ch').textContent = 'Chapter II · The Siege of Aridaxx';
   hud.journal.hidden = true; G('gJournalBtn').hidden = true; bHud.boss.hidden = true;
   hud.exBtn.disabled = false; hud.exBtn.textContent = 'Strike';
@@ -4264,6 +4437,7 @@ M._setHp = v => { B.hp = v; }; M._getHp = () => B.hp; M._dropTest = (x, z) => { 
 M._poses = POSES; M._fit = f => { fit = lastFit = f; fitT = 0; fitNext = 99; };
 M._step = (n, dt = 1 / 30) => { for (let i = 0; i < n && game; i++) gameUpdate(dt, performance.now() / 1000 + i * dt); return !!game; };
 function updateRunHud() {
+  if (game.rev) { const dp = game.damix.mover.position; hud.obj.textContent = 'Chase Damix to the keep'; hud.count.textContent = `${Math.max(0, Math.round(dp.z - RUN.GATE_Z))} m to the gates`; bHud.hpFill.style.width = (B.hp / B.maxHp * 100) + '%'; return; }
   const p = game.mover.position, toGo = Math.max(0, Math.round(p.z - RUN.GATE_Z));
   hud.obj.textContent = p.z > RUN.GATE_Z - 0.8 ? 'Reach Alphinos Keep' : 'Seal the gates';
   hud.count.textContent = p.z > RUN.GATE_Z - 0.8 ? `${toGo} m to the gates` : 'Hold E';
@@ -4291,7 +4465,7 @@ function hitsSevirrus(reach, cone) {
   return d < reach && (dx * Math.sin(fy) + dz * Math.cos(fy)) / Math.max(d, 1e-3) > cone;
 }
 function runBlast() {
-  if (!game || game.phase !== 'escape' || game.paused || game.deadT || game.stab || game.sealedT || game.blastCd > 0) return;
+  if (!game || game.phase !== 'escape' || game.rev || game.paused || game.deadT || game.stab || game.sealedT || game.blastCd > 0) return;
   game.blastCd = 3; game.blastT = 0;
   const p = game.mover.position, fy = game.mover.rotation.y, fx = Math.sin(fy), fz = Math.cos(fy);
   game.j.wristR.getWorldPosition(tmpA);
@@ -4486,6 +4660,180 @@ function escapeUpdate(dt, time) {
   updateRunHud();
   runCamera(dt);
 }
+
+// ================================ his campaign, Chapter II: The Foolish Cousin (playable) ==========
+// The same road and the same words, from behind: you are Sevirrus, walking Damix down to the keep.
+// Damix's guards stand in your way. Keep him in sight; get too close and he throws you back with his force.
+function makeGuard() {
+  const c = rigClone(chompyTpl), mats = factionMats('A'); let k = 0;
+  c.mover.traverse(o => { if (o.isMesh) { o.material = mats[k++ % mats.length]; o.castShadow = false; } });
+  const blade = giveDamixSword(c.j);
+  const aura = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.52, 0.008).translate(0, -0.38, 0), new THREE.MeshBasicMaterial({ color: 0x5ad0ff, transparent: true, opacity: 0.4, toneMapped: false })); blade.add(aura);
+  scene.add(c.mover);
+  return { mover: c.mover, j: c.j, blade, aura, hp: 3, maxHp: 3, herald: false, state: 'approach', t: 0, cd: 0.8 + Math.random() * 1.5, gait: makeGait(c.mover), stag: 0, fall: 0, idle: true };
+}
+function spawnRevGuards(fromZ) {
+  (game.foes || []).forEach(f => scene.remove(f.mover)); game.foes = [];
+  RUN_GROUPS.forEach(([z, n]) => {
+    if (z > fromZ - 4) return;
+    for (let k = 0; k < n; k++) { const f = makeGuard(); f.mover.position.set(-3 + (k / Math.max(1, n - 1)) * 6 + (Math.random() - 0.5) * 0.6, 0, z + 2 - Math.random() * 3); f.mover.rotation.y = 0; game.foes.push(f); }
+  });
+}
+const CHASE_LOSE = 46;
+function startEscapeRev(st) {
+  if (game || !damixTpl || !sev || !jakalTpl || !chompyTpl) return false;
+  if (!runSet) runSet = buildRun();
+  runSet.g.visible = true;
+  runSet.leafL.rotation.y = -Math.PI / 2 + 0.05; runSet.leafR.rotation.y = Math.PI / 2 - 0.05; runSet.bar.visible = false;
+  const check = st && st.check ? st.check : 0, z0 = RUN_CHECKS[check];
+  const d = rigClone(damixTpl); scene.add(d.mover); d.sword = giveDamixSword(d.j); d.gait = makeGait(d.mover);
+  d.mover.position.set(0, 0, z0); d.mover.rotation.y = Math.PI;
+  rig.visible = true; rig.rotation.order = 'YXZ'; rig.rotation.set(0, Math.PI, 0); rig.position.set(0, 0, z0 + RUN.SEV_GAP); sev.gait = makeGait(rig); setBlade(true, 1); eyeMats.forEach(m => { m.emissiveIntensity = 1.4; });
+  game = { t: 0, phase: 'escape', rev: true, ch: 12, mover: rig, j: sev.j, gait: makeGait(rig), done: false, paused: false, heard: new Set((st && st.heard) || []), check, seal: 0, blastCd: 0, damix: d, dmx: { cd: 3, blastT: 9 }, foes: [] };
+  game.sword = blade; game.trail = makeTrail(0xff3048);
+  const jk = rigClone(jakalTpl); jk.mover.position.set(0, 0, -214.5); scene.add(jk.mover); game.jakal = jk; applyPose(jk.j, POSES.stand);
+  game.dWait = 2.0;
+  spawnRevGuards(z0);
+  B.maxHp = 100; B.hp = 100;
+  setPlanet(false); floor.visible = ring1.visible = ring2.visible = ticks.visible = false; dust.visible = false; blackHole.visible = false; stars.visible = true;
+  scene.fog.color.set(0x1c0d16); scene.fog.density = 0.024; camera.far = 120; camera.fov = 50; camera.updateProjectionMatrix();
+  key.angle = Math.PI / 4; key.distance = 30; key.decay = 1.2; clearGore();
+  hemi.color.set(0x5a3a7a); hemi.groundColor.set(0x1a0806); bhLight.color.set(0xb8a0ff); bhLight.position.set(-20, 40, 30);
+  camYaw = 0; camPitch = 0.32;
+  document.body.classList.add('game', 'combat', 'run', 'chase');
+  G('gHp').querySelector('span').textContent = 'Sevirrus';
+  G('gHud').querySelector('.g-ch').textContent = 'Sevirrus Campaign · Chapter II · The Foolish Cousin';
+  sevHud.querySelector('span').textContent = 'Damix';
+  hud.journal.hidden = true; G('gJournalBtn').hidden = true; bHud.boss.hidden = true; blastBtn.hidden = true;
+  hud.exBtn.disabled = false; hud.exBtn.textContent = 'Strike';
+  updateRunHud();
+  M.song && M.song.stop();
+  narrate(st ? 'CHAPTER II<small>Game loaded</small>' : 'THE FOOLISH COUSIN<small>Walk him down. Do not lose him.</small>', 'title');
+  return true;
+}
+function chaseRestart(why) {
+  const z = RUN_CHECKS[game.check], D = game.damix;
+  D.mover.position.set(0, 0, z); D.mover.rotation.set(0, Math.PI, 0); game.dWait = 2.0; game.dmx = { cd: 3, blastT: 9 };
+  rig.position.set(0, 0, z + RUN.SEV_GAP); rig.rotation.set(0, Math.PI, 0); sev.gait = makeGait(rig); game.deadT = 0; game.lostT = 0; game.atk = null; game.dodge = null; game.kb = null; game.hurt = 0; game.seal = 0;
+  spawnRevGuards(z); B.hp = B.maxHp; clearBlood(); clearGore(); cineEls.black.style.opacity = 1; cineEls.red.style.opacity = 0; game.fadeIn = 1;
+  runSet.leafL.rotation.y = -Math.PI / 2 + 0.05; runSet.leafR.rotation.y = Math.PI / 2 - 0.05; runSet.bar.visible = false;
+  updateRunHud(); narrate(`THE FOOLISH COUSIN<small>${why || (game.check ? 'From the last checkpoint' : 'Again')}</small>`);
+}
+function chaseUpdate(dt, time) {
+  const p = rig.position, r = runSet, D = game.damix, dp = D.mover.position;
+  r.flames.forEach((f, i) => { f.scale.y = 0.85 + Math.sin(time * 12 + i) * 0.12 + Math.random() * 0.06; });
+  for (let i = 0; i < r.emPos.length / 3; i++) { r.emPos[i * 3 + 1] += r.emV[i] * dt; if (r.emPos[i * 3 + 1] > 10) r.emPos[i * 3 + 1] = 0; }
+  r.emGeo.attributes.position.needsUpdate = true; r.embers.position.set(p.x, 0, p.z - 6);
+  r.lights[0].position.set(p.x + 3.5, 3, p.z - 4); r.lights[1].position.set(p.x - 3.5, 3, p.z + 3);
+  r.lights[0].intensity = 12 + Math.sin(time * 9) * 3 + Math.random() * 3; r.lights[1].intensity = 10 + Math.sin(time * 7 + 2) * 3 + Math.random() * 3;
+  r.sky.position.set(p.x, 0, p.z); r.keepLight.intensity = dp.z < -150 ? 22 : 0;
+  hemi.intensity = 1.0; bhLight.intensity = 1.1; under.intensity = 0; rimR.intensity = 0; cineSpot.intensity = 0;
+  key.intensity = 34; key.position.set(p.x + 2, 7, p.z + 3); keyTarget.position.set(p.x, 1, p.z);
+  rimL.intensity = 12; rimL.position.set(p.x - 2, 3, p.z - 3);
+  if (game.fadeIn > 0) { game.fadeIn = Math.max(0, game.fadeIn - dt * 1.5); cineEls.black.style.opacity = game.fadeIn; }
+  game.rings = (game.rings || []).filter(x => { x.t += dt; const k = x.t / 0.45; x.w.scale.setScalar(1 + k * 8); x.w.material.opacity = Math.max(0, 1 - k); if (k >= 1) { scene.remove(x.w); return false; } return true; });
+  updateBlood(dt); updateSparks(dt); updateShards(dt); updateGore(dt); fxTick();
+  speak(sevTalking() ? 'sev' : null);
+  // the doors hold: the scene inside the keep, as in the story
+  if (game.sealedT !== undefined) { sealedUpdate(dt, time); return; }
+  if (game.deadT) {
+    game.deadT += dt; applyPose(sev.j, POSES.collapse); rig.rotation.x = -Math.min(1.45, game.deadT * 3);
+    cineEls.black.style.opacity = Math.min(0.9, game.deadT / 1.5); runCamera(dt);
+    if (game.deadT > 3.2) { rig.rotation.x = 0; chaseRestart(); }
+    return;
+  }
+  if (game.lostT) {
+    game.lostT += dt; cineEls.black.style.opacity = Math.min(1, game.lostT / 1.5); runCamera(dt);
+    if (game.lostT > 2.6) chaseRestart('He got away. Again.');
+    return;
+  }
+  while (game.check < RUN_CHECKS.length - 1 && dp.z < RUN_CHECKS[game.check + 1]) { game.check++; narrate('CHECKPOINT'); }
+  // Sevirrus: walking, or running when he must
+  let mx = 0, mz = 0;
+  if (keys.has('w') || keys.has('arrowup')) mz += 1; if (keys.has('s') || keys.has('arrowdown')) mz -= 1;
+  if (keys.has('a') || keys.has('arrowleft')) mx -= 1; if (keys.has('d') || keys.has('arrowright')) mx += 1;
+  mx += stickVec.x; mz -= stickVec.y;
+  const len = Math.hypot(mx, mz);
+  if (game.kb) { game.kb.t += dt; const k = 1 - game.kb.t / 0.4; p.x += game.kb.dx * 9 * k * dt; p.z += game.kb.dz * 9 * k * dt; if (game.kb.t > 0.4) game.kb = null; }
+  else if (game.dodge) { game.dodge.t += dt; const sd = 9 * (1 - game.dodge.t / 0.28); p.x += game.dodge.dx * sd * dt; p.z += game.dodge.dz * sd * dt; if (game.dodge.t > 0.28) game.dodge = null; }
+  else if (len > 0.05 && !(game.atk && game.atk.t < 0.3)) {
+    const run = keys.has('shift') || stickVec.length() > 0.92, speed = (run ? 5.6 : 3.2) * Math.min(1, len);
+    const fx = Math.sin(camYaw + Math.PI), fz = Math.cos(camYaw + Math.PI);
+    const dx = (fx * mz - fz * mx) / Math.max(1, len), dz = (fz * mz + fx * mx) / Math.max(1, len);
+    p.x += dx * speed * dt; p.z += dz * speed * dt;
+    const want = Math.atan2(dx, dz); let d = want - rig.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); rig.rotation.y += d * Math.min(1, dt * 12);
+  }
+  collideRun(p, 0.35, game.seal > 0.3); p.y = 0;
+  let pose = addPose(mixPose('menace', 'guard', 0.5), stepGait(sev.gait, dt));
+  if (game.atk) {
+    const a = game.atk; a.t += dt;
+    const wind = a.alt ? 'slashBack' : 'slashWind', hit = a.alt ? 'slashFollow' : 'strikeDown';
+    pose = a.t < 0.1 ? mixPose('guard', wind, a.t / 0.1) : a.t < 0.22 ? mixPose(wind, hit, (a.t - 0.1) / 0.12) : mixPose(hit, 'guard', Math.min(1, (a.t - 0.22) / 0.25));
+    if (!a.hit && a.t >= 0.17) { a.hit = true; swingHits(); }
+    if (a.t > 0.5) game.atk = null;
+  }
+  if (game.dodge) pose = addPose(pose, { rootY: -0.12, spine: [0.3, 0, 0] });
+  if (game.hurt > 0) { game.hurt -= dt; pose = addPose(pose, { spine: [-0.25, 0, 0], head: [-0.2, 0, 0] }); }
+  applyPose(sev.j, pose); setBlade(true, 1);
+  blade.localToWorld(trB.set(0, -0.15, 0)); blade.localToWorld(trT.set(0, -0.92, 0)); if (game.atk) game.trail.push(trB, trT); else game.trail.clear();
+  // the guards wake when you come near
+  game.foes.forEach(f => {
+    if (f.idle) { const d = f.mover.position.distanceTo(p); f.mover.rotation.y = 0; applyPose(f.j, POSES.guard); if (d < 13) f.idle = false; else return; }
+    foeUpdate(f, dt, time);
+  });
+  game.foes.forEach(a => game.foes.forEach(b => { if (a === b || a.state === 'dead' || b.state === 'dead') return; const d = a.mover.position.distanceTo(b.mover.position); if (d < 0.8 && d > 0) { const push = tmpA.subVectors(a.mover.position, b.mover.position).multiplyScalar((0.8 - d) / d * 0.5); a.mover.position.add(push); } }));
+  // Damix runs for the keep; faster when you are close, slower when you fall back, so the chase stays a chase
+  const gap = dp.distanceTo(p), M2 = game.dmx;
+  M2.cd -= dt; M2.blastT += dt;
+  let dpose = addPose('guard', stepGait(D.gait, dt));
+  if (game.dWait > 0) { game.dWait -= dt; D.mover.rotation.y = Math.atan2(p.x - dp.x, p.z - dp.z); dpose = mixPose('guard', 'damixFlinch', 0.5); }
+  else if (dp.z > RUN.GATE_Z - 1.4) {
+    const speed = gap > 30 ? 2.7 : gap < 9 ? 5.0 : 3.9;
+    let tx = dp.x * 0.8, tz = dp.z - 4;
+    const blk = RUN_BLOCKS.find(([x0, x1, z0, z1]) => tz > z0 - 1.5 && tz < z1 + 3 && dp.x > x0 - 0.6 && dp.x < x1 + 0.6); if (blk) tx = (blk[0] + blk[1]) / 2 > 0 ? blk[0] - 1.2 : blk[1] + 1.2;
+    if (dp.z < RUN.GATE_Z + 6) tx = 0;
+    const vx = tx - dp.x, vz = tz - dp.z, vl = Math.hypot(vx, vz) || 1;
+    dp.x += vx / vl * speed * dt; dp.z += vz / vl * speed * dt; collideRun(dp, 0.35, false);
+    D.mover.rotation.y = Math.atan2(vx, vz);
+    if (Math.sin(time * 0.9) > 0.92) dpose = addPose(dpose, { neck: [0, 0.6, 0], head: [0, 0.6, 0] });     // a look back over his shoulder
+    // too close: he turns and throws you back
+    if (gap < 3.4 && M2.cd <= 0) {
+      M2.cd = 3.6; M2.blastT = 0; D.mover.rotation.y = Math.atan2(p.x - dp.x, p.z - dp.z);
+      D.j.wristR.getWorldPosition(tmpA);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.25, 0.36, 40), new THREE.MeshBasicMaterial({ color: 0x5ad0ff, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+      ring.position.copy(tmpA); ring.lookAt(p.x, tmpA.y, p.z); scene.add(ring); game.rings.push({ w: ring, t: 0 });
+      shards(tmpA.clone(), 90); sparks(V(p.x, 1.2, p.z), 40, 3);
+      const kx = p.x - dp.x, kz = p.z - dp.z, kl = Math.hypot(kx, kz) || 1; game.kb = { t: 0, dx: kx / kl, dz: kz / kl }; game.hurt = 0.5; game.shake = 0.3; game.atk = null;
+      B.hp = Math.max(1, B.hp - 6); updateRunHud();
+    }
+  } else {
+    // through the gateway: he throws the doors shut
+    dp.z = Math.max(dp.z - dt * 1.5, RUN.GATE_Z - 3.2); D.mover.rotation.y = 0;
+    game.seal = Math.min(1, game.seal + dt / 1.8);
+    dpose = mixPose(dpose, { spine: [0.35, 0, 0], shoulderL: [-1.5, 0, 0.1], elbowL: [-0.3, 0, 0], shoulderR: [-1.5, 0, -0.1], elbowR: [-0.3, 0, 0], hipL: [-0.4, 0, 0], kneeL: [0.5, 0, 0] }, 0.85);
+    r.leafL.rotation.y = lerp(-Math.PI / 2 + 0.05, 0, ss(0, 1, game.seal)); r.leafR.rotation.y = lerp(Math.PI / 2 - 0.05, 0, ss(0, 1, game.seal));
+    if (game.seal >= 1) {
+      r.bar.visible = true; impactFrame(120); game.shake = 0.4;
+      // from here the story's own scene plays: inside the keep, with Damix, and your blade through the seam
+      game.mover = D.mover; game.j = D.j; game.gait = D.gait; game.sword = D.sword; D.mover.position.set(0, 0, RUN.GATE_Z - 2.5);
+      game.foes.forEach(f => scene.remove(f.mover)); game.foes = [];
+      game.sealedT = 0; game.sevStop = true; cineEls.red.style.opacity = 0;
+      return;
+    }
+  }
+  if (M2.blastT < 0.5) dpose = mixPose(dpose, 'damixBlast', 1 - ss(0.25, 0.5, M2.blastT));
+  applyPose(D.j, dpose);
+  // the taunts, word for word, as he passes the same places
+  RUN_TAUNTS.forEach(([z, line, vo, d], i) => { if (dp.z < z && !game.heard.has('taunt' + i)) { game.heard.add('taunt' + i); say('Sevirrus', line, d); M.voice && M.voice.play(vo); } });
+  // how far ahead he is
+  G('gSevDist').textContent = game.dWait > 0 ? '…' : `${Math.round(gap)} m ahead`;
+  sevHud.classList.toggle('near', gap > 30);
+  cineEls.red.style.opacity = gap > 30 ? ((gap - 30) / (CHASE_LOSE - 30)) * 0.35 : 0;
+  if (gap > CHASE_LOSE && !game.lostT) { game.lostT = 0.001; narrate('HE GOT AWAY<small>Keep Damix in sight</small>', 'title'); }
+  hud.prompt.style.opacity = 0;
+  updateRunHud();
+  runCamera(dt);
+}
 function runCamera(dt) {
   const p = game.mover.position, dist = 4.6, ty = p.y + 1.6;
   const cp = V(p.x + Math.sin(camYaw) * Math.cos(camPitch) * dist, ty + Math.sin(camPitch) * dist, p.z + Math.cos(camYaw) * Math.cos(camPitch) * dist);
@@ -4519,6 +4867,7 @@ function sealedUpdate(dt, time) {
   camera.position.lerp(cp, 0.15); camera.lookAt(cl);
   if (t > 11.2) cineEls.black.style.opacity = Math.min(1, (t - 11.2) / 1.2);
   once2('end', t, 12.6, () => {
+    if (game.rev) { game.done = true; hud.obj.textContent = 'Chapter complete'; hud.count.textContent = ''; narrate('CHAPTER II COMPLETE<small>The Foolish Cousin</small>', 'title'); setTimeout(() => { if (game) { game.paused = true; sevChapterDone(2); } }, 4200); return; }
     game.done = true; M.markCleared && M.markCleared(2); M.onChapterComplete && M.onChapterComplete();
     narrate('CHAPTER II COMPLETE<small>The Siege of Aridaxx</small>', 'title'); hud.obj.textContent = 'Chapter complete'; hud.count.textContent = '';
     setTimeout(() => { if (game) { game.paused = true; M.renderDoneSlots && M.renderDoneSlots(); G('gDone').querySelector('.eyebrow').textContent = 'Chapter II · The Siege of Aridaxx'; G('gDoneNext').textContent = 'Continue to Chapter III'; G('gDone').hidden = false; G('gDoneMenu').focus(); } }, 4200);
@@ -4615,6 +4964,7 @@ function endAssassination(finished) {
   rig.position.set(0, 0, 0); rig.rotation.set(0, 0, 0); rig.rotation.order = 'XYZ'; rig.visible = true; applyPose(sev.j, POSES.stand); setBlade(false); eyeMats.forEach(m => { m.emissiveIntensity = 0; });
   subsEl.style.opacity = 0; cineEls.black.style.opacity = 0; cineEls.red.style.opacity = 0; cineEls.card.style.opacity = 0; cineEls.skip.hidden = true;
   document.body.classList.remove('cine'); M.voice && M.voice.stop(); speak(null);
+  if (M.sevRun === 3) { sevCutsceneDone(3); return; }
   if (finished) {
     // the end of Chapter III: offer to save before going back to the menu
     M.markCleared && M.markCleared(3); M.ch3Save = true;
@@ -4803,7 +5153,7 @@ M._assaTo = t => { let n = 0; while (cine && cine.assa && cine.assa.t < t && n++
 // a mile of alien plain, hundreds of Chompy soldiers. You are Arixal Chompjak. Defeat Sevirrus.
 // The whole battle is simulated as squads; soldiers are only built near you.
 // ======================================================================================
-let arixalTpl = null, anizTpl = null, hanaxaTpl = null, jazmakTpl = null, nvHakTpl = null;
+let arixalTpl = null, anizTpl = null, hanaxaTpl = null, jazmakTpl = null, nvHakTpl = null, archamusTpl = null, amgrekTpl = null, grekTpl = null;
 {
   const p = id => Uint8Array.from(atob(document.getElementById(id).textContent.trim()), c => c.charCodeAt(0)).buffer;
   new GLTFLoader().parse(p('glbArixal'), '', g => { arixalTpl = g.scene; }, () => {});
@@ -4811,6 +5161,9 @@ let arixalTpl = null, anizTpl = null, hanaxaTpl = null, jazmakTpl = null, nvHakT
   new GLTFLoader().parse(p('glbHanaxa'), '', g => { hanaxaTpl = g.scene; }, () => {});
   new GLTFLoader().parse(p('glbJazmak'), '', g => { jazmakTpl = g.scene; }, () => {});
   new GLTFLoader().parse(p('glbNvHak'), '', g => { nvHakTpl = g.scene; }, () => {});
+  new GLTFLoader().parse(p('glbArchamus'), '', g => { archamusTpl = g.scene; }, () => {});
+  new GLTFLoader().parse(p('glbAmgrek'), '', g => { amgrekTpl = g.scene; }, () => {});
+  new GLTFLoader().parse(p('glbGrek'), '', g => { grekTpl = g.scene; }, () => {});
 }
 const K4 = { LEN: 1609, HALF: 804, W: 170, ALLY: 0x5ad0ff, FOE: 0xff3048 };
 // the armies: Arixal's (A), Sevirrus's (E) and, at Alphinos only, Jazmak's third party (T), hostile to both
@@ -4820,6 +5173,19 @@ const SIDE = {
   T: { rgb: '255,210,58', hex: 0xffd23a, cls: 't', tag: 'third', flag: 0xb08a18, em: 0x3a2a04, tint: 0xfff0b0, lead: 'Jazmak Chompjak', army: 'Jazmak Chompjak’s army', label: 'Third party' },
 };
 const nameOf = (side, name) => `<b class="${SIDE[side].cls}">${name}</b>`;
+// the Sevirrus campaign: the player's army (A) is Sevirrus's, in his red; the army across the field (E) is Arixal's, in blue
+const SIDE_BASE = { A: { ...SIDE.A }, E: { ...SIDE.E } };
+const SIDE_LOOK = k => ({ rgb: SIDE_BASE[k].rgb, hex: SIDE_BASE[k].hex, flag: SIDE_BASE[k].flag, em: SIDE_BASE[k].em, tint: SIDE_BASE[k].tint });
+let sidesRev = false;
+let sidesLook = null;
+function setSides(rev, eLook) {
+  sidesRev = !!rev; sidesLook = rev && eLook ? eLook : null;
+  Object.assign(SIDE.A, SIDE_BASE.A, rev ? { ...SIDE_LOOK('E'), lead: 'Sevirrus', army: 'Sevirrus’s army' } : {});
+  Object.assign(SIDE.E, SIDE_BASE.E, rev ? { ...SIDE_LOOK('A'), lead: 'Arixal Chompjak', army: 'Arixal Chompjak’s army' } : {}, sidesLook || {});
+  document.body.classList.toggle('rev', sidesRev); document.body.classList.toggle('arch', !!sidesLook);
+}
+const syncSides = () => setSides(!!(STAGE && STAGE.rev), STAGE && STAGE.eLook);
+const ME = () => nameOf('A', SIDE.A.lead);
 // who leads each army right now: its commander, or once he has fallen, the officer who took over
 const leadOf = sd => (typeof game !== 'undefined' && game && game.leadName && game.leadName[sd]) || SIDE[sd].lead;
 const HOME_CAMP = { A: 'campA', E: 'campE', T: 'campT' };
@@ -4896,6 +5262,89 @@ Object.assign(POSES, {
   musou: mk(STANCE, { spine: [0.15, 0.9, 0], shoulderR: [-1.5, 0, -1.4], elbowR: [-0.1, 0, 0], shoulderL: [-0.4, 0, 0.9], elbowL: [-0.5, 0, 0] }),
 });
 
+// ------------------------------------------- his campaign, Chapter V: the Emperor, ten years on ----------
+// Not the breakdown. He stands at the throne with his hands behind his back, hears the news, and goes out to meet it.
+const SEV5 = [   // [start, duration, who, line, voice] (CH4ALTINTRO1..6)
+  [4.2, 7.0, 'Chompy guard', 'Majesty. Arixal Chompjak is at the southern gate, with what is left of the south behind him.', 142],
+  [11.8, 4.2, 'Sevirrus', 'Ten years. My cousin is nothing if not patient.', 143],
+  [16.6, 7.0, 'Chompy guard', 'And Jazmak’s host is camped beneath the western wall. He has sworn to take your head, Majesty.', 144],
+  [24.2, 4.4, 'Sevirrus', 'For Damix. Of course. Fathers never forget.', 145],
+  [29.2, 4.9, 'Sevirrus', 'Open the gates. I will not wait for them inside my own house.', 146],
+  [34.7, 3.0, 'Sevirrus', 'Alphinos does not fall tonight.', 147],
+];
+const SV5_END = 40.2;
+function startSev5() {
+  if (cine || game || !sev || !chompyTpl) return false;
+  cine = { sv5: { t: 0, line: -1 }, t: 0, fired: new Set() };
+  const I = cine.sv5;
+  if (!hall) hall = buildHall();
+  hall.g.visible = true; hall.jmover.visible = false; hall.extras.forEach(o => { o.visible = false; });
+  hall.throne.visible = true; hall.throneCrown.visible = false;
+  rig.visible = true; rig.rotation.order = 'YXZ'; rig.position.set(0, 0.6, -1.6); rig.rotation.set(0, 0, 0); setBlade(false); sev.gait = makeGait(rig);
+  I.crown = makeCrown(); sev.j.head.add(I.crown); I.crown.position.set(0, 0.37, -0.02);
+  const g = rigClone(chompyTpl); g.mover.position.set(0, 0, 13); g.mover.rotation.y = Math.PI; scene.add(g.mover); g.gait = makeGait(g.mover); I.guard = g;
+  floor.visible = ring1.visible = ring2.visible = ticks.visible = false; dust.visible = false; blackHole.visible = stars.visible = false; setPlanet(false);
+  [hemi, key, under, rimL, rimR, cineSpot, bhLight].forEach(l => { l.userData.was = l.intensity; l.intensity = 0; });
+  scene.fog.color.set(0x0a0610); scene.fog.density = 0.035; camera.far = 120; camera.updateProjectionMatrix();
+  document.body.classList.add('cine'); cineEls.skip.hidden = false; cineEls.skip.focus();
+  return true;
+}
+function endSev5(finished) {
+  const I = cine && cine.sv5; if (!I) return;
+  cine = null;
+  I.crown.removeFromParent(); scene.remove(I.guard.mover);
+  hall.throneCrown.visible = true; hall.g.visible = false; hall.jmover.visible = true; hall.extras.forEach(o => { o.visible = true; });
+  [hemi, key, under, rimL, rimR, cineSpot].forEach(l => { if (l.userData.was !== undefined) l.intensity = l.userData.was; });
+  key.position.set(0.9, 4.2, 2.6); keyTarget.position.set(0, 1.2, 0);
+  scene.fog.color.set(0x0f0819); scene.fog.density = baseFog; camera.far = 60; camera.fov = 32; camera.updateProjectionMatrix();
+  floor.visible = ring1.visible = ring2.visible = ticks.visible = true; dust.visible = true;
+  rig.position.set(0, 0, 0); rig.rotation.set(0, 0, 0); rig.rotation.order = 'XYZ'; applyPose(sev.j, POSES.stand); setBlade(false);
+  subsEl.style.opacity = 0; cineEls.black.style.opacity = 0; cineEls.card.style.opacity = 0; cineEls.skip.hidden = true;
+  document.body.classList.remove('cine'); speak(null);
+  if (finished && startJaz()) return;
+  if (finished) { sevBattle('sevAlph'); return; }
+  M.sevRun = 0; M.onCh5End && M.onCh5End(false);
+}
+function sev5Update(dt, time) {
+  const I = cine.sv5, T = (I.t += dt);
+  [hemi, key, under, rimL, rimR, cineSpot, bhLight].forEach(l => { l.intensity = 0; });
+  hemi.intensity = 0.35; hall.lights.forEach((f, i) => { f.intensity = 6 + Math.sin(time * 5 + i * 2) * 1.2 + Math.random() * 0.6; });
+  cineSpot.intensity = 22; cineSpot.position.set(0, 7, 1.5); cineTarget.position.set(0, 1.4, -1.6);
+  // title card, then the lines
+  let card = '';
+  if (T < 3.4) card = 'ALPHINOS<small>1800 AD · Ten years after Kesh</small>';
+  cineEls.black.style.opacity = T < 0.8 ? 1 - T / 0.8 : T > SV5_END - 1.2 ? Math.min(1, (T - SV5_END + 1.2) / 1.2) : 0;
+  if (card !== (cineEls.card.dataset.html || '')) { cineEls.card.dataset.html = card; cineEls.card.innerHTML = card; cineEls.card.className = 'cine-card title'; }
+  cineEls.card.style.opacity = card ? 1 : 0;
+  const li = SEV5.findIndex(([t0, d]) => T >= t0 && T < t0 + d);
+  if (li !== I.line) { I.line = li; if (li >= 0) { const [, d, who, line, vo] = SEV5[li]; say(who, line, d); M.voice && M.voice.play(vo); } }
+  speak(li >= 0 && SEV5[li][2] === 'Sevirrus' ? 'sev' : null);
+  // Hak: hands behind his back, looking up at the empty throne; he turns at the news, and at the end draws his blade
+  let pose = mixPose('stand', 'handsBack', ss(0, 1, T));
+  pose = addPose(pose, { spine: [Math.sin(time * 1.1) * 0.01, 0, 0], head: [T < 11 ? -0.12 : 0, 0, 0] });
+  const turn = ss(11.0, 12.4, T) * Math.PI;
+  rig.rotation.y = Math.PI - turn;          // faces the throne, then turns to the hall
+  if (T > 29.0) { pose = mixPose(pose, 'idleBlade', ss(29.0, 30.0, T)); setBlade(true, ss(29.2, 30.0, T)); }
+  if (T > 33.4) { rig.position.z = -1.6 + (T - 33.4) * 1.1; pose = addPose(pose, stepGait(sev.gait, dt)); }
+  applyPose(sev.j, pose);
+  // the guard comes in and kneels
+  const g = I.guard, gk = ss(0.5, 4.0, T);
+  g.mover.position.set(0, 0, lerp(13, 3.2, gk));
+  applyPose(g.j, T < 4.0 ? addPose('stand', stepGait(g.gait, dt)) : mixPose('stand', 'guardKneel', ss(4.0, 4.8, T)));
+  if (T > 33.4) g.mover.rotation.y = Math.PI + 0.6;
+  // camera: across the hall to him, over his shoulder to the guard, then in close as he speaks
+  sev.j.head.getWorldPosition(tmpA); g.j.head.getWorldPosition(tmpB);
+  let cp, cl, fov = 34;
+  if (T < 4.2) { const k = ss(0, 4.2, T); cp = V(lerp(3.2, 2.2, k), 2.4, lerp(6.5, 4.5, k)); cl = V(0, 1.6, -1.8); }
+  else if (li >= 0 && SEV5[li][2] !== 'Sevirrus') { cp = V(tmpB.x + 1.6, tmpB.y + 0.35, tmpB.z - 2.6); cl = V(tmpB.x, tmpB.y - 0.1, tmpB.z); fov = 36; }
+  else if (T < 34.6) { cp = V(tmpA.x + 0.7, tmpA.y - 0.05, tmpA.z + 1.5); cl = V(tmpA.x, tmpA.y, tmpA.z); fov = 30; }
+  else { cp = V(2.6, 1.8, rig.position.z + 4.2); cl = V(0, 1.4, rig.position.z); fov = 40; }
+  camera.position.lerp(cp, 0.08); camera.lookAt(cl);
+  if (Math.abs(camera.fov - fov) > 0.05) { camera.fov = lerp(camera.fov, fov, 0.1); camera.updateProjectionMatrix(); }
+  key.intensity = 18; key.position.set(tmpA.x + 1.5, 5, tmpA.z + 3); keyTarget.position.copy(tmpA);
+  if (T > SV5_END) endSev5(true);
+}
+
 // ---------------------------------------------------------------- the opening ----------
 function startCh4Intro() {
   if (cine || game || !sev || !jakalTpl) return false;
@@ -4925,6 +5374,7 @@ function endCh4Intro(toBattleScreen) {
   rig.position.set(0, 0, 0); rig.rotation.set(0, 0, 0); rig.rotation.order = 'XYZ'; applyPose(sev.j, POSES.stand); eyeMats.forEach(m => { m.emissiveIntensity = 0; });
   subsEl.style.opacity = 0; cineEls.black.style.opacity = 0; cineEls.card.style.opacity = 0; cineEls.skip.hidden = true;
   document.body.classList.remove('cine'); M.voice && M.voice.stop(); speak(null);
+  if (toBattleScreen && M.sevRun === 4) { sevBattle('sevKesh'); return; }
   if (toBattleScreen) { STAGE = STAGES.kesh; document.body.classList.add('c4screen'); setTimeout(() => c4Loading(showPreBattle), 0); } else M.onCh4End && M.onCh4End(false);
 }
 function ch4IntroUpdate(dt, time) {
@@ -5329,6 +5779,7 @@ function endJaz(finished) {
   subsEl.style.opacity = 0; subsEl.className = 'subs'; cineEls.black.style.opacity = 0; cineEls.card.style.opacity = 0; cineEls.skip.hidden = true;
   document.body.classList.remove('cine'); M.voice && M.voice.stop(); speak(null);
   // on to the battle of Alphinos
+  if (M.sevRun === 5) { sevBattle('sevAlph'); return; }
   STAGE = STAGES.alphinos; document.body.classList.add('c4screen'); setTimeout(() => c4Loading(showPreBattle), 0);
 }
 function jazUpdate(dt, time) {
@@ -5912,7 +6363,8 @@ M._c5To = t => { let n = 0; while (cine && cine.ch5 && c5Old(cine.ch5.t) < t && 
 // ------------------------------------------------------------- pre-battle screen ----------
 function drawStageMap(cv, units, t, opts = {}) {
   const c = cv.getContext('2d'), W = cv.width, H = cv.height;
-  const mx = x => W / 2 + x / (K4.W * 2) * W * 0.92, mz = z => H / 2 + z / (K4.LEN) * H * 0.95;
+  const FZ = STAGE && STAGE.mapFlip ? -1 : 1;
+  const mx = x => W / 2 + x / (K4.W * 2) * W * 0.92, mz = z => H / 2 + FZ * z / (K4.LEN) * H * 0.95;
   c.clearRect(0, 0, W, H);
   c.fillStyle = 'rgba(16,10,26,.92)'; c.fillRect(0, 0, W, H);
   // the plain, its ridges and the two camps
@@ -5943,7 +6395,7 @@ function drawStageMap(cv, units, t, opts = {}) {
     if (pulse > 0) { c.fillStyle = `rgba(255,255,255,${u.leader ? 0.85 * pulse : pulse * 0.45})`; c.fillRect(x - s, y - s, s * 2, s * 0.6); c.fillRect(x - s * 0.3, y - s, s * 0.6, s * 2); }
     if (opts.labels) { c.font = '10px "Chakra Petch", sans-serif'; c.fillStyle = `rgba(${col},.95)`; const txt = u.name.toUpperCase(), tw = c.measureText(txt).width; let tx = u.x < 0 ? x - s - 4 - tw : x + s + 4; tx = Math.max(3, Math.min(W - tw - 3, tx)); c.textAlign = 'left'; c.fillText(txt, tx, y + (u.side === 'A' && !u.leader ? (u.x < 0 ? -9 : u.x > 0 ? 13 : 3) : 3)); }
   });
-  if (opts.player) { const p = opts.player; c.save(); c.translate(mx(p.x), mz(p.z)); c.rotate(-p.yaw + Math.PI); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(0, -6); c.lineTo(4, 5); c.lineTo(-4, 5); c.closePath(); c.fill(); c.restore(); }
+  if (opts.player) { const p = opts.player; c.save(); c.translate(mx(p.x), mz(p.z)); c.rotate(-(FZ < 0 ? Math.PI - p.yaw : p.yaw) + Math.PI); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(0, -6); c.lineTo(4, 5); c.lineTo(-4, 5); c.closePath(); c.fill(); c.restore(); }
 }
 const preEl = (() => {
   const d = document.createElement('div'); d.className = 'gwrap c4pre'; d.id = 'c4Pre'; d.hidden = true;
@@ -5972,6 +6424,7 @@ const loadEl = (() => { const d = document.createElement('div'); d.className = '
   document.body.appendChild(d); return d; })();
 const C4_TIPS = ['Sevirrus has a trick you do not: he can vanish from his camp, appear in the middle of the plain and storm yours. Guard it.', 'Each officer wears his rank in stars, up to eight. Every second officer he defeats raises it.', 'Take Sevirrus’s camp by defeating its Camp Commander, and it flies your colours.', 'Press M to see the whole battle: every officer, every fort, and how each army’s morale is holding.', 'While the gate captain of Sevirrus’s camp lives, new officers keep riding out to replace the ones you defeat.', 'Defeat a Gate Captain and his fort sends no more troops. They stand before the gates, marked ◆ on your map.', 'Break supply crates for space rocks. A space rock restores some health; a great space rock restores all of it.', 'Defeated officers drop a great space rock. Take it before Sevirrus finds you.', 'Arixal fells a soldier in three strikes. Sevirrus is another matter.', 'Your officers advance on their own. Help them, or they may fall back.', 'Strike to fill the gold bar, then press Q to unleash his Latent Powers.', 'Every soldier answers to an officer. Defeat the officer and his squad breaks.', 'Sevirrus will not leave his camp until you come for him, or until he tires of waiting.', 'Defeat a Base Captain to take his fort. Forts send fresh troops to whoever holds them.', 'Press 1 to 4 to order your officers: follow me, advance, hold, or fall back.', 'Every soldier and officer you cut down saps Sevirrus’s morale. A wavering army strikes weakly.'];
 function c4Loading(next) {
+  syncSides();
   loadEl.hidden = false; document.body.classList.add('c4screen');
   loadEl.querySelector('.eyebrow').textContent = STAGE.title; G('c4LoadT').textContent = STAGE.name;
   const tips = STAGE.tips || C4_TIPS; G('c4LoadTip').textContent = tips[Math.random() * tips.length | 0];
@@ -5986,7 +6439,7 @@ function c4Loading(next) {
 M.c4Loading = c4Loading;
 let preRaf = 0;
 function showPreBattle() {
-  document.body.classList.add('c4screen');
+  syncSides(); document.body.classList.add('c4screen');
   renderPre(); preEl.hidden = false; G('c4Begin').focus({ preventScroll: true }); preEl.querySelector('.panel').scrollTop = 0;
   const units = STAGE.units.map(u => ({ ...u, alive: true })), extra = STAGE.squads();
   const draw = () => { if (preEl.hidden) return; drawStageMap(G('c4Map'), units, performance.now() / 1000, { labels: true, squads: true, extra, bases: STAGE.bases, gates: STAGE.bases.map(b => ({ ...gatePost(b), side: b.side, alive: true })) }); preRaf = requestAnimationFrame(draw); };
@@ -5996,14 +6449,14 @@ M.showPreBattle = showPreBattle;
 // the panel is rebuilt for each stage, so its buttons are handled here
 preEl.addEventListener('click', e => {
   if (e.target.id === 'c4Begin') { preEl.hidden = true; c4Loading(() => { document.body.classList.remove('c4screen'); startBattle(); }); }
-  if (e.target.id === 'c4Back') { preEl.hidden = true; document.body.classList.remove('c4screen'); M.onCh4End && M.onCh4End(false); }
+  if (e.target.id === 'c4Back') { preEl.hidden = true; document.body.classList.remove('c4screen', 'rev'); setSides(false); M.onCh4End && M.onCh4End(false); }
 });
 function renderPre() {
   const S = STAGE, stars = n => '★'.repeat(n);
   preEl.classList.toggle('three', S.sides.length > 2);
   preEl.querySelector('.eyebrow').textContent = S.title; G('hC4').textContent = S.name;
   preEl.querySelector('.c4-info').innerHTML =
-    `<div class="c4-cond"><b class="win">VICTORY</b><span>${S.win}</span><b class="lose">DEFEAT</b><span>${S.lose}</span></div>` +
+    (S.brief ? `<p class="c4-note">${S.brief}</p>` : '') + `<div class="c4-cond"><b class="win">VICTORY</b><span>${S.win}</span><b class="lose">DEFEAT</b><span>${S.lose}</span></div>` +
     S.pre.map(g => `<div class="c4-side ${g.cls}"><div class="c4-h">${g.h}</div>${g.rows.map(r => `<div class="c4-row"><span class="role">${r[0]}</span><b>${r[1]}</b>${r[2] ? `<i>${stars(r[2])}</i>` : ''}</div>`).join('')}${g.note ? `<p class="c4-note">${g.note}</p>` : ''}</div>`).join('') +
     `<p class="c4-note"><b style="color:#f0c060">◆ Gate Captains</b> keep each fort and camp sending out troops. Defeat one to seal its gates and stop the reinforcements. ${S.gateNote}<br><b style="color:#7dffb0">■ Supply crates</b> hold space rocks that restore health. The great ones restore all of it.</p>` +
     `<div class="c4-btns"><button class="close" id="c4Begin">Begin</button><button class="close" id="c4Back">Return to menu</button></div>`;
@@ -6012,7 +6465,21 @@ function renderPre() {
 // --------------------------------------------------------------------- the field ----------
 let fieldSet = null;
 const fieldSets = {};
-function ensureField() { if (!fieldSets[STAGE.id]) fieldSets[STAGE.id] = STAGE.id === 'alphinos' ? buildAlphField() : buildField(); fieldSet = fieldSets[STAGE.id]; return fieldSet; }
+function ensureField() {
+  if (!fieldSets[STAGE.id]) {
+    const alph = (STAGE.field || STAGE.id) === 'alphinos';
+    if (STAGE.field === 'arch') fieldSets[STAGE.id] = buildArchField();
+    else if (STAGE.flip) {
+      // the Sevirrus campaign fights on the same ground seen from the other end: the field is mirrored north to south,
+      // so his camp (and at Alphinos, his keep) is behind the player. Built in the story's colours; the base flags are recoloured at the start
+      const was = sidesRev; setSides(false); const f = alph ? buildAlphField() : buildField(); setSides(was);
+      f.g.scale.z = -1; f.flip = true; f.obst.forEach(o => { o[1] = -o[1]; });
+      const fl = f.flags; [fl.campA, fl.campE] = [fl.campE, fl.campA];
+      fieldSets[STAGE.id] = f;
+    } else fieldSets[STAGE.id] = alph ? buildAlphField() : buildField();
+  }
+  fieldSet = fieldSets[STAGE.id]; return fieldSet;
+}
 function buildField() {
   const g = new THREE.Group(); g.visible = false; scene.add(g);
   // the plain: violet-teal earth with low swells
@@ -6072,16 +6539,23 @@ function buildField() {
 // ------------------------------------------------------------------ the soldiers ----------
 const c4Mat = {};
 function factionMats(side) {
-  if (c4Mat[side]) return c4Mat[side];
+  const key = side + (sidesRev && side !== 'T' ? 'r' : '') + (side === 'E' && sidesLook ? 'L' : '');
+  if (c4Mat[key]) return c4Mat[key];
   const list = []; chompyTpl.traverse(o => { if (o.isMesh) list.push(o.material); });
-  c4Mat[side] = list.map(m => { const c = m.clone(); c.color = new THREE.Color(SIDE[side].tint); return c; });
+  c4Mat[key] = list.map(m => { const c = m.clone(); c.color = new THREE.Color(SIDE[side].tint); return c; });
   // Jazmak's men in his own gold: the base colours are flattened to yellows so they never read as Sevirrus's red
   if (side === 'T') { const gold = [0xc9a227, 0x8a6a14, 0xe8c85a, 0x5a4410]; c4Mat.T.forEach((m, i) => { m.vertexColors = false; m.color.set(gold[i % gold.length]); m.needsUpdate = true; }); }
-  return c4Mat[side];
+  return c4Mat[key];
 }
+const troopTpl = side => (STAGE && STAGE.troopTpl && STAGE.troopTpl[side]) || 'chompy';
+// the Grek wear their own colours (vertex colours), lightly tinted by their army
+const grekMats = {};
+function grekMat(side) { const k = side + (sidesRev ? 'r' : ''); if (!grekMats[k]) { let base = null; grekTpl.traverse(o => { if (o.isMesh && !base) base = o.material; }); const m = base.clone(); m.color = new THREE.Color(SIDE[side].tint).lerp(new THREE.Color(0xffffff), 0.45); grekMats[k] = m; } return grekMats[k]; }
 function makeTrooper(side, officer) {
-  const c = rigClone(chompyTpl);
-  const mats = factionMats(side); let k = 0; c.mover.traverse(o => { if (o.isMesh) { o.material = mats[k++ % mats.length]; o.castShadow = false; } });
+  const grek = troopTpl(side) === 'grek' && grekTpl;
+  const c = rigClone(grek ? grekTpl : chompyTpl);
+  if (grek) { const gm = grekMat(side); c.mover.traverse(o => { if (o.isMesh) { o.material = gm; o.castShadow = false; } }); }
+  else { const mats = factionMats(side); let k = 0; c.mover.traverse(o => { if (o.isMesh) { o.material = mats[k++ % mats.length]; o.castShadow = false; } }); }
   const sw = giveDamixSword(c.j); sw.scale.setScalar(0.9);
   const tag = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.03), new THREE.MeshBasicMaterial({ color: SIDE[side].hex, toneMapped: false })); tag.position.set(0.1, 0.32, 0.2); c.j.spine.add(tag);
   scene.add(c.mover);
@@ -6090,11 +6564,22 @@ function makeTrooper(side, officer) {
 function makeOfficerModel(u) {
   let c;
   if (u.tpl === 'sev') { return null; }
-  const tpl = { arixal: arixalTpl, aniz: anizTpl, hanaxa: hanaxaTpl, chompy: chompyTpl, jazmak: jazmakTpl }[u.tpl];
+  const tn = u.captain || u.spawned ? troopTpl(u.side) : u.tpl;   // captains and new officers wear their army's body
+  const tpl = { arixal: arixalTpl, aniz: anizTpl, hanaxa: hanaxaTpl, chompy: chompyTpl, jazmak: jazmakTpl, archamus: archamusTpl, amgrek: amgrekTpl, grek: grekTpl }[tn] || chompyTpl;
   c = rigClone(tpl);
-  if (u.tpl === 'chompy') { const mats = factionMats(u.side); let k = 0; c.mover.traverse(o => { if (o.isMesh) o.material = mats[k++ % mats.length]; }); c.mover.scale.setScalar(1.08); }
+  if (tn === 'grek') { const gm = grekMat(u.side); c.mover.traverse(o => { if (o.isMesh) o.material = gm; }); c.mover.scale.setScalar(1.08); }
+  if (tn === 'chompy') { const mats = factionMats(u.side); let k = 0; c.mover.traverse(o => { if (o.isMesh) o.material = mats[k++ % mats.length]; }); c.mover.scale.setScalar(1.08); }
   if (u.badge) { const b = new THREE.Mesh(new THREE.OctahedronGeometry(0.07), new THREE.MeshBasicMaterial({ color: u.badge, toneMapped: false })); b.position.set(0, 0.3, 0.22); c.j.spine.add(b); b.scale.setScalar(1.3); }
-  c.sword = giveDamixSword(c.j);
+  if (u.tpl !== 'archamus') c.sword = giveDamixSword(c.j);           // Archamus carries his own hammer
+  if (u.tpl === 'amgrek') c.sword.scale.setScalar(1.35);
+  if (u.tpl === 'archamus') {   // his gold armour in blue
+    const hsl = {}; c.mover.traverse(o => { if (!o.isMesh) return; o.material = o.material.clone(); const col = o.material.color; col.getHSL(hsl);
+      if (hsl.h > 0.07 && hsl.h < 0.18 && hsl.s > 0.25) col.setHSL(0.58, Math.min(1, hsl.s * 1.05), hsl.l * 0.95); });
+  }
+  if (u.tpl === 'archamus') {   // the Prime Good's shield: holds while his High Hierarch lives
+    c.shield = new THREE.Mesh(new THREE.SphereGeometry(1.6, 28, 18), new THREE.MeshBasicMaterial({ color: 0x5ad0ff, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+    c.shield.position.y = 1.1; c.mover.add(c.shield);
+  }
   scene.add(c.mover);
   return Object.assign(c, { gait: makeGait(c.mover), atk: null, cd: 1 });
 }
@@ -6108,6 +6593,7 @@ const c4Hud = (() => {
     <div class="c4-feed" id="c4Feed" aria-live="polite"></div>
     <div class="c4-tags" id="c4Tags"></div>
     <div class="c4-big" id="c4Big"></div>
+    <div class="c4-boss" id="c4Boss" hidden><span id="c4BossN"></span><small id="c4BossS"></small><div class="c4-bar foe"><i id="c4BossHp"></i></div></div>
     <button class="g-ex c4-musou" id="c4MuBtn">Latent Powers</button>
     <div class="c4-orders" role="group" aria-label="Orders to your officers"><span>Orders</span><button data-o="follow"><kbd>1</kbd>Follow me</button><button data-o="advance" class="on"><kbd>2</kbd>Advance</button><button data-o="hold"><kbd>3</kbd>Hold</button><button data-o="fallback"><kbd>4</kbd>Fall back</button></div>
     <div class="c4-orders c4-torders" id="c4TOrders" role="group" aria-label="Orders to Jazmak’s army" hidden><span>Jazmak’s army</span><button data-to="follow"><kbd>5</kbd>Follow me</button><button data-to="advance"><kbd>6</kbd>Advance</button><button data-to="hold"><kbd>7</kbd>Hold</button><button data-to="fallback"><kbd>8</kbd>Fall back</button></div>
@@ -6218,7 +6704,7 @@ function renderMapView() {
   const list = side => game.units.filter(u => u.side === side && !u.captain).map(u => `<div class="${u.alive ? '' : 'dead'}"><b>${u.name}${u.factionLead ? ' · leader' : ''} <em class="st">${starHtml(u.stars || 1)}</em></b><span>${u === game.me ? Math.round(B.hp) + ' HP' : u.alive ? live(u) + ' troops' : (side !== 'A' ? 'defeated' : 'retreated')}</span></div>`).join('');
   G('c4MvA').innerHTML = list('A'); G('c4MvE').innerHTML = list('E'); G('c4MvTWrap').hidden = !STAGE.sides.includes('T'); if (STAGE.sides.includes('T')) G('c4MvT').innerHTML = list('T');
   G('hMv').textContent = STAGE.name;
-  mapView.querySelector('.c4-mv-legend').innerHTML = `<b style="color:#fff">▲</b> Arixal · ${STAGE.sides.map(sd => `<b style="color:#${SIDE[sd].hex.toString(16).padStart(6, '0')}">T</b>`).join('/')} officers · <b style="color:#f0c060">◆</b> gate captain · <b style="color:#9a9aa6">✕</b> sealed gate · <b style="color:#7dffb0">■</b> space rock`;
+  mapView.querySelector('.c4-mv-legend').innerHTML = `<b style="color:#fff">▲</b> ${SIDE.A.lead.split(' ')[0]} · ${STAGE.sides.map(sd => `<b style="color:#${SIDE[sd].hex.toString(16).padStart(6, '0')}">T</b>`).join('/')} officers · <b style="color:#f0c060">◆</b> gate captain · <b style="color:#9a9aa6">✕</b> sealed gate · <b style="color:#7dffb0">■</b> space rock`;
   G('c4MvForts').innerHTML = game.bases.map(b => { const g = gateOf(b), open = g && g.alive && g.side === b.side;
     return `<span class="${SIDE[b.side].cls}">${b.name}</span><span class="${SIDE[b.side].cls}">${SIDE[b.side].label}</span><span class="${open ? 'open' : 'sealed'}">${open ? (b.main ? (STAGE.newOfficers ? 'Gate open · sends officers and troops' : 'Gate open · returns fallen officers, sends troops') : 'Gate open · sends troops') : 'Gate sealed'}</span>`; }).join('');
   G('c4MvEyebrow').textContent = `${STAGE.title} · ${Math.floor(game.t / 60)}:${String(Math.floor(game.t % 60)).padStart(2, '0')} · ${game.ko} KO`;
@@ -6271,6 +6757,8 @@ function tagFor(u) {
 function startBattle(st) {
   if (game || !arixalTpl || !anizTpl || !hanaxaTpl || !chompyTpl || !sev) return false;
   if (st && st.stage && STAGES[st.stage]) STAGE = STAGES[st.stage]; else if (st && st.chapter) STAGE = st.chapter === 5 ? STAGES.alphinos : STAGES.kesh; if (!STAGE) STAGE = STAGES.kesh;
+  if (STAGE.rev && !jazmakTpl && STAGE.sides.includes('T')) return false;
+  syncSides();
   ensureField();
   Object.values(fieldSets).forEach(f => { f.g.visible = f === fieldSet; });
   const units = STAGE.units.map(u => ({ ...u, pos: new THREE.Vector3(u.x, 0, u.z), hp: 100, maxTroops: u.troops, alive: true, engaged: null, model: null }));
@@ -6284,22 +6772,31 @@ function startBattle(st) {
   // and a gate captain: while he lives, the base keeps sending troops out
   bases.forEach(b => { const gp = gatePost(b); units.push({ id: 'gate_' + b.id, name: 'Gate Captain', side: b.side, tpl: 'chompy', badge: 0xd0a040, captain: true, gate: true, base: b, post: new THREE.Vector3(gp.x, 0, gp.z), pos: new THREE.Vector3(gp.x, 0, gp.z), x: gp.x, z: gp.z, hp: 55, troops: 10, maxTroops: 10, alive: true, engaged: null, model: null }); });
   units.forEach(u => { if (u.home) u.homePos = bases.find(b => b.id === u.home).pos.clone(); u.stars = u.stars || (u.captain ? 1 : 3); u.stars0 = u.stars; u.kos = 0; });
-  const a = rigClone(arixalTpl); a.mover.position.copy(me.pos); a.mover.rotation.y = Math.PI; scene.add(a.mover);
+  // the player: Arixal in the story; in the Sevirrus campaign, Sevirrus himself, blade drawn
+  let a;
+  if (STAGE.rev) { a = { mover: rig, j: sev.j }; rig.visible = true; rig.rotation.order = 'YXZ'; rig.rotation.set(0, Math.PI, 0); rig.position.copy(me.pos); sev.gait = makeGait(rig); setBlade(true, 1); }
+  else { a = rigClone(arixalTpl); a.mover.position.copy(me.pos); a.mover.rotation.y = Math.PI; scene.add(a.mover); }
   game = { phase: 'battle', ch: STAGE.ch, t: 0, mover: a.mover, j: a.j, gait: makeGait(a.mover), units, squads, bases, aOrder: 'advance', eOrder: 'hold', tOrder: 'hold', morale: Object.fromEntries(STAGE.sides.map(sd => [sd, 50])), adv: {}, fallT: {}, routed: {}, bt: true, stage: STAGE.id, me, troops: [], ko: 0, musou: 0, paused: false, done: false, heard: new Set(), simT: 0, spawnT: 0, foes: [],
     // the hostile armies keep no timetable: when they hold, push, feint and when Sevirrus makes his move all change from battle to battle
     leadName: {}, chiefOut: {}, sideKos: {}, feintT: { E: 30 + Math.random() * 40, T: 30 + Math.random() * 40 }, feintEnd: {},
     waitFor: { E: 30 + Math.random() * 55, T: 45 + Math.random() * 55 }, advAt: { E: 100 + Math.random() * 100, T: 90 + Math.random() * 90 },
-    blitz: { state: 0, at: (STAGE.id === 'alphinos' ? 140 : 110) + Math.random() * 150, target: STAGE.id === 'alphinos' && Math.random() < 0.5 ? 'campT' : 'campA' }, balT: 0 };
-  game.sword = giveDamixSword(a.j); game.sword.scale.setScalar(1.15); game.trail = makeTrail(0x5ad0ff);
+    blitz: STAGE.rev ? null : { state: 0, at: (STAGE.id === 'alphinos' ? 140 : 110) + Math.random() * 150, target: STAGE.id === 'alphinos' && Math.random() < 0.5 ? 'campT' : 'campA' }, balT: 0 };
+  if (STAGE.rev) { game.sword = blade; game.trail = makeTrail(0xff3048); }
+  else { game.sword = giveDamixSword(a.j); game.sword.scale.setScalar(1.15); game.trail = makeTrail(0x5ad0ff); }
   buildPickups();
   Object.values(fieldSet.gates).forEach(pc => { pc.userData.open = 1; pc.position.y = -pc.userData.H / 2 + 0.3; });
   me.model = { mover: a.mover, j: a.j };
   // Sevirrus holds the north camp
+  if (!STAGE.rev) {
   const campE0 = bases.find(b => b.main && b.side === 'E');
   rig.visible = true; rig.rotation.order = 'YXZ'; rig.position.set(campE0.x, 0, campE0.z); rig.rotation.set(0, 0, 0); sev.gait = makeGait(rig); setBlade(true, 1);
   units.find(u => u.id === 'sevirrus').model = { mover: rig, j: sev.j, sev: true };
+  }
+  c4Hud.querySelector('.c4-me .nm').firstChild.nodeValue = SIDE.A.lead + ' ';
   B.maxHp = 100; B.hp = 100;
   setPlanet(false); floor.visible = ring1.visible = ring2.visible = ticks.visible = false; dust.visible = false; blackHole.visible = false; stars.visible = false;
+  if (STAGE.hint && !(st && st.phase === 'battle')) setTimeout(() => game && game.bt && feed(STAGE.hint, 'big'), 3400);
+  if (STAGE.advAt) game.advAt = { ...game.advAt, ...STAGE.advAt };
   if (STAGE.env) STAGE.env(); else {
   scene.fog.color.set(0x24304a); scene.fog.density = 0.011; camera.far = 220; camera.fov = 55; camera.updateProjectionMatrix();
   hemi.color.set(0x8ab0d0); hemi.groundColor.set(0x2a1a30); key.angle = Math.PI / 4; key.distance = 40; key.decay = 1.0; }
@@ -6308,7 +6805,7 @@ function startBattle(st) {
   G('c4Ko').textContent = '0'; G('c4Feed').innerHTML = ''; hud.exBtn.textContent = 'Strike'; hud.exBtn.disabled = false; G('c4Big').textContent = '';
   if (st && st.phase === 'battle') restoreBattle(st);
   updateC4Hud(); updateMoraleBar(); updateMeStars(); document.querySelectorAll('.c4-orders button[data-o]').forEach(b => b.classList.toggle('on', b.dataset.o === 'advance')); G('c4TOrders').hidden = !game.alliedT; markTOrder(); if (game.alliedT) setTimeout(() => { if (game && game.bt) hud.obj.textContent = 'Defeat Sevirrus · Jazmak has laid down his arms'; }, 0); G('gHud').querySelector('.g-ch').textContent = STAGE.title; hud.obj.textContent = STAGE.objective; updateOfficerCount();
-  setTimeout(() => game && game.bt && feed(game.restored ? `<b class="a">Arixal Chompjak</b> returns to the battle of ${STAGE.place}.` : STAGE.startMsg, 'big'), 400);
+  setTimeout(() => game && game.bt && feed(game.restored ? `${ME()} returns to the battle of ${STAGE.place}.` : STAGE.startMsg, 'big'), 400);
   M.song && M.song.play(STAGE.song);
   return true;
 }
@@ -6379,6 +6876,528 @@ STAGES.alphinos = { id: 'alphinos', ch: 5, title: 'Chapter V · The Siege of Alp
     hemi.color.set(0x8a7ac0); hemi.groundColor.set(0x1a1030); key.angle = Math.PI / 4; key.distance = 40; key.decay = 1.0;
   },
 };
+// ============================================================ THE SEVIRRUS CAMPAIGN (after the story) ==========
+// Another history: Sevirrus is the player, on the same two fields seen from the other end.
+// Positions are given in the mirrored field (his camp in the south, z > 0); fort ids match the story's forts so the field's gates and flags line up.
+const flipGate = b => b.main ? b : { ...b, gate: b.gate || { x: b.x, z: b.z - 14.5 } };
+const SK_BASES = [
+  { id: 'campA', name: 'Imperial Camp', side: 'A', main: true, x: 0, z: 770 },
+  { id: 'fortP', name: 'Spire Fort', side: 'A', x: 70, z: 440 },
+  { id: 'fortA', name: 'Ashen Keep', side: 'E', x: -70, z: 150 },
+  { id: 'fortC', name: 'Crystal Bastion', side: 'E', x: 65, z: -170 },
+  { id: 'fortS', name: 'Southern Fort', side: 'E', x: -55, z: -470 },
+  { id: 'campE', name: 'Arixal’s Camp', side: 'E', main: true, x: 0, z: -770 },
+].map(flipGate);
+const SK_UNITS = [
+  { id: 'sevP', name: 'Sevirrus', side: 'A', leader: true, chief: true, stars: 6, tpl: 'sev', x: 0, z: 770, troops: 0 },
+  { id: 'zarkam', name: 'Zarkam', side: 'A', stars: 4, tpl: 'chompy', badge: 0xff2a2a, x: -70, z: 715, troops: 120 },
+  { id: 'almak', name: 'Almak', side: 'A', stars: 4, tpl: 'chompy', badge: 0x3adc5a, x: 70, z: 715, troops: 115 },
+  { id: 'tamix', name: 'Tamix', side: 'A', stars: 4, tpl: 'chompy', badge: 0xffd23a, x: 0, z: 660, troops: 115 },
+  { id: 'arixal', name: 'Arixal Chompjak', side: 'E', leader: true, chief: true, stars: 6, tpl: 'arixal', x: 0, z: -770, troops: 140 },
+  { id: 'hanaxa', name: 'Hanaxa Chompjak', side: 'E', stars: 4, tpl: 'hanaxa', x: -70, z: 156, troops: 115, home: 'fortA' },
+  { id: 'aniz', name: 'Aniz Chompjak', side: 'E', stars: 4, tpl: 'aniz', x: 65, z: -164, troops: 110, home: 'fortC' },
+  { id: 'haplok', name: 'Marshal Haplok', side: 'E', stars: 4, tpl: 'chompy', badge: 0x3aa0ff, x: -55, z: -464, troops: 120, home: 'fortS' },
+];
+const SEV_TIPS = ['You are Sevirrus now. Your blade cuts deeper than Arixal’s ever did, but you have only one life.', 'Arixal can turn your blade aside. Keep striking; he cannot block forever.', 'Take the rebels’ forts by defeating their Base Captains. Every fort you hold sends troops to you.', 'Defeat a Gate Captain and his fort sends no more troops. They stand before the gates, marked ◆ on your map.', 'Press 1 to 4 to order your officers: follow me, advance, hold, or fall back.', 'Strike to fill the gold bar, then press Q to unleash his Latent Powers.', 'Press M to see the whole battle: every officer, every fort, and how each army’s morale is holding.', 'Break supply crates for space rocks. A great space rock restores all your health.'];
+STAGES.sevKesh = { id: 'sevKesh', ch: 14, rev: true, flip: true, mapFlip: true, field: 'kesh', title: 'Sevirrus Campaign · Chapter IV', name: 'Siege of Kesh', place: 'Kesh', bases: SK_BASES, units: SK_UNITS, squads: fieldSquads,
+  sides: ['A', 'E'], newOfficers: true, caps: { A: 28, E: 32 }, squadMul: { A: 2.0, E: 0.9 }, meDmg: 1.2, song: 'songKesh', objective: 'Defeat Arixal Chompjak',
+  win: 'Arixal Chompjak is defeated', lose: 'Sevirrus is defeated', lost: 'Sevirrus has fallen. Arixal holds Kesh, and the crown is his for the taking.', winMsg: '<b class="e">Arixal Chompjak</b> falls on the plain of Kesh!',
+  startMsg: '<b class="a">Sevirrus</b> has begun battle with <b class="e">Arixal Chompjak</b>!',
+  brief: '1790 AD. Arixal Chompjak has taken the forts of Kesh, and your mother and sister ride with him. Ride out of your camp and remind them who wears the crown.',
+  near: [{ id: 'arixal', text: '<b class="e">Arixal Chompjak</b>: You wear my uncle’s crown, cousin. I came to take it off you.', vo: 139 },
+         { id: 'hanaxa', text: '<b class="e">Hanaxa Chompjak</b>: Hak. I carried you. Put the blade down.', vo: 140 },
+         { id: 'aniz', text: '<b class="e">Aniz Chompjak</b>: Brother… please. Not like this.', vo: 141 }],
+  pre: [{ cls: 'ally', h: 'Allies', rows: [['Leader', 'Sevirrus', 6], ['Officers', 'Zarkam · Almak · Tamix']], note: 'Your officers advance on their own.' },
+        { cls: 'foe', h: 'Enemies', rows: [['Leader', 'Arixal Chompjak', 6], ['Officers', 'Hanaxa Chompjak · Aniz Chompjak · Marshal Haplok']] }],
+  gateNote: 'Each side’s new officers come from its main camp, so its gate captain is the one that matters most. Defeat a camp’s commander to take the camp for yourself. Stars show each officer’s rank: defeat officers to earn more, up to eight.',
+  tips: SEV_TIPS };
+const SA_BASES = [
+  { id: 'campA', name: 'Alphinos Keep', side: 'A', main: true, x: 0, z: 770, gate: { x: 0, z: 704 } },
+  { id: 'fortE3', name: 'Outer Gatehouse', side: 'A', x: 30, z: 560 },
+  { id: 'fortE2', name: 'East Barbican', side: 'A', x: 80, z: 220 },
+  { id: 'fortE1', name: 'Bridge Fort', side: 'A', x: 75, z: -180 },
+  { id: 'campT', name: 'Jazmak’s Camp', side: 'T', main: true, x: -100, z: 380, gate: { x: -52, z: 380 } },
+  { id: 'fortT2', name: 'Gold Ridge', side: 'T', x: -95, z: 150 },
+  { id: 'fortT1', name: 'Ochre Watch', side: 'T', x: -85, z: -80 },
+  { id: 'fortS', name: 'Southern Fort', side: 'E', x: 65, z: -470 },
+  { id: 'fortH', name: 'Hanaxa’s Redoubt', side: 'E', x: -70, z: -560 },
+  { id: 'campE', name: 'Arixal’s Camp', side: 'E', main: true, x: 0, z: -770 },
+].map(flipGate);
+const SA_UNITS = [
+  { id: 'sevP', name: 'Sevirrus', side: 'A', leader: true, chief: true, stars: 6, tpl: 'sev', x: 0, z: 770, troops: 0 },
+  { id: 'zarkam', name: 'Zarkam', side: 'A', tpl: 'chompy', badge: 0xff2a2a, x: 80, z: 214, troops: 110 },
+  { id: 'almak', name: 'Almak', side: 'A', tpl: 'chompy', badge: 0x3adc5a, x: 75, z: -174, troops: 100 },
+  { id: 'tamix', name: 'Tamix', side: 'A', tpl: 'chompy', badge: 0xff9a3a, x: 30, z: 554, troops: 110 },
+  { id: 'kraxis', name: 'Kraxis', side: 'A', tpl: 'chompy', badge: 0xff8a2a, x: 35, z: 690, troops: 90 },
+  { id: 'vorlag', name: 'Vorlag', side: 'A', tpl: 'chompy', badge: 0xb04aff, x: -35, z: 690, troops: 90 },
+  { id: 'darkmar', name: 'Darkmar', side: 'A', tpl: 'chompy', badge: 0xff2a8a, x: 0, z: 640, troops: 90 },
+  { id: 'arixal', name: 'Arixal Chompjak', side: 'E', leader: true, chief: true, stars: 6, tpl: 'arixal', x: 0, z: -770, troops: 130 },
+  { id: 'zamik', name: 'Zamik Chompjak', side: 'E', tpl: 'chompy', badge: 0x7ac8ff, x: -35, z: -705, troops: 100 },
+  { id: 'haplok', name: 'Marshal Haplok', side: 'E', tpl: 'chompy', badge: 0x3aa0ff, x: 65, z: -464, troops: 110, home: 'fortS' },
+  { id: 'xanok', name: 'Xanok', side: 'E', tpl: 'chompy', badge: 0x5affe0, x: 40, z: -690, troops: 90 },
+  { id: 'danix', name: 'Danix', side: 'E', tpl: 'chompy', badge: 0x9ab0ff, x: 70, z: -610, troops: 90 },
+  { id: 'tritujak', name: 'Tritujak', side: 'E', tpl: 'chompy', badge: 0x60a0ff, x: 20, z: -620, troops: 90 },
+  { id: 'hanaxa', name: 'Hanaxa Chompjak', side: 'E', leader: true, stars: 5, tpl: 'hanaxa', x: -70, z: -585, troops: 110, home: 'fortH' },
+  { id: 'aniz', name: 'Aniz Chompjak', side: 'E', tpl: 'aniz', x: -82, z: -575, troops: 80, follows: 'hanaxa' },
+  ...ALPH_UNITS.filter(u => u.side === 'T').map(u => ({ ...u, z: -u.z })),
+];
+STAGES.sevAlph = { id: 'sevAlph', ch: 15, rev: true, flip: true, mapFlip: true, field: 'alphinos', title: 'Sevirrus Campaign · Chapter V', name: 'Defense of Alphinos', place: 'Alphinos', bases: SA_BASES, units: SA_UNITS,
+  squads: () => alphSquads().map(q => ({ ...q, z: -q.z, side: q.side === 'A' ? 'E' : q.side === 'E' ? 'A' : 'T' })),
+  sides: ['A', 'E', 'T'], newOfficers: false, caps: { A: 22, E: 22, T: 22 }, squadMul: { A: 2.0, E: 0.85, T: 1.1 }, meDmg: 1.2, song: 'songAridaxx', objective: 'Defeat Arixal Chompjak and Jazmak Chompjak',
+  win: 'Arixal Chompjak and Jazmak Chompjak are both defeated', lose: 'Sevirrus is defeated', lost: 'Sevirrus has fallen. Alphinos opens its gates, and the crown passes to Arixal.',
+  winMsg: '<b class="a">Sevirrus</b> holds Alphinos! The rebellion is broken!',
+  startMsg: '<b class="a">Sevirrus</b> rides out of Alphinos against <b class="e">Arixal Chompjak</b> and <b class="t">Jazmak Chompjak</b>!',
+  brief: '1800 AD. Ten years after Kesh, Arixal is back with what is left of the south, and Jazmak camps beneath your western wall, sworn to take your head for Damix. You choose who dies first. Ride west and break Jazmak before you turn on Arixal, or march straight for Arixal: but leave the keep unguarded and Jazmak will take Alphinos.',
+  near: [{ id: 'arixal', text: '<b class="e">Arixal Chompjak</b>: These walls won’t save you twice, cousin.', vo: 148 },
+         { id: 'jazmak', text: '<b class="t">Jazmak Chompjak</b>: You killed my son, boy. Tonight I take your head, crown and all.', vo: 149 },
+         { id: 'hanaxa', text: '<b class="e">Hanaxa Chompjak</b>: There is nothing of my son left in you.', vo: 150 }],
+  pre: [{ cls: 'ally', h: 'Allies', rows: [['Leader', 'Sevirrus', 6], ['Officers', 'Zarkam · Almak · Tamix · Kraxis · Vorlag · Darkmar']], note: 'Your officers advance on their own.' },
+        { cls: 'foe', h: 'Enemies', rows: [['Leader', 'Arixal Chompjak', 6], ['Officers', 'Zamik Chompjak · Marshal Haplok · Xanok · Danix · Tritujak'], ['Leader', 'Hanaxa Chompjak', 5], ['Sub officer', 'Aniz Chompjak']] },
+        { cls: 'third', h: 'Third party · hostile to both', rows: [['Leader', 'Jazmak Chompjak', 6], ['Officers', 'Tajak Chompjak · Jamak · Qajak · Gakal · Inonzak · Gakam · Talmis']], note: 'Father of Arixal and the late Damix. He wants your head, and he will not share it with his son.' }],
+  gateNote: 'No new officers come here, but a fallen officer returns from his main camp while its gate captain lives. Defeat a camp’s commander to take the camp. Stars show each officer’s rank: defeat officers to earn more, up to eight.',
+  tips: ['Go straight for Arixal and Jazmak will march on your keep. Break Jazmak first and Alphinos stays yours.', 'Jazmak Chompjak answers to no one. His yellow army will fight you and Arixal alike.', 'Defeat a commander and his army fights on under a new faction leader. Victory needs both Arixal and Jazmak.', 'Let Arixal and Jazmak bleed each other. Strike whichever is weaker.', 'Fallen officers return from their main camp. Kill its gate captain and they stay down.', ...SEV_TIPS.slice(3)],
+  env: STAGES.alphinos.env };
+const SEV_EPILOGUE = ['<p>Archiostal burned for nine days above Malana. Am-Grek was found where he fell, still facing the sanctum doors; of Archamus, the Prime Good, nothing was left but the light that had shone through him, and then not even that.</p>',
+  '<p>Sevirrus came down to Malana on the tenth day. Its people had never known a sky that was not blue, or a field that was not green. They learned to kneel within the year.</p>',
+  '<p>There was no cell beneath Alphinos, no twenty-six years in the dark, and no road back to Carax. Emperor Hak Chompjak V ruled Aridaxx and Malana Prime from a throne no one would ever take from him, and the Cult of Zark, which had made him, never had to be broken. Its Prince had come home to them of his own accord.</p>'].join('');
+const SEV_NAMES = ['', 'Massacre on Carax', 'The Foolish Cousin', 'Assassination of Damix and Jakal', 'Siege of Kesh', 'Defense of Alphinos', 'Siege of Archiostal'];
+const SEV_ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
+// a chapter of his campaign ends: offer a save, then the next chapter or the menu
+function sevChapterDone(n, stats) {
+  M.markSevCleared && M.markSevCleared(n);
+  G('gDone').querySelector('.eyebrow').textContent = stats || `Sevirrus Campaign · Chapter ${SEV_ROMAN[n]} · ${SEV_NAMES[n]}`;
+  G('hDone').textContent = 'Chapter complete';
+  M.renderDoneSlots && M.renderDoneSlots();
+  if (n < 6) { G('gDoneNext').textContent = `Continue to Chapter ${SEV_ROMAN[n + 1]}`; G('gDoneNext').hidden = false; G('gDone').hidden = false; G('gDoneNext').focus(); }
+  else { G('gDoneNext').hidden = true; G('gDone').hidden = false; G('gDoneMenu').focus(); }
+}
+// after a cutscene chapter there is no game to save from: this stands in for it
+function sevCutsceneDone(n) { M.sevSave = { v: 1, t: Date.now(), chapter: 10 + n, complete: true }; sevChapterDone(n); }
+function sevCampaignWon() {
+  const stats = `${STAGE.title} · ${game.ko} KO · ${Math.floor(game.t / 60)}:${String(Math.floor(game.t % 60)).padStart(2, '0')}`;
+  game.done = true; game.paused = true;
+  const n = STAGE.ch - 10;
+  if (n !== 6) { sevChapterDone(n, stats); return; }
+  M.markSevCleared && M.markSevCleared(6);
+  M.renderDoneSlots && M.renderDoneSlots();
+  G('gDone').querySelector('.eyebrow').textContent = stats;
+  {
+    G('hDone').textContent = 'Malana Prime';
+    const p = G('gDone').querySelector('#hDone ~ p'); if (p) p.outerHTML = `<div class="sv-epi">${SEV_EPILOGUE}<p>Save your progress? Nothing is saved unless you choose a slot.</p></div>`;
+    G('gDoneNext').hidden = true; G('gDone').hidden = false; G('gDoneMenu').focus();
+  }
+}
+// start a chapter of his campaign
+function sevBattle(id) { STAGE = STAGES[id]; syncSides(); document.body.classList.add('c4screen'); setTimeout(() => c4Loading(showPreBattle), 0); }
+M.playSev = n => {
+  if (cine || game || !sev || !chompyTpl) return false;
+  let ok = false;
+  M.sevRun = n; M.sevSave = null;
+  if (n === 1) ok = startStalk();
+  else if (n === 2) ok = startSiege();                 // the siege of Aridaxx as before, then the chase as Sevirrus
+  else if (n === 3) ok = startAssassination();
+  else if (n === 4) ok = startCh4Intro();
+  else if (n === 5) ok = startSev5();
+  else if (n === 6) { ok = !!(archamusTpl && amgrekTpl && arixalTpl); if (ok) sevBattle('sevArch'); }
+  if (!ok) M.sevRun = 0;
+  return ok;
+};
+// a save from his campaign, part way through a chapter
+M.loadSev = st => {
+  if (cine || game) return false;
+  const n = st.chapter - 10;
+  if (n >= 4 && st.phase === 'battle') { const id = { 4: 'sevKesh', 5: 'sevAlph', 6: 'sevArch' }[n]; M.sevRun = n; STAGE = STAGES[st.stage] || STAGES[id]; c4Loading(() => { document.body.classList.remove('c4screen'); startBattle(st); }); return true; }
+  if (n >= 4 && st.phase === 'prebattle') { M.sevRun = n; sevBattle({ 4: 'sevKesh', 5: 'sevAlph', 6: 'sevArch' }[n]); return true; }
+  if (n === 2) { M.sevRun = 2; return startEscapeRev(st); }
+  return M.playSev(n);
+};
+
+
+// ===================================== his campaign, Chapter I: Massacre on Carax (playable) ==========
+// Night on Carax, 1790. Six lookouts walk the ridges between him and the settlers' camp, lanterns swinging.
+// Kill each one before he sees you; if any of them sees you, or finds a body, the settlers run. Then the camp, and the prologue.
+const STALK_SPOTS = [   // two ends of each lookout's beat
+  [[-6, 44], [7, 40]], [[15, 34], [21, 24]], [[-17, 31], [-10, 21]], [[3, 25], [-5, 16]], [[18, 13], [10, 8]], [[-14, 11], [-21, 4]],
+];
+const STALK_START = [10, 54];
+let stalkSet = null;
+function buildStalk() {
+  const g = new THREE.Group(); scene.add(g);
+  // the settlers' fire at the heart of the camp, where the prologue begins
+  const fire = new THREE.Group(); fire.position.set(0, 0, -2.5); g.add(fire);
+  const flameMat = new THREE.MeshBasicMaterial({ color: 0xffa040, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false });
+  const flames = [0, 1, 2].map(k => { const f = new THREE.Mesh(new THREE.ConeGeometry(0.28 - k * 0.06, 0.9 - k * 0.15, 8), flameMat); f.position.set((k - 1) * 0.12, 0.4, (k % 2) * 0.1); fire.add(f); return f; });
+  for (let k = 0; k < 7; k++) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.8, 6), new THREE.MeshStandardMaterial({ color: 0x2a1a10 })); l.rotation.set(Math.PI / 2, k * 0.9, 0); l.position.y = 0.05; fire.add(l); }
+  const fireLight = new THREE.PointLight(0xff7a2a, 18, 22, 1.5); fireLight.position.y = 1.2; fire.add(fireLight);
+  const marker = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 7.5, 0.05, 48, 1, true), new THREE.MeshBasicMaterial({ color: 0xff2a3a, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false }));
+  marker.position.set(0, 0.6, 0); marker.scale.y = 24; g.add(marker);
+  return { g, fire, flames, fireLight, marker };
+}
+function makeLookout(i) {
+  const h = makeAlien(); scene.add(h.mover);
+  const [a, b] = STALK_SPOTS[i];
+  h.mover.position.set(a[0], terrainH(a[0], a[1]), a[1]);
+  // a lantern in his hand, and the ground he can see
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffe9a0, toneMapped: false })); lamp.position.set(0, -0.12, 0.06); h.j.wristL.add(lamp);
+  const light = new THREE.PointLight(0xffd890, 6, 9, 1.6); light.position.set(0, -0.12, 0.1); h.j.wristL.add(light);
+  const cone = new THREE.Mesh(new THREE.CircleGeometry(STALK_R, 24, -Math.PI / 2 - STALK_FOV, STALK_FOV * 2), new THREE.MeshBasicMaterial({ color: 0xfff0b0, transparent: true, opacity: 0.08, depthWrite: false, side: THREE.DoubleSide }));
+  cone.rotation.x = -Math.PI / 2; cone.position.y = 0.25; h.mover.add(cone);
+  return { h, a: V(a[0], 0, a[1]), b: V(b[0], 0, b[1]), to: 1, wait: Math.random() * 2, sus: 0, alive: true, fall: 0, lamp, light, cone, gait: makeGait(h.mover), look: 0, seen: 0 };
+}
+const STALK_R = 11, STALK_FOV = 0.72;   // how far and how wide a lookout sees (radians each side)
+function startStalk() {
+  if (cine || game || !sev || !alienTpl) return false;
+  if (!stalkSet) stalkSet = buildStalk();
+  stalkSet.g.visible = true;
+  game = { t: 0, phase: 'stalk', ch: 11, mover: rig, j: sev.j, gait: makeGait(rig), done: false, paused: false, kills: 0, lookouts: STALK_SPOTS.map((_, i) => makeLookout(i)), atk: null, alarm: 0, heard: new Set() };
+  rig.visible = true; rig.rotation.order = 'YXZ'; rig.position.set(STALK_START[0], terrainH(STALK_START[0], STALK_START[1]), STALK_START[1]); rig.rotation.set(0, Math.atan2(-STALK_START[0], -STALK_START[1]), 0);
+  setBlade(true, 1); sev.gait = makeGait(rig); eyeMats.forEach(m => { m.emissiveIntensity = 1.2; });
+  setPlanet(true); blackHole.visible = stars.visible = true; dust.visible = false; clearGore();
+  scene.fog.density = 0.034;
+  camYaw = rig.rotation.y + Math.PI; camPitch = 0.3;
+  document.body.classList.add('game', 'stalk');
+  G('gHud').querySelector('.g-ch').textContent = 'Sevirrus Campaign · Chapter I · Massacre on Carax';
+  hud.journal.hidden = true; G('gJournalBtn').hidden = true; hud.exBtn.textContent = 'Kill'; hud.exBtn.disabled = true;
+  stalkHud();
+  narrate('CARAX<small>1790 AD · Kill the lookouts unseen</small>', 'title');
+  setTimeout(() => { if (game && game.phase === 'stalk') { say('Sevirrus', 'Six little lights. Let us put them out.', 3.9); M.voice && M.voice.play(130); } }, 2400);
+  return true;
+}
+function stalkHud() {
+  const left = game.lookouts.filter(l => l.alive).length;
+  hud.obj.textContent = left ? 'Kill the lookouts without being seen' : 'Go to the settlers’ camp';
+  hud.count.textContent = left ? `${left} lookout${left > 1 ? 's' : ''} remain${left > 1 ? '' : 's'} · Shift to run (they hear running)` : 'Follow the fire';
+}
+function stalkCleanup() {
+  game.lookouts.forEach(l => { scene.remove(l.h.mover); });
+  if (stalkSet) { stalkSet.g.visible = false; stalkSet.marker.material.opacity = 0; }
+  scene.fog.density = 0.028; eyeMats.forEach(m => { m.emissiveIntensity = 0; });
+  cineEls.red.style.opacity = 0; document.body.classList.remove('stalk'); canvasEl.classList.remove('impact'); impactUntil = 0;
+}
+function stalkRestart() {
+  game.lookouts.forEach(l => scene.remove(l.h.mover));
+  game.lookouts = STALK_SPOTS.map((_, i) => makeLookout(i)); game.kills = 0; game.alarm = 0; game.failT = 0; game.atk = null;
+  rig.position.set(STALK_START[0], terrainH(STALK_START[0], STALK_START[1]), STALK_START[1]); rig.rotation.set(0, Math.atan2(-STALK_START[0], -STALK_START[1]), 0);
+  camYaw = rig.rotation.y + Math.PI; clearBlood(); cineEls.black.style.opacity = 1; game.fadeIn = 1; stalkHud();
+  narrate('CARAX<small>Again. Quieter.</small>');
+}
+// can this lookout see that point? (in his cone, in range, and no hill between)
+function stalkSees(l, pt, range) {
+  const lp = l.h.mover.position, dx = pt.x - lp.x, dz = pt.z - lp.z, d = Math.hypot(dx, dz);
+  if (d > range) return 0;
+  const fy = l.h.mover.rotation.y + l.look; const dot = (dx * Math.sin(fy) + dz * Math.cos(fy)) / Math.max(d, 1e-3);
+  if (dot < Math.cos(STALK_FOV)) return 0;
+  for (let k = 1; k < 8; k++) { const f = k / 8, x = lp.x + dx * f, z = lp.z + dz * f, eye = lerp(lp.y + 1.6, pt.y + 1.0, f); if (terrainH(x, z) > eye) return 0; }
+  return 1 - d / range;
+}
+function stalkStrike() {
+  if (!game || game.phase !== 'stalk' || game.paused || game.atk || game.alarm || game.done) return;
+  const p = rig.position, l = game.lookouts.filter(o => o.alive).sort((a, b) => a.h.mover.position.distanceTo(p) - b.h.mover.position.distanceTo(p))[0];
+  if (!l || l.h.mover.position.distanceTo(p) > 2.4) { game.atk = { t: 0, miss: true }; return; }
+  game.atk = { t: 0, l }; rig.rotation.y = Math.atan2(l.h.mover.position.x - p.x, l.h.mover.position.z - p.z);
+}
+addEventListener('keydown', e => { if (game && game.phase === 'stalk' && !game.paused && (e.key.toLowerCase() === 'f' || e.key.toLowerCase() === 'k')) stalkStrike(); });
+hud.exBtn.addEventListener('click', () => { if (game && game.phase === 'stalk') stalkStrike(); });
+function stalkAlarm(l, why) {
+  if (game.alarm) return;
+  game.alarm = 0.001; l.sus = 1; l.light.color.set(0xff3030); l.cone.material.color.set(0xff3030); l.cone.material.opacity = 0.2;
+  say('Settler lookout', why === 'body' ? 'Varo? VARO! Wake the camp!' : 'There! Something in the dark!', 2.8); M.voice && M.voice.play(why === 'body' ? 138 : 137);
+}
+function stalkUpdate(dt, time) {
+  game.t += dt;
+  const p = rig.position;
+  if (game.fadeIn > 0) { game.fadeIn = Math.max(0, game.fadeIn - dt * 1.2); cineEls.black.style.opacity = game.fadeIn; }
+  updateBlood(dt); updateGore(dt);
+  // the alarm: he is seen, the settlers scatter, and it starts over
+  if (game.alarm) {
+    game.alarm += dt;
+    cineEls.red.style.opacity = Math.min(0.45, game.alarm * 0.4);
+    if (game.alarm > 1.2 && !game.failNote) { game.failNote = true; narrate('THEY SAW YOU<small>The settlers scatter into the dark. Try again.</small>', 'title'); }
+    if (game.alarm > 4.2) { game.failNote = false; cineEls.red.style.opacity = 0; stalkRestart(); return; }
+  }
+  // movement: a slow stalk; Shift runs, and running is heard
+  let mx = 0, mz = 0;
+  if (!game.atk && !game.alarm && !game.done) {
+    if (keys.has('w') || keys.has('arrowup')) mz += 1; if (keys.has('s') || keys.has('arrowdown')) mz -= 1;
+    if (keys.has('a') || keys.has('arrowleft')) mx -= 1; if (keys.has('d') || keys.has('arrowright')) mx += 1;
+    mx += stickVec.x; mz -= stickVec.y;
+  }
+  const len = Math.hypot(mx, mz), run = (keys.has('shift') || stickVec.length() > 0.92) && len > 0.05;
+  if (len > 0.05) {
+    const speed = (run ? 5.0 : 2.3) * Math.min(1, len);
+    const fx = Math.sin(camYaw + Math.PI), fz = Math.cos(camYaw + Math.PI);
+    const dx = (fx * mz - fz * mx) / Math.max(1, len), dz = (fz * mz + fx * mx) / Math.max(1, len);
+    p.x += dx * speed * dt; p.z += dz * speed * dt;
+    const r = Math.hypot(p.x, p.z); if (r > 62) { p.x *= 62 / r; p.z *= 62 / r; }
+    const want = Math.atan2(dx, dz); let d = want - rig.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); rig.rotation.y += d * Math.min(1, dt * 10);
+  }
+  p.y = terrainH(p.x, p.z);
+  // his body: low and slow, blade along his leg; the kill is one thrust from behind
+  let pose = addPose(mixPose('menace', 'guard', 0.3), stepGait(sev.gait, dt));
+  if (!run) pose = addPose(pose, { rootY: -0.1, spine: [0.22, 0, 0], kneeL: [0.25, 0, 0], kneeR: [0.25, 0, 0] });
+  if (game.atk) {
+    const a = game.atk, t = (a.t += dt);
+    pose = t < 0.25 ? mixPose(pose, 'thrustWind', ss(0, 0.25, t)) : t < 0.4 ? mixPose('thrustWind', 'thrust', ss(0.25, 0.4, t)) : t < 0.8 ? POSES.thrust : mixPose('thrust', pose, ss(0.8, 1.1, t));
+    if (a.l && t > 0.36 && a.l.alive) {
+      const l = a.l; l.alive = false; l.fall = 0.001; game.kills++;
+      l.light.intensity = 0; l.lamp.visible = false; l.cone.visible = false;
+      l.h.torso.getWorldPosition(tmpA); spray(tmpA, tmpB.set(Math.sin(rig.rotation.y), 0.3, Math.cos(rig.rotation.y)).normalize(), 160, 2.6, 0.8);
+      impactFrame(50); if (Math.random() < 0.5) spatterFace(3);
+      stalkHud();
+      const lines = ['Shh.', 'There we are.', 'Hush now.', 'Not a sound.', 'One more.', 'And the last light goes out.'];
+      const ki = Math.min(lines.length - 1, game.kills - 1); say('Sevirrus', lines[ki], 2.4); M.voice && M.voice.play(131 + ki);
+      if (game.kills === 6) setTimeout(() => game && game.phase === 'stalk' && narrate('THE CAMP<small>Nothing stands between him and the settlers</small>'), 1400);
+    }
+    if (t > 1.1) game.atk = null;
+  }
+  applyPose(sev.j, pose); setBlade(true, 1);
+  // the lookouts walk their beats, stop, and look around
+  let worst = 0;
+  game.lookouts.forEach(l => {
+    const lp = l.h.mover.position;
+    if (!l.alive) { l.fall = Math.min(1, l.fall + dt * 2.4); l.h.mover.rotation.x = -1.45 * l.fall * l.fall; applyPose(l.h.j, POSES.collapse); return; }
+    l.look = 0;
+    if (game.alarm) { l.h.mover.rotation.y = Math.atan2(p.x - lp.x, p.z - lp.z); applyPose(l.h.j, addPose('stand', { shoulderL: [-1.5, 0, 0], head: [-0.1, 0, 0] })); return; }
+    const goal = l.to ? l.b : l.a;
+    if (l.wait > 0) {
+      l.wait -= dt; l.look = Math.sin(l.wait * 1.6) * 0.9;     // looking round
+      applyPose(l.h.j, addPose(mixPose('stand', 'pointUp', 0.0), { neck: [0, l.look * 0.6, 0], head: [0, l.look * 0.5, 0], shoulderL: [-0.9, 0, 0.1], elbowL: [-0.6, 0, 0] }));
+    } else {
+      const dx = goal.x - lp.x, dz = goal.z - lp.z, d = Math.hypot(dx, dz);
+      if (d < 0.4) { l.to = 1 - l.to; l.wait = 2 + Math.random() * 2.5; }
+      else { lp.x += dx / d * 1.15 * dt; lp.z += dz / d * 1.15 * dt; let dy = Math.atan2(dx, dz) - l.h.mover.rotation.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); l.h.mover.rotation.y += dy * Math.min(1, dt * 4); }
+      applyPose(l.h.j, addPose(addPose('stand', stepGait(l.gait, dt)), { shoulderL: [-0.9, 0, 0.1], elbowL: [-0.6, 0, 0] }));
+    }
+    lp.y = terrainH(lp.x, lp.z);
+    l.cone.rotation.z = l.look;
+    // what he sees: Sevirrus, or a body
+    let see = stalkSees(l, p, run ? STALK_R * 1.35 : STALK_R);
+    const near = lp.distanceTo(p);
+    if (run && near < 4.5) see = Math.max(see, 0.6);                // he hears you
+    if (near < 1.5) see = Math.max(see, 0.5);
+    l.sus = see > 0 ? Math.min(1, l.sus + dt * (0.55 + see * 1.6)) : Math.max(0, l.sus - dt * 0.35);
+    worst = Math.max(worst, l.sus);
+    l.light.color.setHSL(lerp(0.13, 0.0, l.sus), 1, 0.7); l.cone.material.color.copy(l.light.color); l.cone.material.opacity = 0.07 + l.sus * 0.18;
+    if (l.sus >= 1) stalkAlarm(l, 'seen');
+    game.lookouts.forEach(o => { if (!o.alive && o.fall >= 1 && stalkSees(l, o.h.mover.position, 7) > 0) stalkAlarm(l, 'body'); });
+  });
+  if (!game.alarm) cineEls.red.style.opacity = worst > 0.05 ? worst * 0.35 : 0;
+  if (worst > 0.35 && !game.heard.has('warn')) { game.heard.add('warn'); setTimeout(() => game && game.phase === 'stalk' && !game.alarm && narrate('<small>A lantern turns toward you. Get out of its light.</small>'), 0); }
+  // the prompt to kill
+  const target = game.lookouts.filter(o => o.alive).find(o => o.h.mover.position.distanceTo(p) < 2.4);
+  hud.prompt.style.opacity = target && !game.alarm ? 1 : 0; if (target) hud.prompt.querySelector('span').textContent = 'Kill';
+  hud.exBtn.disabled = !target;
+  // the camp
+  const S = stalkSet; S.flames.forEach((f, i) => { f.scale.y = 0.85 + Math.sin(time * 12 + i) * 0.15 + Math.random() * 0.08; }); S.fireLight.intensity = 16 + Math.random() * 5;
+  S.fire.position.y = terrainH(0, -2.5);
+  const open = game.kills >= 6;
+  S.marker.material.opacity = open ? 0.06 + Math.sin(time * 2) * 0.03 : 0;
+  if (open && Math.hypot(p.x, p.z) < 8 && !game.done) {
+    game.done = true; cineEls.black.style.opacity = 0;
+    setTimeout(() => { if (!game || game.phase !== 'stalk') return; cineEls.black.style.opacity = 1;
+      setTimeout(() => { M.quitChapter(true); M.sevRun = 1; cineEls.black.style.opacity = 0; if (!startCine()) { M.sevRun = 0; M.onChapterEnd && M.onChapterEnd(false); } }, 900); }, 400);
+  }
+  // light: Sagittarius A* low in the sky, little else
+  hemi.intensity = 0.22; bhLight.intensity = 1.1; key.intensity = 4; key.position.set(p.x + 1.2, p.y + 6, p.z + 3); keyTarget.position.set(p.x, p.y + 1, p.z);
+  rimL.intensity = 6; rimR.intensity = 4; under.intensity = 0; cineSpot.intensity = 0;
+  planetTick(time); bhMat.uniforms.uTime.value = time; blackHole.quaternion.copy(camera.quaternion);
+  // camera over the shoulder
+  const dist = 3.6, ty = p.y + 1.45;
+  const cp = V(p.x + Math.sin(camYaw) * Math.cos(camPitch) * dist, ty + Math.sin(camPitch) * dist, p.z + Math.cos(camYaw) * Math.cos(camPitch) * dist);
+  cp.y = Math.max(cp.y, terrainH(cp.x, cp.z) + 0.4);
+  camera.position.lerp(cp, 0.2); camera.lookAt(p.x, ty, p.z);
+  speak(sevTalking() ? 'sev' : null);
+}
+
+// ============================== his campaign, Chapter VI: the Siege of Archiostal (1805, Malana Prime) ==========
+// A battle across the deck of the Prime Good's station, above the green world of Malana; then the High Hierarch, Am-Grek,
+// at his bulwark, and Archamus, the Prime Good, in his sanctum. While Am-Grek lives, no blade touches Archamus.
+const archShielded = () => !!game && STAGE && STAGE.id === 'sevArch' && game.units.some(u => u.id === 'amgrek' && u.alive);
+// a boss hunts you when you come near: circles, lunges, strings blows together; Archamus brings his hammer down hard enough to shake the deck
+function bossUpdate(u, dt, time) {
+  const m = u.model, op = m.mover.position, p = game.mover.position, d = op.distanceTo(p);
+  if (m.shield) { m.shield.visible = archShielded(); if (m.shield.visible) { m.shield.material.opacity = 0.14 + Math.sin(time * 3) * 0.05; m.shield.rotation.y += dt * 0.6; } }
+  const huntR = u.id === 'archamus' ? 34 : 28, hit = (STAGE.bossHit || {})[u.id] || 10;
+  if (d > huntR && !m.slam && !m.atk) return false;
+  const dx = p.x - op.x, dz = p.z - op.z, dd = Math.hypot(dx, dz) || 1;
+  m.mover.rotation.y = Math.atan2(dx, dz);
+  m.cd = (m.cd === undefined ? 1 : m.cd) - dt; m.slamCd = (m.slamCd === undefined ? 4 : m.slamCd) - dt;
+  let pose;
+  if (m.slam) {   // Archamus: the hammer, overhead, then down into the deck
+    const t = (m.slam.t += dt);
+    pose = t < 0.7 ? mixPose('guard', 'overhead', ss(0, 0.6, t)) : t < 0.85 ? mixPose('overhead', 'strikeDown', ss(0.7, 0.82, t)) : t < 1.4 ? POSES.strikeDown : mixPose('strikeDown', 'guard', ss(1.4, 1.8, t));
+    if (t > 0.8 && !m.slam.hit) {
+      m.slam.hit = true; const fy = m.mover.rotation.y, at = V(op.x + Math.sin(fy) * 1.6, 0.05, op.z + Math.cos(fy) * 1.6);
+      shockwave(at); sparks(at.clone().add(V(0, 0.4, 0)), 90, 5); impactFrame(110); game.shake = 0.4;
+      if (at.distanceTo(p) < 4.2) hurtPlayer(hit * 1.6, u);
+      game.troops.forEach(t2 => { if (t2.side !== u.side && t2.state !== 'dead' && t2.mover.position.distanceTo(at) < 4.2) killTrooper(t2, false); });
+    }
+    if (t > 1.8) { m.slam = null; m.cd = 0.8; m.slamCd = 5 + Math.random() * 3; }
+  } else if (m.atk) {
+    const a = m.atk; a.t += dt; const w = ['slashWind', 'overhead', 'thrustWind'][a.n], h = ['slashFollow', 'strikeDown', 'thrust'][a.n];
+    pose = a.t < 0.32 ? mixPose('guard', w, a.t / 0.32) : mixPose(w, h, Math.min(1, (a.t - 0.32) / 0.08));
+    if (!a.hit && a.t > 0.38) { a.hit = true; if (dd < 2.8) { hurtPlayer(hit, u); game.j.spine.getWorldPosition(tmpA); spray(tmpA, tmpB.set(-dx / dd, 0.3, -dz / dd).normalize(), 40, 2, 0.8); }
+      game.troops.forEach(t2 => { if (t2.side !== u.side && t2.state !== 'dead' && t2.mover.position.distanceTo(op) < 2.9) killTrooper(t2, false); }); }
+    if (a.t > 0.65) { const left = a.left - 1; m.atk = left > 0 ? { t: 0, n: Math.floor(Math.random() * 3), left } : null; if (!m.atk) m.cd = 0.6 + Math.random() * 1.4; }
+  } else if (m.lunge > 0) {
+    m.lunge -= dt; op.x += dx / dd * 15 * dt; op.z += dz / dd * 15 * dt; pose = POSES.thrustWind;
+    if (m.lunge <= 0 || dd < 2.3) { m.lunge = 0; m.atk = { t: 0.2, n: 2, left: 1 }; }
+  } else if (m.strafe) {
+    m.strafe.t -= dt; op.x += -dz / dd * m.strafe.dir * 5 * dt; op.z += dx / dd * m.strafe.dir * 5 * dt;
+    pose = addPose(POSES.guard, stepGait(m.gait, dt)); if (m.strafe.t <= 0) m.strafe = null;
+  } else {
+    if (u.id === 'archamus' && dd < 6 && m.slamCd <= 0) m.slam = { t: 0 };
+    else if (dd > 3.5 && dd < 10 && m.cd <= 0 && Math.random() < dt * 0.9) m.lunge = 0.35;
+    else if (dd < 6 && dd > 2 && Math.random() < dt * 0.6) m.strafe = { t: 0.5 + Math.random() * 0.6, dir: Math.random() < 0.5 ? 1 : -1 };
+    if (dd > 2.3) { const sp = dd > 9 ? 6.5 : 3.8; op.x += dx / dd * sp * dt; op.z += dz / dd * sp * dt; pose = addPose(mixPose('guard', 'menace', 0.3), stepGait(m.gait, dt)); }
+    else { pose = POSES.guard; if (m.cd <= 0) m.atk = { t: Math.random() * 0.1, n: Math.floor(Math.random() * 3), left: 1 + Math.floor(Math.random() * (u.id === 'amgrek' ? 4 : 2)) }; }
+  }
+  op.x = THREE.MathUtils.clamp(op.x, -K4.W + 1, K4.W - 1); op.z = THREE.MathUtils.clamp(op.z, -K4.HALF + 2, K4.HALF - 2);
+  u.pos.copy(op);
+  if (u.stag > 0) { u.stag -= dt; pose = addPose(pose, { spine: [-0.22, 0, 0] }); }
+  applyPose(m.j, pose);
+  return true;
+}
+const AR_BASES = [
+  { id: 'campA', name: 'Imperial Landing', side: 'A', main: true, x: 0, z: 770 },
+  { id: 'fortS', name: 'Docking Ring', side: 'A', x: -55, z: 470 },
+  { id: 'fortC', name: 'Hangar Bastion', side: 'E', x: 65, z: 170 },
+  { id: 'fortA', name: 'Reactor Spire', side: 'E', x: -70, z: -150 },
+  { id: 'fortP', name: 'Hierarch’s Bulwark', side: 'E', x: 70, z: -440 },
+  { id: 'campE', name: 'Sanctum of Archiostal', side: 'E', main: true, x: 0, z: -770 },
+];
+const AR_UNITS = [
+  { id: 'sevP', name: 'Sevirrus', side: 'A', leader: true, chief: true, stars: 7, tpl: 'sev', x: 0, z: 770, troops: 0 },
+  { id: 'zarkam', name: 'Zarkam', side: 'A', stars: 5, tpl: 'chompy', badge: 0xff2a2a, x: -70, z: 715, troops: 120 },
+  { id: 'almak', name: 'Almak', side: 'A', stars: 5, tpl: 'chompy', badge: 0x3adc5a, x: 70, z: 715, troops: 115 },
+  { id: 'tamix', name: 'Tamix', side: 'A', stars: 5, tpl: 'chompy', badge: 0xffd23a, x: 0, z: 660, troops: 115 },
+  { id: 'kraxis', name: 'Kraxis', side: 'A', stars: 4, tpl: 'chompy', badge: 0xff8a2a, x: 35, z: 690, troops: 90 },
+  { id: 'archamus', name: 'Archamus', side: 'E', leader: true, chief: true, boss: true, stars: 8, tpl: 'archamus', x: 0, z: -742, troops: 150 },
+  { id: 'amgrek', name: 'Am-Grek', side: 'E', leader: true, boss: true, guardHome: true, stars: 7, tpl: 'amgrek', x: 70, z: -434, troops: 130, home: 'fortP' },
+  { id: 'vossk', name: 'Vossk', side: 'E', stars: 5, tpl: 'grek', badge: 0x7ac8ff, x: -14, z: -730, troops: 110, follows: 'archamus' },
+  { id: 'druumar', name: 'Druumar', side: 'E', stars: 5, tpl: 'grek', badge: 0x9ab0ff, x: 14, z: -730, troops: 110, follows: 'archamus' },
+  { id: 'kaeloth', name: 'Kael-Oth', side: 'E', stars: 5, tpl: 'grek', badge: 0x5affe0, x: 0, z: -715, troops: 110, follows: 'archamus' },
+  { id: 'aniz', name: 'Aniz Chompjak', side: 'E', stars: 4, tpl: 'aniz', x: -24, z: -738, troops: 90, follows: 'archamus' },
+  { id: 'grukk', name: 'Grukk', side: 'E', stars: 4, tpl: 'grek', badge: 0x60a0ff, x: 58, z: -428, troops: 110, follows: 'amgrek' },
+  { id: 'harrog', name: 'Harrog', side: 'E', stars: 4, tpl: 'grek', badge: 0xa0d8ff, x: 82, z: -428, troops: 110, follows: 'amgrek' },
+  { id: 'zethmar', name: 'Zeth-Mar', side: 'E', stars: 4, tpl: 'grek', badge: 0x3aa0ff, x: 70, z: -416, troops: 110, follows: 'amgrek' },
+  { id: 'hanaxa', name: 'Hanaxa Chompjak', side: 'E', stars: 4, tpl: 'hanaxa', x: 52, z: -436, troops: 90, follows: 'amgrek' },
+  { id: 'tamak', name: 'Tamak Chompjak', side: 'E', stars: 4, tpl: 'chompy', badge: 0xb0c8ff, x: 88, z: -436, troops: 90, follows: 'amgrek' },
+];
+STAGES.sevArch = { id: 'sevArch', ch: 16, rev: true, field: 'arch', title: 'Sevirrus Campaign · Chapter VI', name: 'Siege of Archiostal', place: 'Archiostal', bases: AR_BASES, units: AR_UNITS, squads: fieldSquads,
+  sides: ['A', 'E'], newOfficers: true, caps: { A: 28, E: 32 }, squadMul: { A: 2.0, E: 1.0 }, meDmg: 1.25, holdChief: true, bossHit: { amgrek: 10, archamus: 12 }, song: 'songKesh',
+  eLook: { lead: 'Archamus', army: 'the Prime Good’s host' }, troopTpl: { E: 'grek' },
+  pools: { E: [['Grek Ossk', 0x7ac8ff], ['Grek Varn', 0x9ab0ff], ['Grek Hullo', 0x5affe0], ['Grek Mardok', 0xa0d8ff], ['Grek Tesh', 0x60a0ff], ['Grek Brann', 0xb0f0ff]] },
+  objective: 'Kill Am-Grek, then Archamus', win: 'Archamus, the Prime Good, is defeated', lose: 'Sevirrus is defeated', lost: 'Sevirrus has fallen. The light of Archiostal holds, and Malana stays green.',
+  winMsg: '<b class="e">Archamus</b>, the Prime Good, falls in his own sanctum!',
+  startMsg: '<b class="a">Sevirrus</b> has boarded <b class="e">Archiostal</b>!',
+  hint: 'While <b class="e">Am-Grek</b> stands, <b class="e">Archamus</b> cannot be touched. The High Hierarch holds the Hierarch’s Bulwark.',
+  brief: '1805 AD. Malana Prime. Above the green world of Malana hangs Archiostal, station of the Prime Good. Archamus will not leave his sanctum, and while his High Hierarch Am-Grek lives, no blade can touch him. Cut through their host, kill Am-Grek at his bulwark, then end the Prime Good.',
+  near: [{ id: 'amgrek', text: '<b class="e">Am-Grek</b>: The High Hierarch does not kneel to butchers. Come, then.', vo: 151 },
+         { id: 'archamus', text: '<b class="e">Archamus</b>: You crossed the stars to put out a light, Emperor. Look closely. It is the last thing you will see.', vo: 152 }],
+  pre: [{ cls: 'ally', h: 'Allies', rows: [['Leader', 'Sevirrus', 7], ['Officers', 'Zarkam · Almak · Tamix · Kraxis']], note: 'Your officers advance on their own.' },
+        { cls: 'foe', h: 'Enemies', rows: [['Leader', 'Archamus, the Prime Good', 8], ['Sub officers', 'Vossk · Druumar · Kael-Oth · Aniz Chompjak'], ['High Hierarch', 'Am-Grek', 7], ['Sub officers', 'Grukk · Harrog · Zeth-Mar · Hanaxa Chompjak · Tamak Chompjak']], note: 'Archamus is shielded while Am-Grek lives. He never leaves the sanctum. Each keeps his officers at his side.' }],
+  gateNote: 'Each side’s new officers come from its main camp, so its gate captain is the one that matters most. Defeat a camp’s commander to take the camp for yourself.',
+  tips: ['Archamus cannot be harmed while Am-Grek lives. Find the High Hierarch at his bulwark first.', 'Archamus brings his hammer down hard enough to shake the deck. When he raises it, get clear.', 'Am-Grek strikes in long chains. Dodge out, then punish.', ...SEV_TIPS.slice(3)],
+  env() {
+    scene.fog.color.set(0x0a1222); scene.fog.density = 0.008; camera.far = 260; camera.fov = 55; camera.updateProjectionMatrix();
+    hemi.color.set(0xa8c8ff); hemi.groundColor.set(0x1a2030); key.angle = Math.PI / 4; key.distance = 40; key.decay = 1.0;
+  } };
+function buildArchField() {
+  const g = new THREE.Group(); g.visible = false; scene.add(g);
+  let seed = 41; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  // the deck: steel plates with glowing seams
+  const tc = document.createElement('canvas'); tc.width = tc.height = 256; const x2 = tc.getContext('2d');
+  x2.fillStyle = '#20262f'; x2.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) { const v = 44 + ((i * 7 + k * 13) % 5) * 5; x2.fillStyle = `rgb(${v},${v + 6},${v + 16})`; x2.fillRect(i * 64 + 2, k * 64 + 2, 60, 60); }
+  x2.strokeStyle = 'rgba(110,220,255,.5)'; x2.lineWidth = 2; x2.strokeRect(1, 1, 254, 254);
+  const tex = new THREE.CanvasTexture(tc); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(30, 140); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(K4.W * 2 + 120, K4.LEN + 120).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, metalness: 0.55 }));
+  ground.receiveShadow = true; g.add(ground);
+  const wallM = new THREE.MeshStandardMaterial({ color: 0x323a4a, roughness: 0.6, metalness: 0.5 }), stripM = new THREE.MeshBasicMaterial({ color: 0x6ae0ff, toneMapped: false });
+  const goldM = new THREE.MeshStandardMaterial({ color: 0xd8b25a, roughness: 0.3, metalness: 0.9, emissive: 0x2a1a00 }), ivoryM = new THREE.MeshStandardMaterial({ color: 0xe8e0cc, roughness: 0.5, metalness: 0.2 });
+  const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
+  // the station's flanks: bulkheads, ribs and light strips; arches overhead
+  for (const sd of [-1, 1]) {
+    add(new THREE.BoxGeometry(6, 14, K4.LEN + 120), wallM, sd * (K4.W + 3), 7, 0);
+    add(new THREE.BoxGeometry(0.2, 0.3, K4.LEN + 120), stripM, sd * (K4.W - 0.1), 2.5, 0);
+    add(new THREE.BoxGeometry(0.2, 0.3, K4.LEN + 120), stripM, sd * (K4.W - 0.1), 9, 0);
+    for (let z = -K4.HALF; z < K4.HALF; z += 60) add(new THREE.BoxGeometry(4, 20, 3), wallM, sd * (K4.W + 1), 10, z);
+  }
+  for (let z = -K4.HALF + 80; z < K4.HALF; z += 160) { add(new THREE.BoxGeometry(K4.W * 2 + 10, 2.4, 3), wallM, 0, 30, z); add(new THREE.BoxGeometry(K4.W * 2, 0.2, 0.4), stripM, 0, 28.7, z); for (const sd of [-1, 1]) add(new THREE.BoxGeometry(3, 30, 3), wallM, sd * (K4.W + 1), 15, z); }
+  // pylons across the deck, each with a glowing cap
+  const obst = [], m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), p3 = new THREE.Vector3();
+  const pyl = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.8, 1.1, 1, 8), wallM, 150), cap = new THREE.InstancedMesh(new THREE.SphereGeometry(0.5, 10, 8), stripM, 150);
+  for (let i = 0; i < 150; i++) {
+    const px = (rnd() - 0.5) * K4.W * 1.8, pz = -K4.HALF + rnd() * K4.LEN, h = 2 + rnd() * 6;
+    if (Math.abs(px) < 30 && Math.abs(pz) > 680) { m4.compose(p3.set(0, -50, 0), q, sc.set(0.01, 0.01, 0.01)); pyl.setMatrixAt(i, m4); cap.setMatrixAt(i, m4); continue; }
+    m4.compose(p3.set(px, h / 2, pz), q, sc.set(1, h, 1)); pyl.setMatrixAt(i, m4); m4.compose(p3.set(px, h + 0.2, pz), q, sc.set(1, 1, 1)); cap.setMatrixAt(i, m4); obst.push([px, pz, 1.8]);
+  }
+  pyl.castShadow = true; g.add(pyl, cap);
+  // Sevirrus's landing: red banners and the dropships that brought his army
+  const banner = (c, x, z) => { add(new THREE.CylinderGeometry(0.06, 0.06, 6, 6), wallM, x, 3, z); const f = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.6), new THREE.MeshStandardMaterial({ color: c, side: THREE.DoubleSide, roughness: 0.8 })); f.position.set(x + 0.72, 4.6, z); g.add(f); };
+  for (let k = -3; k <= 3; k++) banner(0x8a0c1c, k * 12, 735);
+  for (const sx of [-50, 50]) { add(new THREE.BoxGeometry(16, 6, 30), new THREE.MeshStandardMaterial({ color: 0x1c1418, roughness: 0.5, metalness: 0.6 }), sx, 3, 790); add(new THREE.ConeGeometry(4, 10, 4), new THREE.MeshStandardMaterial({ color: 0x2a0c12, metalness: 0.5 }), sx, 3, 772).rotation.x = -Math.PI / 2; }
+  // the sanctum of the Prime Good: an ivory hall under a golden dome, its light pouring up
+  add(new THREE.BoxGeometry(70, 10, 44), ivoryM, 0, 5, -800);
+  const blueM = new THREE.MeshStandardMaterial({ color: 0x3a7ac8, roughness: 0.3, metalness: 0.9, emissive: 0x041428 });
+  const dome = add(new THREE.SphereGeometry(20, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), blueM, 0, 10, -800);
+  add(new THREE.ConeGeometry(2.4, 26, 10), blueM, 0, 42, -800);
+  for (let k = -3; k <= 3; k++) add(new THREE.CylinderGeometry(1.1, 1.3, 14, 12), ivoryM, k * 9, 7, -776);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(3, 5, 160, 20, 1, true), new THREE.MeshBasicMaterial({ color: 0x9ad8ff, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); shaft.position.set(0, 90, -800); g.add(shaft);
+  const sanctLight = new THREE.PointLight(0x8acfff, 40, 70, 1.4); sanctLight.position.set(0, 10, -760); g.add(sanctLight);
+  for (let k = -3; k <= 3; k++) banner(0x2a7ac0, k * 12, -735);
+  // the forts: bulkheads with gates, as on the fields of Aridaxx
+  const flags = {}, gates = {};
+  AR_BASES.forEach(b => {
+    if (!b.main) {
+      const H = 4.6, L = 24;
+      [[0, -L / 2, L, 1.2], [-L / 2, 0, 1.2, L], [L / 2, 0, 1.2, L]].forEach(([x, z, w, d]) => add(new THREE.BoxGeometry(w, H, d), wallM, b.x + x, H / 2, b.z + z));
+      for (const sx of [-1, 1]) add(new THREE.BoxGeometry(L / 2 - 4, H, 1.2), wallM, b.x + sx * (L / 4 + 2), H / 2, b.z + L / 2);
+      for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { add(new THREE.CylinderGeometry(1.4, 1.6, 7, 8), wallM, b.x + x * L / 2, 3.5, b.z + z * L / 2); add(new THREE.SphereGeometry(0.5, 10, 8), stripM, b.x + x * L / 2, 7.3, b.z + z * L / 2); }
+      const pc = new THREE.Group(), ironM = new THREE.MeshStandardMaterial({ color: 0x1a1e26, metalness: 0.7, roughness: 0.4 });
+      for (let i = -3; i <= 3; i++) { const bar = new THREE.Mesh(new THREE.BoxGeometry(0.22, H, 0.22), ironM); bar.position.x = i * 1.15; pc.add(bar); }
+      for (const y of [-1.2, 0.2, 1.6]) { const bar = new THREE.Mesh(new THREE.BoxGeometry(8, 0.2, 0.22), ironM); bar.position.y = y; pc.add(bar); }
+      pc.position.set(b.x, H / 2, b.z + L / 2); pc.userData = { H, open: 1 }; g.add(pc); gates[b.id] = pc;
+    }
+    add(new THREE.CylinderGeometry(0.08, 0.08, 9, 6), wallM, b.x, 4.5, b.z);
+    const fm = new THREE.MeshStandardMaterial({ color: SIDE[b.side].flag, side: THREE.DoubleSide, roughness: 0.7, emissive: SIDE[b.side].em });
+    const flag = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.4), fm); flag.position.set(b.x + 1.15, 8.2, b.z); g.add(flag); flags[b.id] = fm;
+  });
+  // the sky: open space, a sun, and Malana below: blue skies and green land
+  const sky = new THREE.Group(); g.add(sky);
+  const domeSky = new THREE.Mesh(new THREE.SphereGeometry(170, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
+    vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'varying vec3 vD; void main(){ float h = vD.y; vec3 c = mix(vec3(0.05, 0.10, 0.22), vec3(0.005, 0.008, 0.025), smoothstep(-0.2, 0.6, h)); c += vec3(0.10, 0.04, 0.14) * pow(max(0.0, 1.0 - abs(vD.x * 0.8 + vD.y)), 6.0) * 0.6; gl_FragColor = vec4(c, 1.0); }' }));
+  domeSky.renderOrder = -4; sky.add(domeSky);
+  const sp = new Float32Array(2400 * 3);
+  for (let k = 0; k < 2400; k++) { const u = rnd() * 2 - 1, th = rnd() * Math.PI * 2, qq = Math.sqrt(1 - u * u); sp.set([Math.cos(th) * qq * 160, u * 160, Math.sin(th) * qq * 160], k * 3); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+  const st = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xeef2ff, size: 0.45, fog: false, transparent: true, opacity: 0.9, depthWrite: false })); st.renderOrder = -4; sky.add(st);
+  // Malana: oceans, green continents, white cloud
+  const pc2 = document.createElement('canvas'); pc2.width = 512; pc2.height = 256; const px2 = pc2.getContext('2d'), img = px2.createImageData(512, 256);
+  for (let yy = 0; yy < 256; yy++) for (let xx = 0; xx < 512; xx++) {
+    const lon = xx / 512 * Math.PI * 2, lat = (yy / 256 - 0.5) * Math.PI, cx = Math.cos(lat) * Math.cos(lon), cz = Math.cos(lat) * Math.sin(lon), cy = Math.sin(lat);
+    const n = fbm(cx * 2.2 + 7 + cy * 1.3, cz * 2.2 + 3 - cy * 0.7), cl = fbm(cx * 3.5 + 40 + cy, cz * 3.5 - 11 + cy * 2);
+    let r, gg, b;
+    if (n > 0.52) { const t = Math.min(1, (n - 0.52) * 4); r = 40 + t * 60; gg = 110 + t * 50 - (Math.abs(cy) > 0.85 ? -100 : 0); b = 45 + t * 20; }
+    else { const t = n / 0.52; r = 20 + t * 30; gg = 60 + t * 70; b = 140 + t * 80; }
+    if (Math.abs(cy) > 0.9) { r = gg = b = 235; }
+    const c3 = Math.max(0, (cl - 0.55) * 3.2); r += (245 - r) * Math.min(1, c3); gg += (248 - gg) * Math.min(1, c3); b += (255 - b) * Math.min(1, c3);
+    const o = (yy * 512 + xx) * 4; img.data[o] = r; img.data[o + 1] = gg; img.data[o + 2] = b; img.data[o + 3] = 255;
+  }
+  px2.putImageData(img, 0, 0);
+  const ptex = new THREE.CanvasTexture(pc2); ptex.colorSpace = THREE.SRGBColorSpace;
+  const PDIR = new THREE.Vector3(0.55, -0.12, -1).normalize();
+  const malana = new THREE.Mesh(new THREE.SphereGeometry(62, 48, 32), new THREE.MeshStandardMaterial({ map: ptex, roughness: 0.9, metalness: 0, fog: false }));
+  malana.position.copy(PDIR).multiplyScalar(140); malana.rotation.set(0.3, 1.1, 0.15); malana.renderOrder = -3; sky.add(malana);
+  const atmo = new THREE.Mesh(new THREE.SphereGeometry(65, 48, 32), new THREE.MeshBasicMaterial({ color: 0x6ab8ff, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.BackSide }));
+  atmo.position.copy(malana.position); atmo.renderOrder = -3; sky.add(atmo);
+  const sunDisc = new THREE.Mesh(new THREE.SphereGeometry(4, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfff6e0, fog: false })); sunDisc.position.set(-90, 70, -90); sunDisc.renderOrder = -3; sky.add(sunDisc);
+  const sun = new THREE.DirectionalLight(0xfff0d8, 1.3); sun.position.set(30, 60, 20); g.add(sun); g.add(sun.target);
+  return { g, sky, sun, flags, gates, obst };
+}
+
 // the field: Aridaxx at night under Aridaxx I, Alphinos's walls at the north end, Jazmak's tents outside them
 function buildAlphField() {
   const g = new THREE.Group(); g.visible = false; scene.add(g);
@@ -6497,7 +7516,7 @@ function restoreBattle(st) {
   (st.items || []).forEach(([x, z, k]) => dropItem(V(x, 0, z), k, true));
   game.units.forEach(u => { if (u.gate) { if (u.pos.distanceTo(u.post) > 1) u.pos.copy(u.post); setGate(u.base, u.alive && u.side === u.base.side, true); } });
   document.querySelectorAll('.c4-orders button[data-o]').forEach(b => b.classList.toggle('on', b.dataset.o === game.aOrder));
-  if (game.routed.E || game.chiefOut.E) rig.visible = false;
+  if ((game.routed.E || game.chiefOut.E) && !STAGE.rev) rig.visible = false;
   updateMoraleBar(); updateOfficerCount(); updateMeStars();
   game.restored = true;
 }
@@ -6510,7 +7529,7 @@ function updateC4Hud() {
 function setAllyOrder(o) {
   if (!game || !game.bt || game.over) return;
   game.aOrder = o; game.units.forEach(u => { if (u.side === 'A' && !u.captain) u.holdAt = u.pos.clone(); });
-  feed(`<b class="a">Arixal Chompjak</b>: ${ORDER_TEXT[o]}`, 'good');
+  feed(`${ME()}: ${ORDER_TEXT[o]}`, 'good');
   document.querySelectorAll('.c4-orders button[data-o]').forEach(b => b.classList.toggle('on', b.dataset.o === o));
 }
 function setFactionOrder(side, o) {
@@ -6549,7 +7568,7 @@ function simulate(dt) {
     if (orderOf(sd) !== 'fallback' && L.hp < 35) setFactionOrder(sd, 'fallback');
     if (orderOf(sd) === 'fallback' && L.hp >= 35 && game.t - (game.fallT[sd] || 0) > 40) setFactionOrder(sd, 'advance');
     if (orderOf(sd) === 'fallback' && !game.fallT[sd]) game.fallT[sd] = game.t;
-    if (!game.adv[sd] && L.chief && (game.t > ((game.advAt && game.advAt[sd]) || (sd === 'E' ? 150 : 120)) || fieldOfficers(sd).length === 0)) { game.adv[sd] = true; feed(`${nameOf(sd, leadOf(sd))} advances!`, 'big'); }
+    if (!game.adv[sd] && L.chief && !STAGE.holdChief && (game.t > ((game.advAt && game.advAt[sd]) || (sd === 'E' ? 150 : 120)) || fieldOfficers(sd).length === 0)) { game.adv[sd] = true; feed(`${nameOf(sd, leadOf(sd))} advances!`, 'big'); }
   }
   blitzTick();
   balanceArmies(dt);
@@ -6579,7 +7598,8 @@ function simulate(dt) {
     }
     // Jazmak, once Sevirrus has left the keep: he goes for Alphinos itself, and stays to hold it
     if (u.chief && u.side === 'T' && game.jazSouth && !game.alliedT) { const ours = game.bases.find(b => b.id === 'campA'); if (ours) { dest = ours.pos; if (ours.side !== 'T' && u.pos.distanceTo(ours.pos) < 18) raidCapture(u, ours); } }
-    if (u.chief && u.side === 'T' && game.jazRaid && !game.alliedT) { const keep = game.bases.find(b => b.id === 'campE'); if (keep) { dest = keep.pos; if (keep.side !== 'T' && u.pos.distanceTo(keep.pos) < 18) raidCapture(u, keep); } }
+    if (u.guardHome && u.homePos && u.engaged !== me) dest = u.homePos.distanceTo(u.pos) > 8 ? u.homePos : (u.engaged ? u.engaged.pos : null);
+    if (u.chief && u.side === 'T' && game.jazRaid && !game.alliedT) { const keep = game.bases.find(b => b.id === (STAGE.rev ? 'campA' : 'campE')); if (keep) { dest = keep.pos; if (keep.side !== 'T' && u.pos.distanceTo(keep.pos) < 18) raidCapture(u, keep); } }
     // a sub officer stays with the leader he serves
     if (u.follows && order !== 'fallback' && order !== 'follow') { const L = U.find(o => o.id === u.follows && o.alive); if (L) dest = L.pos.distanceTo(u.pos) > 9 ? L.pos : null; }
     if (u.engaged && order !== 'fallback' && !(u.chief && u.side === 'T' && ((game.jazRaid && !u.engaged.chief) || game.jazSouth) && !game.alliedT && u.engaged !== me)) dest = u.engaged.pos;
@@ -6632,12 +7652,12 @@ function updateOfficerCount() {
     return;
   }
   const left = fieldOfficers('E').length;
-  hud.count.textContent = left ? `${left} enemy officer${left > 1 ? 's' : ''} remain${left > 1 ? '' : 's'}` : 'Only Sevirrus remains';
+  hud.count.textContent = left ? `${left} enemy officer${left > 1 ? 's' : ''} remain${left > 1 ? '' : 's'}` : `Only ${leadOf('E')} remains`;
 }
 function spawnOfficer(side, spec) {
   const camp = game.bases.find(b => b.main && b.side === side) || game.bases.find(b => b.main && b.id === HOME_CAMP[side]) || game.bases.find(b => b.main), gp = gatePost(camp);
   game.rfN = (game.rfN || 0) + 1;
-  const used = new Set(game.units.map(u => u.name)), pool = OFFICER_POOL[side];
+  const used = new Set(game.units.map(u => u.name)), pool = (STAGE.pools && STAGE.pools[side]) || OFFICER_POOL[STAGE.rev ? (side === 'A' ? 'E' : 'A') : side];
   const pick = spec ? [spec.name, spec.badge] : (pool.find(([n]) => !used.has(n)) || [pool[game.rfN % pool.length][0] + ' ' + ['II', 'III', 'IV', 'V'][(game.rfN / pool.length | 0) % 4], pool[game.rfN % pool.length][1]]);
   const pos = new THREE.Vector3(gp.x + (Math.random() - 0.5) * 8, 0, gp.z);
   const u = { id: spec ? spec.id : 'rf_' + side + game.rfN, name: pick[0], side, tpl: 'chompy', badge: pick[1], spawned: true, pos, x: pos.x, z: pos.z, troops: 60, maxTroops: 60, hp: 100, alive: true, engaged: null, model: null, homePos: pos.clone(), stars: 2, stars0: 2, kos: 0 };
@@ -6700,7 +7720,7 @@ function captureBase(u, by) {
   morale(side, 6); morale(old, -8);
   setFlag(b);
   const nm = b.main && /’s /.test(b.name) ? b.name : 'the ' + b.name;
-  feed(side === 'A' ? `<b class="a">Arixal Chompjak</b> has captured ${nm}!` : `${nameOf(side, leadOf(side))}’s army has seized ${nm}!`, side === 'A' ? 'good' : 'bad');
+  feed(side === 'A' ? `${ME()} has captured ${nm}!` : `${nameOf(side, leadOf(side))}’s army has seized ${nm}!`, side === 'A' ? 'good' : 'bad');
   if (b.main) { morale(side, 10); morale(old, -12); if (b.id === 'campA' && side !== 'A') feed('Our main camp has fallen! No more officers will ride out for us until we take it back.', 'bad'); if (side === 'A' && b.id !== 'campA') feed(`${b.name} flies our colours now!`, 'good'); }
   game.troops.filter(tr => tr.officer === u && tr.state !== 'dead').forEach(tr => { tr.state = 'flee'; tr.t = 0; });
   if (u.model) { scene.remove(u.model.mover); u.model = null; }
@@ -6718,16 +7738,16 @@ function captureBase(u, by) {
 }
 // a leader falls. At Kesh that is the battle; at Alphinos his whole army breaks, and the battle is won when both have
 function chiefDown(u, by) {
-  if (STAGE.sides.length === 2) { u.alive = false; u.hp = 0; battleWon(); return; }
+  if (STAGE.sides.length === 2) { u.alive = false; u.hp = 0; if (STAGE.rev && u.model) u.model.dead = 0.001; battleWon(); return; }
   // his army does not break: an officer takes over as faction leader, and the fallen keep riding back out of their main camps
   const sd = u.side, ks = killerSide(by); game.chiefOut[sd] = true;
   u.alive = false; u.hp = 0; u.downAt = game.t;
   if (u.model && !u.model.sev) u.model.dead = 0.001;
   const t = tagEls.get(u.id); if (t) t.hidden = true;
-  if (sd === 'E') { rig.visible = false; if (u.model) u.model.atk = null; u.dest = null; }
+  if (sd === 'E' && !STAGE.rev) { rig.visible = false; if (u.model) u.model.atk = null; u.dest = null; }
   game.troops.filter(tr => tr.officer === u && tr.state !== 'dead').forEach(tr => { tr.state = 'flee'; tr.t = 0; });
   const nl = newFactionLead(sd);
-  feed((sd === 'E' ? '<b class="e">Sevirrus</b> has been driven back into the keep! ' : `${nameOf(sd, SIDE[sd].lead)} has fallen! `) + (nl ? `${nameOf(sd, nl.name)} takes command of his army, and they fight on!` : 'His army fights on without a leader!'), 'big');
+  feed((sd === 'E' && !STAGE.rev ? '<b class="e">Sevirrus</b> has been driven back into the keep! ' : `${nameOf(sd, SIDE[sd].lead)} has fallen! `) + (nl ? `${nameOf(sd, nl.name)} takes command of his army, and they fight on!` : 'His army fights on without a leader!'), 'big');
   morale(sd, -20); if (ks && ks !== sd) morale(ks, 12); else morale('A', 12);
   creditKill(by, u);
   updateOfficerCount();
@@ -6744,7 +7764,7 @@ function routSide(sd) {
   game.squads.forEach(q => { if (q.side === sd) q.troops = 0; });
   game.troops.filter(tr => tr.side === sd && tr.state !== 'dead').forEach(tr => { tr.state = 'flee'; tr.t = 0; });
   // a defeated Sevirrus leaves the field at once: hidden, out of reach, and no longer fighting
-  if (sd === 'E') { rig.visible = false; const su = game.units.find(o => o.model && o.model.sev); if (su) { su.model.atk = null; su.dest = null; } }
+  if (sd === 'E' && !STAGE.rev) { rig.visible = false; const su = game.units.find(o => o.model && o.model.sev); if (su) { su.model.atk = null; su.dest = null; } }
   game.morale[sd] = 0; updateMoraleBar(); updateOfficerCount();
 }
 function newFactionLead(sd) {
@@ -6841,6 +7861,7 @@ function officerDown(u, by) {
   if (!u.alive) return;
   if (u.gate) { gateDown(u, by); return; }
   if (u.captain) { if (by === game.me) dropItem(u.pos, 'rock'); captureBase(u, by); return; }
+  if (u.id === 'amgrek') setTimeout(() => game && game.bt && !game.over && feed('<b class="e">Am-Grek</b> has fallen! The light around <b class="e">Archamus</b> goes out!', 'big'), 300);
   u.alive = false; u.hp = 0;
   if (by === game.me && !u.leader && u.side !== 'A') dropItem(u.pos, 'great');
   if (u.chief && u.side !== 'A' && !(u.side === 'T' && game.alliedT)) { chiefDown(u, by); return; }
@@ -6949,7 +7970,7 @@ function killTrooper(tr, byPlayer) {
   tr.j.spine.getWorldPosition(tmpA); spray(tmpA, UP, 60, 2.2, 1.0);
   if (tr.side !== 'A') { morale(tr.side, -0.35); morale('A', 0.12); } else { morale('A', -0.25); morale('E', 0.08); }
   if (byPlayer && tr.side !== 'A' && Math.random() < 0.03) dropItem(tr.mover.position, 'rock');
-  if (byPlayer) { game.ko++; G('c4Ko').textContent = game.ko; if (game.ko % 100 === 0) feed(`<b class="a">Arixal Chompjak</b>: ${game.ko} KOs!`, 'good'); }
+  if (byPlayer) { game.ko++; G('c4Ko').textContent = game.ko; if (game.ko % 100 === 0) feed(`${ME()}: ${game.ko} KOs!`, 'good'); }
 }
 // Arixal's blade: fast, wide, three hits fell a soldier
 function c4Swing(range = 3.0, cone = 0.0, dmg = 1) {
@@ -6970,8 +7991,9 @@ function c4Swing(range = 3.0, cone = 0.0, dmg = 1) {
     const op = u.model.mover.position, dx = op.x - p.x, dz = op.z - p.z, d = Math.hypot(dx, dz);
     if (d > range + 0.4 || (dx * fx + dz * fz) / Math.max(d, 1e-3) < cone) return;
     if (u.id === 'sevirrus' && !game.musouT && (game.sevBlock || 0) <= 0 && Math.random() < 0.35 * mf('E') && !(u.model.atk)) { game.sevBlock = 0.4; sev.j.wristR.getWorldPosition(tmpA); sparks(tmpA, 40, 3); feed('<b class="e">Sevirrus</b> blocks.', ''); return; }
-    if (u.chief && u.tpl === 'jazmak' && !game.musouT && (game.jzBlock || 0) <= 0 && Math.random() < 0.3 * mf('T') && !(u.model.atk)) { game.jzBlock = 0.4; u.model.j.wristR.getWorldPosition(tmpA); sparks(tmpA, 40, 3); feed('<b class="t">Jazmak Chompjak</b> blocks.', ''); return; }
-    u.hp -= (u.leader ? 0.9 : 2.6) * dmg * starGain(game.me) / starGain(u); hitAny = true; game.lastTarget = u;
+    if ((u.chief || u.boss) && ['jazmak', 'arixal', 'amgrek', 'archamus'].includes(u.tpl) && !game.musouT && (game.jzBlock || 0) <= 0 && Math.random() < 0.3 * mf(u.side) && !(u.model.atk)) { game.jzBlock = 0.4; u.model.j.wristR.getWorldPosition(tmpA); sparks(tmpA, 40, 3); feed(`${nameOf(u.side, u.name)} blocks.`, ''); return; }
+    if (u.id === 'archamus' && archShielded()) { u.model.j.spine.getWorldPosition(tmpA); sparks(tmpA, 30, 3); if (!game.shieldNote) { game.shieldNote = true; feed('Your blade breaks on the light around <b class="e">Archamus</b>. Kill <b class="e">Am-Grek</b> first!', 'big'); } return; }
+    u.hp -= (u.boss ? 1.5 : u.leader ? 0.9 : 2.6) * dmg * (STAGE.meDmg || 1) * starGain(game.me) / starGain(u); hitAny = true; game.lastTarget = u;
     u.model.j.spine.getWorldPosition(tmpA); spray(tmpA, tmpB.set(dx / d, 0.4, dz / d).normalize(), 30, 2.2, 0.9); u.stag = 0.12;
     if (u.hp <= 0) officerDown(u, game.me);
   });
@@ -6997,7 +8019,7 @@ function c4Attack() {
 }
 function c4Musou() {
   if (!game || !game.bt || game.over || game.paused || game.musou < 100 || game.musouT) return;
-  game.musou = 0; game.musouT = 0.001; feed('<b class="a">Arixal Chompjak</b> unleashes his Latent Powers!', 'big'); whiteEl.style.opacity = 0.4; setTimeout(() => { whiteEl.style.opacity = 0; }, 120);
+  game.musou = 0; game.musouT = 0.001; feed(`${ME()} unleashes his Latent Powers!`, 'big'); whiteEl.style.opacity = 0.4; setTimeout(() => { whiteEl.style.opacity = 0; }, 120);
 }
 addEventListener('keydown', e => {
   if (game && game.bt && mapViewOpen() && (e.key.toLowerCase() === 'm' || e.key === 'Tab')) { e.preventDefault(); closeMapView(); return; }
@@ -7020,7 +8042,8 @@ function battleUpdate4(dt, time) {
   const p = game.mover.position, me = game.me;
   game.t += dt;
   // the light and sky travel with him
-  fieldSet.sky.position.set(p.x, 0, p.z); if (STAGE.id === 'alphinos') fieldSet.sun.position.set(p.x - 30, 40, p.z - 60); else fieldSet.sun.position.set(p.x + 30, 60, p.z + 20); fieldSet.sun.target.position.copy(p);
+  const fz = fieldSet.flip ? -1 : 1;
+  fieldSet.sky.position.set(p.x, 0, p.z * fz); if ((STAGE.field || STAGE.id) === 'alphinos') fieldSet.sun.position.set(p.x - 30, 40, p.z * fz - 60); else fieldSet.sun.position.set(p.x + 30, 60, p.z * fz + 20); fieldSet.sun.target.position.set(p.x, 0, p.z * fz);
   hemi.intensity = 1.35; key.intensity = 30; key.position.set(p.x + 3, 10, p.z + 5); keyTarget.position.set(p.x, 1, p.z);
   rimL.intensity = 0; rimR.intensity = 0; under.intensity = 0; cineSpot.intensity = 0; bhLight.intensity = 0;
   updateBlood(dt); updateSparks(dt); updateShards(dt); fxTick();
@@ -7086,6 +8109,19 @@ function battleUpdate4(dt, time) {
   // labels, target panel, minimap
   updateTags(); updateTarget(); updateC4Hud();
   game.mapT = (game.mapT || 0) - dt; if (game.mapT <= 0) { game.mapT = 0.1; drawStageMap(G('c4Mini'), game.units.map(u => ({ ...u, x: u.pos.x, z: u.pos.z })), time, { squads: true, extra: game.squads, bases: game.bases, gates: game.units.filter(u => u.gate).map(u => ({ x: u.post.x, z: u.post.z, side: u.side, alive: u.alive })), items: game.items.map(it => ({ x: it.m.position.x, z: it.m.position.z })), player: { x: p.x, z: p.z, yaw: game.mover.rotation.y } }); }
+  if (STAGE.id === 'sevAlph' && !game.jazRaid) {
+    const jz = game.units.find(u => u.id === 'jazmak');
+    if (jz && jz.alive && !game.chiefOut.T && p.z < 120) {
+      game.jazRaid = true; feed('<b class="a">Sevirrus</b> rides south for Arixal… and leaves Alphinos behind him.', 'big');
+      setTimeout(() => game && game.bt && !game.over && feed('With the Emperor gone from the keep, <b class="t">Jazmak Chompjak</b> marches on Alphinos!', 'big'), 1800);
+    }
+  }
+  // the bosses: a bar for whichever one you face
+  if (STAGE.id === 'sevArch') {
+    const bs = game.units.filter(u => u.boss && u.alive && u.model && u.model.mover.position.distanceTo(p) < 45).sort((a, b) => a.model.mover.position.distanceTo(p) - b.model.mover.position.distanceTo(p))[0];
+    const el = G('c4Boss'); el.hidden = !bs;
+    if (bs) { G('c4BossN').textContent = bs.name; G('c4BossHp').style.width = Math.max(0, bs.hp) + '%'; G('c4BossS').textContent = bs.id === 'archamus' && archShielded() ? 'Shielded while Am-Grek stands' : bs.id === 'archamus' ? 'The Prime Good' : 'High Hierarch'; }
+  }
   // warnings
   (STAGE.near || []).forEach(nr => { const u = game.units.find(o => o.id === nr.id); const k = 'near_' + nr.id;
     if (u && u.alive && !game.heard.has(k) && p.distanceTo(u.pos) < 60) { game.heard.add(k); feed(nr.text, 'big'); if (nr.vo !== undefined) M.voice && M.voice.play(nr.vo); } });
@@ -7104,7 +8140,8 @@ function officerHit(u, f, dmg) {
   if (f.o === game.me) { hurtPlayer(dmg, u); return; }
   if (f.o.state !== undefined) { f.o.hp -= 2; if (f.o.hp <= 0) killTrooper(f.o, false); return; }
   if (f.o.id === 'sevirrus' && Math.random() < 0.6) { sev.j.wristR.getWorldPosition(tmpA); sparks(tmpA, 20, 2); return; }
-  if (f.o.chief && f.o.tpl === 'jazmak' && f.o.model && Math.random() < 0.5) { f.o.model.j.wristR.getWorldPosition(tmpA); sparks(tmpA, 20, 2); return; }
+  if (f.o.id === 'archamus' && archShielded()) return;
+  if ((f.o.chief || f.o.boss) && ['jazmak', 'arixal', 'amgrek', 'archamus'].includes(f.o.tpl) && f.o.model && Math.random() < 0.5) { f.o.model.j.wristR.getWorldPosition(tmpA); sparks(tmpA, 20, 2); return; }
   f.o.hp -= f.o.leader ? 0.6 : 3; f.o.stag = 0.12; if (f.o.hp <= 0) officerDown(f.o, u);
 }
 function officerUpdate(u, dt, time) {
@@ -7153,6 +8190,7 @@ function officerUpdate(u, dt, time) {
     setBlade(true, 1); trailSev();
     return;
   }
+  if (u.boss && bossUpdate(u, dt, time)) return;
   // officers and captains: strike the nearest enemy in reach, otherwise go where their orders send them
   const f = officerFoe(u, op, u.side !== 'A' ? 10 : 8);
   let moving = false;
@@ -7214,12 +8252,16 @@ function battleWon() {
 }
 function battleLost() {
   if (game.over) return; game.over = { won: false, t: 0 };
-  feed('<b class="a">Arixal Chompjak</b> has been defeated!', 'bad'); G('c4Lost').querySelector('p').textContent = STAGE.lost; G('c4Lost').querySelector('.eyebrow').textContent = STAGE.title;
+  feed(`${ME()} has been defeated!`, 'bad'); G('c4Lost').querySelector('p').textContent = STAGE.lost; G('c4Lost').querySelector('.eyebrow').textContent = STAGE.title;
   G('c4Big').textContent = 'DEFEAT'; G('c4Big').className = 'c4-big lose';
 }
 function overUpdate(dt, time) {
   const o = game.over; o.t += dt;
-  if (o.won) {
+  if (o.won && STAGE.rev) {
+    // the Emperor stands over the field, blade lowered; the enemy commander is down
+    applyPose(game.j, mixPose('guard', 'menace', ss(0.3, 1.4, o.t)));
+    game.units.forEach(u => { if (u.model && u.model.dead && u !== game.me) officerUpdate(u, dt, time); });
+  } else if (o.won) {
     // Sevirrus staggers, falls to a knee, and his guard drags him away
     applyPose(sev.j, mixPose('hurt', 'kneelUp', ss(0, 0.8, o.t))); setBlade(true, 1 - ss(0.5, 2, o.t));
     applyPose(game.j, mixPose('guard', 'stand', ss(0.5, 1.5, o.t)));
@@ -7230,6 +8272,7 @@ function overUpdate(dt, time) {
   battleCamera(dt);
   if (o.t > 4.2 && !o.shown) {
     o.shown = true;
+    if (o.won && STAGE.rev) { sevCampaignWon(); return; }
     if (o.won && STAGE.id === 'alphinos') {
       // the war is over: Sevirrus in chains, and the truth
       const stats = `${STAGE.title} · ${game.ko} KO · ${Math.floor(game.t / 60)}:${String(Math.floor(game.t % 60)).padStart(2, '0')}`;
@@ -7259,7 +8302,7 @@ function endBattleCleanup() {
   if (fieldSet) fieldSet.g.visible = false;
   hemi.color.set(0x4a2f72); hemi.groundColor.set(0x0a0410); key.angle = Math.PI / 7; key.distance = 12; key.decay = 1.6;
   scene.fog.color.set(0x0f0819); scene.fog.density = baseFog; camera.far = 60; camera.updateProjectionMatrix();
-  rig.rotation.order = 'XYZ'; M.song && M.song.stop(); G('c4Target').hidden = true; G('gHud').querySelector('.g-ch').textContent = 'Chapter I · Investigation'; G('c4Big').textContent = '';
+  rig.rotation.order = 'XYZ'; M.song && M.song.stop(); G('c4Target').hidden = true; G('c4Boss').hidden = true; setSides(false); c4Hud.querySelector('.c4-me .nm').firstChild.nodeValue = 'Arixal Chompjak '; G('gHud').querySelector('.g-ch').textContent = 'Chapter I · Investigation'; G('c4Big').textContent = '';
   document.body.classList.remove('c4', 'c4screen');
 }
 
@@ -7341,6 +8384,62 @@ function hakLook(blue) {
 }
 let nvHak = null, nvWas = false;
 function nvHakIdle(t) { if (!nvHak || !nvHak.mover.visible) return; nvHak.mover.position.copy(rig.position); nvHak.mover.rotation.y = rig.rotation.y; applyPose(nvHak.j, addPose(POSES.stand, { spine: [Math.sin(t * 1.1) * 0.012, look.x * 0.06, 0], neck: [0, look.x * 0.1, 0], head: [-0.05, look.x * 0.15, 0] })); }
+// in the Sevirrus campaign's menu the Emperor is worse: he executes a kneeling rebel, hacks at the body, slams the floor,
+// and the blood never stops. Everything here lives in one group, shown only on that menu
+const sevFx = { g: null, vic: null, pool: null, face: false, rot: 0, shake: 0, pulse: 0 };
+function sevFxGroup() { if (!sevFx.g) { sevFx.g = new THREE.Group(); scene.add(sevFx.g); } return sevFx.g; }
+function sevClearVictim() {
+  if (sevFx.vic) { sevFx.g.remove(sevFx.vic.mover); if (sevFx.vic.j.head.parent) sevFx.vic.j.head.parent.remove(sevFx.vic.j.head); sevFx.vic = null; }
+  if (sevFx.pool) { sevFx.g.remove(sevFx.pool); sevFx.pool = null; }
+}
+function sevSpawnVictim() {
+  sevClearVictim(); if (!chompyTpl) return null;
+  const c = rigClone(chompyTpl), mats = factionMats('A'); let k = 0;
+  c.mover.traverse(o => { if (o.isMesh) o.material = mats[k++ % mats.length]; });
+  c.mover.position.set(-1.0, 0, 0.75); c.mover.rotation.set(0, 0.35, 0); sevFxGroup().add(c.mover);
+  const pool = new THREE.Mesh(new THREE.CircleGeometry(1, 40), poolMat); pool.rotation.x = -Math.PI / 2; pool.position.set(-1.0, 0.006, 0.85); pool.scale.setScalar(0.01); sevFx.g.add(pool);
+  sevFx.vic = Object.assign(c, { dead: false, fall: 0, t: 0 }); sevFx.pool = pool;
+  return sevFx.vic;
+}
+function sevCut() {   // the head comes off; blood on the lens, on his face, on the floor
+  const v = sevFx.vic; if (!v || v.dead) return;
+  v.dead = true; v.t = 0;
+  detachHead(v, V(-1.5, 2.6, 1.7), V(9, 4, -6)); sevFx.g.attach(v.j.head);
+  v.j.neck.getWorldPosition(tmpA); shards(tmpA.clone(), 120);
+  impactFrame(120); splatter(true); setTimeout(() => splatter(false), 140); spatterFace(14); warp(); sevFx.shake = 0.35;
+}
+function sevStrike(big) {   // a blow into the floor or the body
+  bladeTip(tmpA); const onBody = sevFx.vic && sevFx.vic.dead;
+  if (onBody) sevFx.vic.j.spine.getWorldPosition(tmpA);
+  tmpA.y = Math.max(0.05, tmpA.y);
+  spray(tmpA, tmpB.set((Math.random() - 0.5) * 0.6, 1, 0.5).normalize(), big ? 260 : 120, big ? 3.2 : 2.4, 1.2);
+  if (big) impactFrame(150); sevFx.shake = Math.max(sevFx.shake, big ? 0.45 : 0.18);
+  if (big) splatter(true);
+  if (Math.random() < 0.4) spatterFace(4);
+  if (big) { shockwave(tmpA); sparks(tmpA.clone(), 90, 5); warp(); }
+}
+function sevMenuFrame(dt) {   // per-frame upkeep while the Sevirrus menu shows
+  if (!sevFx.face && head) { spatterFace(40); sevFx.face = true; }
+  if (blade && Math.random() < 0.9) { blade.localToWorld(tmpA.set(0, -0.6 - Math.random() * 0.3, 0)); spray(tmpA, V(0, -1, 0), 2, 0.4, 0.08); }
+  if (menuPool) menuPool.scale.setScalar(1.6 + Math.sin(performance.now() / 900) * 0.04);
+  const v = sevFx.vic;
+  if (v) {
+    v.t += dt;
+    if (!v.dead) { applyPose(v.j, addPose(POSES.kneel, { spine: [Math.sin(v.t * 41) * 0.025, 0, Math.sin(v.t * 37) * 0.02], head: [0.15, Math.sin(v.t * 3) * 0.2, 0] })); }
+    else {
+      // the neck keeps pumping for a while; then the body tips forward into the pool
+      sevFx.pulse += dt * 7.5;
+      if (v.t < 2.6 && Math.sin(sevFx.pulse) > 0.2) { v.j.neck.getWorldPosition(tmpA); spray(tmpA, tmpB.set(-0.3, 1, 0.35).normalize(), 10, 2.6 * (1 - v.t / 3), 0.5); }
+      if (v.t > 0.7) { v.fall = Math.min(1, v.fall + dt * 2.2); v.mover.rotation.x = 1.35 * v.fall * v.fall; }
+      applyPose(v.j, mixPose(POSES.kneel, POSES.collapse, Math.min(1, v.fall)));
+      rollHead(v, dt, 0.18);
+      if (sevFx.pool) sevFx.pool.scale.setScalar(Math.min(1.5, sevFx.pool.scale.x + dt * 0.35));
+    }
+  }
+  // old blood wipes off the lens as new blood lands, so it never buries the screen
+  if (goreAlpha > 0) { sevFx.gore = true; gctx.globalCompositeOperation = 'destination-out'; gctx.fillStyle = `rgba(0,0,0,${Math.min(1, dt * 0.55)})`; gctx.fillRect(0, 0, goreC.width, goreC.height); gctx.globalCompositeOperation = 'source-over'; }
+  updateGore(dt); updateSparks(dt); updateShards(dt); updateWaves(dt); updateDust(dt);
+}
 function menuPost3Visibility() {
   const on = !!M.post3 && !cine && !game;
   if (!on && (empFx.crack || empFx.thrown || (menuCrown && head && menuCrown.parent !== head))) { empTidy(); fit = null; }
@@ -7355,6 +8454,11 @@ function menuPost3Visibility() {
   if (nv && nvHak) rig.visible = false; else if (nvWas && !cine && !game) rig.visible = true;
   nvWas = nv;
   if (!cine && !game) { under.color.set(calm ? 0x2a5aff : 0xb3122a); rimR.color.set(calm ? 0x1a3a9a : 0x8a1022); }
+  const sx = !!M.sevMenu && on;
+  if (sevFx.g) sevFx.g.visible = sx;
+  if (!sx && sevFx.gore) { clearGore(); sevFx.gore = false; }
+  if (!sx && sevFx.face) { spatter.forEach(m => m.parent && m.parent.remove(m)); spatter = []; sevFx.face = false; }
+  if (!sx && !cine && !game) { if (sevFx.vic) sevClearVictim(); if (menuPool) menuPool.scale.setScalar(1); }
 }
 function menuPost3(dt, t) {
   const on = !!M.post3 && !cine && !game;
@@ -7401,17 +8505,22 @@ function menuUpdate(dt, t) {
   const drift = M.drift ? 1 : 0;
   const ang = Math.sin(t * 0.08) * 0.28 * drift;
   camera.position.set(Math.sin(ang) * frame.dist, frame.y + 0.35 + Math.sin(t * 0.11) * 0.08 * drift, Math.cos(ang) * frame.dist);
+  const SEVX = !!M.sevMenu && !!M.post3;
+  if (sevFx.shake > 0) { sevFx.shake = Math.max(0, sevFx.shake - dt); const k = sevFx.shake * 0.25; camera.position.x += (Math.random() - 0.5) * k; camera.position.y += (Math.random() - 0.5) * k; }
   camera.lookAt(frame.side, frame.y, 0);
 
   look.lerp(lookTarget, 0.035);
   if (sev) {
+    if (!SEVX && (fit === 'execute' || fit === 'hack' || fit === 'slam')) fit = null;
+    if (SEVX) sevMenuFrame(dt);
+    if (fit !== 'execute') sevFx.exe = false;
     // twitches and fits, all expressed through the joints
     twitchT -= dt;
-    if (twitchT <= 0 && !M.post5) { twitchT = 1.5 + Math.random() * 3; twitch = (Math.random() < .5 ? -1 : 1) * (0.14 + Math.random() * 0.14); if (Math.random() < .5) warp(); }
+    if (twitchT <= 0 && !M.post5) { twitchT = SEVX ? 0.5 + Math.random() * 1.3 : 1.5 + Math.random() * 3; twitch = (Math.random() < .5 ? -1 : 1) * (SEVX ? 0.22 + Math.random() * 0.22 : 0.14 + Math.random() * 0.14); if (Math.random() < (SEVX ? 0.75 : 0.5)) warp(); }
     twitch *= 0.84;
     fitNext -= dt;
     if (!fit && fitNext <= 0) {
-      const set = M.post5 ? ['hands'] : M.post3 ? ['tilt', 'hands', 'throw', 'crown'] : ['tilt', 'shiver', 'laugh'];
+      const set = SEVX ? ['execute', 'hack', 'slam', 'execute', 'throw', 'crown', 'hack'] : M.post5 ? ['hands'] : M.post3 ? ['tilt', 'hands', 'throw', 'crown'] : ['tilt', 'shiver', 'laugh'];
       let f; do { f = set[Math.floor(Math.random() * set.length)]; } while (f === lastFit && set.length > 1);
       fit = lastFit = f; fitT = 0; if (fit === 'shiver' || fit === 'laugh') warp();
     }
@@ -7424,9 +8533,39 @@ function menuUpdate(dt, t) {
       head: [look.y * 0.14 - 0.04, look.x * 0.25, twitch + Math.sin(t * 0.5) * 0.05],
       shoulderL: [0, 0, Math.sin(t * 1.1) * 0.01], shoulderR: [0, 0, -Math.sin(t * 1.1) * 0.01],
     };
-    let base = M.post3 ? mixPose('stand', 'idleBlade', 0.8) : POSES.stand;
+    let base = SEVX ? mixPose(mixPose('stand', 'idleBlade', 0.8), 'menace', 0.45) : M.post3 ? mixPose('stand', 'idleBlade', 0.8) : POSES.stand;
+    let turn = 0;
     if (fit) {
       fitT += dt;
+      if (fit === 'execute') {   // a kneeling rebel; one cut
+        const T = fitT;
+        if (!sevFx.exe) { sevFx.exe = true; if (!sevFx.vic || sevFx.vic.dead) sevSpawnVictim(); }
+        turn = -0.95 * ss(0.2, 0.8, T) * (1 - ss(3.6, 4.4, T));
+        if (T < 0.7) base = mixPose(base, 'menace', ss(0, 0.6, T));
+        else if (T < 1.5) { base = mixPose('menace', 'slashWind', ss(0.7, 1.3, T)); add.head[0] += 0.12; }
+        else if (T < 1.62) base = mixPose('slashWind', 'slashFollow', ss(1.5, 1.6, T));
+        else if (T < 3.2) base = POSES.slashFollow;
+        else base = mixPose('slashFollow', base, ss(3.2, 4.0, T));
+        if (T > 1.56 && sevFx.vic && !sevFx.vic.dead) sevCut();
+        if (T > 2.0 && T < 3.2) { const w = Math.sin((T - 2) * 22); add.spine[0] += 0.05 * w; add.head[0] += 0.06 * w; }   // he laughs over the body
+        if (T >= 4.4) fit = null;
+      } else if (fit === 'hack') {   // again and again, into what is left
+        const T = fitT, n = 6, per = 0.38, i = Math.floor((T - 0.4) / per), u = ((T - 0.4) % per) / per;
+        turn = (sevFx.vic && sevFx.vic.dead ? -0.95 : -0.3) * ss(0, 0.4, T) * (1 - ss(n * per + 0.6, n * per + 1.2, T));
+        if (T < 0.4) base = mixPose(base, 'overhead', ss(0, 0.4, T));
+        else if (i < n) { base = u < 0.55 ? mixPose('strikeDown', 'overhead', ss(0, 0.55, u)) : mixPose('overhead', 'strikeDown', ss(0.55, 0.75, u)); add.head[0] += 0.1;
+          if (u > 0.72 && sevFx.hit !== i) { sevFx.hit = i; sevStrike(i === n - 1); } }
+        else base = mixPose('strikeDown', base, ss(n * per + 0.4, n * per + 1.2, T));
+        if (T >= n * per + 1.3) { fit = null; sevFx.hit = -1; }
+      } else if (fit === 'slam') {   // the blade driven into the floor: the room shakes, the lens bleeds
+        const T = fitT;
+        if (T < 0.9) base = mixPose(base, 'overhead', ss(0, 0.8, T));
+        else if (T < 1.05) base = mixPose('overhead', 'strikeDown', ss(0.9, 1.0, T));
+        else if (T < 2.2) { base = POSES.strikeDown; add.head[0] -= 0.25 * ss(1.1, 1.5, T); add.neck[0] -= 0.15 * ss(1.1, 1.5, T); }
+        else base = mixPose('strikeDown', base, ss(2.2, 3.0, T));
+        if (T > 1.0 && !sevFx.slammed) { sevFx.slammed = true; sevStrike(true); }
+        if (T >= 3.0) { fit = null; sevFx.slammed = false; }
+      }
       if (fit === 'tilt') {           // head creeps over to a sickening angle, holds, then snaps back
         const k = fitT < 1.6 ? THREE.MathUtils.smoothstep(fitT, 0, 1.6) : fitT < 3.4 ? 1 : 0;
         add.neck[2] += 0.25 * k; add.head[2] += 0.4 * k;
@@ -7469,11 +8608,12 @@ function menuUpdate(dt, t) {
         if (T >= 4.1) fit = null;
       }
       empSpitUpdate(dt); fxTick();
-      if (!fit) fitNext = 3 + Math.random() * 4;
+      if (!fit) fitNext = SEVX ? 1.2 + Math.random() * 2.3 : 3 + Math.random() * 4;
     }
+    if (SEVX || sevFx.rot) { sevFx.rot += (turn - sevFx.rot) * Math.min(1, dt * 10); if (!SEVX && Math.abs(sevFx.rot) < 0.01) sevFx.rot = 0; rig.rotation.y = sevFx.rot; }
     applyPose(sev.j, addPose(base, add));
   }
-  const glow = 0.6 + Math.max(0, Math.sin(t * 0.7)) * 0.6;
+  const glow = M.sevMenu && M.post3 ? 1.4 + Math.max(0, Math.sin(t * 2.3)) * 1.2 : 0.6 + Math.max(0, Math.sin(t * 0.7)) * 0.6;
   eyeMats.forEach(m => { m.emissiveIntensity += (glow - m.emissiveIntensity) * 0.08; });
 
   // gaslight flicker
@@ -7503,6 +8643,7 @@ function loop() {
   if (document.hidden) { requestAnimationFrame(loop); return; }
   menuPost3Visibility();
   if (cine) cineUpdate(dt, t); else if (game) gameUpdate(dt, t); else menuUpdate(dt, t);
+  fxTick();   // the white impact flash never outlives its few milliseconds, in any mode
 
   // eyes dart independently of the head
   dartT -= dt;
@@ -7540,4 +8681,5 @@ loop();
     .catch(e => { if (el) el.textContent = 'Could not load ' + e.message; });
 })();
 </script>
+
 
