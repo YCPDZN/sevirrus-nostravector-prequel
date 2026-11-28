@@ -1129,7 +1129,15 @@ body.run .g-sev.near b { color: var(--crimson); }
   $('#xImport').addEventListener('click', () => { if (!$('#xImpPane').hidden) { showPane(null); return; } showPane('imp'); $('#xImpCode').value = ''; $('#xImpCode').focus(); });
   $('#xCopy').addEventListener('click', async () => { const t = $('#xExpCode'); try { await navigator.clipboard.writeText(t.value); xmsg('Copied. Paste it somewhere safe.'); } catch (e) { t.focus(); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (er) {} xmsg(ok ? 'Copied. Paste it somewhere safe.' : 'Copy blocked here: the code is selected, press Ctrl+C (or long-press → Copy).', !ok); } });
   $('#xFile').addEventListener('click', () => { const d = new Date(), stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('#xExpCode').value], { type: 'text/plain' })); a.download = `sevirrus-save-${stamp}.txt`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); xmsg('Save file downloaded.'); });
+    const t = $('#xExpCode'); if (!t.value) t.value = exportCode(); const code = t.value, name = `sevirrus-save-${stamp}.txt`;
+    let framed = true; try { framed = window.self !== window.top; } catch (e) {}
+    if (!framed) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([code], { type: 'text/plain' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); xmsg('Save file downloaded.'); return; }
+    // Embedded pages (itch.io and similar) usually block downloads from the frame, so hand the file over in a new tab.
+    const w = window.open('', '_blank');
+    if (w) { try { const esc = code.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        w.document.write(`<!doctype html><meta charset="utf-8"><title>${name}</title><body style="font:15px system-ui;margin:24px;background:#111;color:#eee"><p><a id="dl" style="color:#fc6" download="${name}">Download ${name}</a> &middot; or press Ctrl+S / copy the code below.</p><textarea readonly style="width:100%;height:70vh;background:#000;color:#cfc;font:12px monospace">${esc}</textarea><script>var a=document.getElementById('dl');a.href=URL.createObjectURL(new Blob([document.querySelector('textarea').value],{type:'text/plain'}));a.click();<\/script>`);
+        w.document.close(); xmsg('Save file opened in a new tab. If it didn’t download there, use the link on that tab.'); return; } catch (e) { try { w.close(); } catch (er) {} } }
+    t.focus(); t.select(); xmsg('This page blocks downloads. The code is selected: press Ctrl+C (or Copy code) and paste it into a text file.', true); });
   $('#xOpen').addEventListener('click', () => $('#xFileIn').click());
   $('#xFileIn').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (!f) return; f.text().then(t => { $('#xImpCode').value = t.trim(); xmsg(`Loaded ${f.name}. Press Import to use it.`); }); e.target.value = ''; });
   $('#xDoImport').addEventListener('click', () => {
