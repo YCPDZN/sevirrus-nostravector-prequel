@@ -2414,6 +2414,8 @@ function afterBattle() {
 function startCine() {
   if (cine || !sev || !alienTpl || !jakalTpl) return false;
   cine = { t: 0, fired: new Set() };
+  rig.visible = true;   // the finished-story menu hides him behind the Hak of 2125: bring him back for the intro
+  under.color.set(0xb3122a); rimR.color.set(0x8a1022);   // and its blue lights go back to red
   settlers = KX.map((x, i) => makeSettler(x, i));
   blackHole.visible = stars.visible = true; setPlanet(true);
   document.body.classList.add('cine');
